@@ -24,6 +24,9 @@
 
   /* 📏 Borders & Lines */
   --color-line: #d8ccbd;
+
+  /* Overlay Color */
+  --color-overlay: #00000050;
 }
 
 body {
