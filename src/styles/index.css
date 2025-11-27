@@ -1,5 +1,31 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@import 'tailwindcss';
+
+@theme {
+  /* Defining '--font-playfair' automatically creates 
+    the 'font-playfair' utility class.
+  */
+  --font-playfair: 'Playfair Display', serif;
+
+  /* 🎨 Brand/Accent Colors (The terracotta color) */
+  --color-brand: #d4a88c;
+  --color-brand-dark: #c49779; /* Used for hover states */
+
+  /* 📄 Backgrounds */
+  --color-canvas: #f5f0e8; /* Main app background */
+  --color-sidebar: #efe8dd; /* Sidebar background */
+  --color-surface: #ffffff; /* Cards/Message bubbles */
+  --color-surface-hover: #e5dbce; /* Hover state for items */
+
+  /* ✒️ Typography */
+  --color-ink: #5a4e48; /* Main text */
+  --color-ink-muted: #a39a95; /* Meta/Secondary text */
+
+  /* 📏 Borders & Lines */
+  --color-line: #d8ccbd;
+}
 
 body {
-  @apply min-w-screen min-h-screen;
+  @apply bg-canvas min-h-screen min-w-screen;
 }
