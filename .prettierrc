@@ -21,7 +21,7 @@
   "jsxBracketSameLine": false,
   "overrides": [
     {
-      "files": [".eslintrc", ".json"],
+      "files": [".eslintrc", "*.json"],
       "options": {
         "trailingComma": "none",
         "semi": false
