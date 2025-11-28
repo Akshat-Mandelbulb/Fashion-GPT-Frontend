@@ -1,0 +1,94 @@
+import { useRef, useState, type ChangeEvent } from 'react';
+import { IoMdClose } from 'react-icons/io';
+import { VscSend } from 'react-icons/vsc';
+
+import UploadImageIcon from '@assets/svg/UploadImageIcon';
+import { LABELS, PLACEHOLDERS } from '@constants/labels';
+
+const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
+
+const InputArea = () => {
+  const [input, setInput] = useState('');
+  const [selectedFiles] = useState([]);
+  const fileInputRef = useRef(null);
+
+  const handleSend = () => {};
+
+  const handleFileSelect = (e: ChangeEvent<HTMLInputElement>) => {};
+
+  const removeFile = (index: number) => {};
+
+  return (
+    <div className='border-surface-hover bg-canvas border-t p-6'>
+      <div className='border-surface-hover mx-auto flex max-w-[800px] flex-col gap-2 rounded-xl border bg-white p-3 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
+        {/* File Previews inside Input */}
+        {selectedFiles.length > 0 && (
+          <div className='flex gap-2 overflow-x-auto px-1 py-2'>
+            {selectedFiles.map((file, i) => (
+              <div
+                key={i}
+                className='group border-surface-hover relative h-16 w-16 shrink-0 overflow-hidden rounded-md border'
+              >
+                <img
+                  src={URL.createObjectURL(file)}
+                  alt='preview'
+                  className='h-full w-full object-cover'
+                />
+                <button
+                  onClick={() => removeFile(i)}
+                  className='bg-ink/80 hover:bg-ink absolute top-1 right-1 rounded-full p-0.5 text-white'
+                >
+                  <IoMdClose />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className='flex w-full items-end gap-3'>
+          <button
+            className='text-ink-muted hover:bg-canvas hover:text-brand cursor-pointer rounded-md p-2 transition-colors'
+            title='Upload images'
+          >
+            <UploadImageIcon />
+          </button>
+          <input
+            type='file'
+            ref={fileInputRef}
+            multiple
+            accept='image/*'
+            className='hidden'
+            onChange={handleFileSelect}
+          />
+
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+              }
+            }}
+            className='text-ink placeholder-ink-muted max-h-[200px] flex-1 resize-none border-none bg-transparent p-2 text-[15px] leading-relaxed outline-0 focus:ring-0'
+            placeholder={PLACEHOLDERS.ASK_ABOUT_FASHION_TRENDS}
+            rows={1}
+          />
+
+          <button
+            onClick={handleSend}
+            disabled={!input.trim() && selectedFiles.length === 0}
+            className='bg-brand hover:bg-brand-dark disabled:bg-line rounded-md p-2.5 text-white transition-colors disabled:cursor-not-allowed'
+          >
+            <VscSend className='-rotate-90' />
+          </button>
+        </div>
+      </div>
+      <div className='text-ink-muted mx-auto mt-3 max-w-[800px] text-center text-xs'>
+        {UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES}
+      </div>
+    </div>
+  );
+};
+
+export default InputArea;
