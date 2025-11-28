@@ -31,7 +31,7 @@ const LIST: FeatureInfoTileProps[] = [
 
 const InfoTile = ({ title, description }: FeatureInfoTileProps) => {
   return (
-    <div className='border-surface-hover rounded-lg border bg-white p-5 text-left transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(212,168,140,0.15)]'>
+    <div className='border-surface-hover h-full rounded-lg border bg-white p-5 text-left transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(212,168,140,0.15)]'>
       <h3 className='text-ink mb-2 text-base font-semibold'>{title}</h3>
       <p className='text-ink-muted text-sm'>{description}</p>
     </div>
@@ -40,7 +40,7 @@ const InfoTile = ({ title, description }: FeatureInfoTileProps) => {
 
 const FeatureInfoTiles = () => {
   return (
-    <div className='mt-8 grid grid-cols-1 gap-4 md:grid-cols-3'>
+    <div className='mt-8 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] items-stretch gap-4'>
       {LIST.map((card, idx) => (
         <InfoTile
           key={idx}
