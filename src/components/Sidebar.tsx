@@ -22,8 +22,10 @@ const Sidebar = () => {
       <button
         onClick={() => setShowSidebar(false)}
         className={classNames(
-          'bg-overlay fixed inset-0 z-20 h-full w-full md:hidden',
-          showSidebar ? 'block' : 'hidden',
+          'bg-overlay fixed inset-0 z-20 h-full w-full transition-opacity duration-300 md:hidden',
+          showSidebar
+            ? 'pointer-events-auto opacity-100'
+            : 'pointer-events-none opacity-0',
         )}
       />
       <aside
