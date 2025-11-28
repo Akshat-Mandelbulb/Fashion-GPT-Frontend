@@ -1,6 +1,11 @@
+export enum MessageRole {
+  USER = 'user',
+  ASSISTANT = 'assistant',
+}
+
 export interface Message {
   id: string;
-  role: string;
+  role: MessageRole;
   text: string;
   images?: string[];
 }

@@ -1,19 +1,30 @@
+import { LABELS } from '@constants/labels';
 import type { Message } from '@ts/Chat';
+import { classNames } from '@utils';
+
+const { APP_NAME, YOU } = LABELS;
 
 const MessageBubble = ({ role, text, images }: Message) => {
   const isAssistant = role === 'assistant';
 
+  const showImages = images && images.length > 0;
+
   return (
     <div
-      className={`animate-[fadeIn_0.3s] ${isAssistant ? 'border-surface-hover rounded-xl border bg-white p-6' : ''}`}
+      className={classNames(
+        `animate-[fadeIn_0.3s]`,
+        isAssistant
+          ? 'border-surface-hover rounded-xl border bg-white p-6'
+          : 'px-6',
+      )}
     >
       {/* Role Label */}
-      <div className='text-brand mb-3 text-sm font-semibold tracking-wider uppercase'>
-        {isAssistant ? 'FashNova AI' : 'You'}
-      </div>
+      <p className='text-brand mb-3 text-sm font-semibold tracking-wider uppercase'>
+        {isAssistant ? APP_NAME : YOU}
+      </p>
 
       {/* Image Grid (if images exist) */}
-      {images && images.length > 0 && (
+      {showImages && (
         <div className='mb-4 flex flex-wrap gap-3'>
           {images.map((img, i) => (
             <div
@@ -31,7 +42,7 @@ const MessageBubble = ({ role, text, images }: Message) => {
       )}
 
       {/* Text Content */}
-      <div className='text-ink leading-relaxed whitespace-pre-wrap'>{text}</div>
+      <p className='text-ink leading-relaxed whitespace-pre-wrap'>{text}</p>
     </div>
   );
 };

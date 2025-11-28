@@ -1,18 +1,31 @@
 import { useRef } from 'react';
+
+import { MessageRole, type Message } from '@ts/Chat';
+
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
 import MessageBubble from './MessageBubble';
-import type { Message } from '@ts/Chat';
 
 const ChatWindow = () => {
   const messagesEndRef = useRef(null);
 
-  const messages: Message[] = [];
+  const messages: Message[] = [
+    {
+      id: '1',
+      text: 'Hello',
+      role: MessageRole.USER,
+    },
+    {
+      id: '2',
+      text: 'Hii How can i help you',
+      role: MessageRole.ASSISTANT,
+    },
+  ];
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
       {/* Messages Area */}
-      <div className='scrollbar-thin scrollbar-thumb scrollbar-track-transparent flex-1 overflow-y-auto p-6'>
+      <div className='scrollbar flex-1 overflow-y-auto p-6'>
         {messages.length === 0 ? (
           <EmptyChatWindow />
         ) : (

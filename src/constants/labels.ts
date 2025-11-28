@@ -1,5 +1,6 @@
 export const LABELS = {
   APP_NAME: 'FashNova AI',
+  YOU: 'You',
   NEW_CHAT: 'New Chat',
   MESSAGES: 'Messages',
   IMAGES: 'Images',
