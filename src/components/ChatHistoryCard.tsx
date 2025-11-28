@@ -1,4 +1,5 @@
 import { LABELS } from '@constants/labels';
+import { classNames } from '@utils';
 
 const { MESSAGES, IMAGES } = LABELS;
 
@@ -17,15 +18,24 @@ const ChatHistoryCard = ({
 }: ChatHistoryCardProps) => {
   return (
     <div
-      className={`hover:bg-surface-hover relative mb-1 cursor-pointer rounded-md p-3 transition-colors duration-200 ${active ? 'bg-brand' : 'bg-transparent'}`}
+      className={classNames(
+        'hover:bg-surface-hover relative mb-1 cursor-pointer rounded-md p-3 transition-colors duration-200',
+        active ? 'bg-brand' : 'bg-transparent',
+      )}
     >
-      <div
-        className={`mb-1 truncate text-sm ${active ? 'text-white' : 'text-ink'} `}
+      <p
+        className={classNames(
+          'mb-1 truncate text-sm text-ellipsis',
+          active ? 'text-white' : 'text-ink',
+        )}
       >
         {title}
-      </div>
+      </p>
       <div
-        className={`flex gap-2 text-xs lowercase ${active ? 'text-white' : 'text-ink-muted'} `}
+        className={classNames(
+          'flex gap-2 text-xs lowercase',
+          active ? 'text-white' : 'text-ink-muted',
+        )}
       >
         <span>
           {numberOfMessages} {MESSAGES}

@@ -1,12 +1,16 @@
+import { List } from 'react-window';
+
 import { LABELS } from '@constants/labels';
+import useConversationsList from '@network/hooks/useConversationsList';
 
 import ChatHistoryCard from './ChatHistoryCard';
 
 const { LOADING_CONVERSATIONS, NO_CONVERSATIONS_FOUND } = LABELS;
 
 const ChatHistoryList = () => {
-  const isLoading: boolean = false;
-  const hasConversations = false;
+  const { isLoading, data: conversations } = useConversationsList();
+
+  const hasConversations = conversations && conversations?.length > 0;
 
   if (isLoading) {
     return (
@@ -26,13 +30,24 @@ const ChatHistoryList = () => {
   }
 
   return (
-    <div className='scrollbar flex flex-1 flex-col gap-2 overflow-y-auto p-2'>
-      <ChatHistoryCard
-        title=''
-        numberOfMessages={0}
-        numberOfImages={0}
-      />
-    </div>
+    <List
+      className='scrollbar flex flex-1 flex-col gap-2 overflow-y-auto p-2'
+      rowCount={conversations?.length || 0}
+      rowHeight={6}
+      rowProps={{ conversations }}
+      rowComponent={({ index, conversations }) => {
+        const { id, title, image_count, message_count } =
+          conversations?.[index] || {};
+        return (
+          <ChatHistoryCard
+            key={id}
+            title={title}
+            numberOfMessages={message_count}
+            numberOfImages={image_count}
+          />
+        );
+      }}
+    />
   );
 };
 

@@ -25,3 +25,6 @@ dist-ssr
 
 *.lock
 *-lock.json
+
+.env
+.env.*
