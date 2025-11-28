@@ -24,4 +24,9 @@ export const LABELS = {
 export const PLACEHOLDERS = {
   ASK_ABOUT_FASHION_TRENDS:
     'Ask about fashion trends, styles, or your uploaded images...',
+  ASK_ABOUT_TRENDS_STYLES_COLORS: 'Ask about trends, styles, or colors...',
+  HOW_CAN_I_HELP_STYLE_YOU_TODAY: 'How can I help style you today?',
+  NEED_OUTFIT_INSPIRATION_ASK_AWAY: 'Need outfit inspiration? Ask away...',
+  DESCRIBE_AN_OUTFIT_OR_UPLOAD_A_PHOTO:
+    'Describe an outfit or upload a photo...',
 };

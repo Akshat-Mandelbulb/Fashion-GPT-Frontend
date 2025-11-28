@@ -3,13 +3,16 @@ import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
 
 import UploadImageIcon from '@assets/svg/UploadImageIcon';
-import { LABELS, PLACEHOLDERS } from '@constants/labels';
+import { LABELS } from '@constants/labels';
+import AnimatedPlaceholder from './AnimatedPlaceholder';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
 const InputArea = () => {
+  const [inputFocused, setInputFocused] = useState(false);
   const [input, setInput] = useState('');
   const [selectedFiles] = useState([]);
+
   const fileInputRef = useRef(null);
 
   const handleSend = () => {};
@@ -61,19 +64,26 @@ const InputArea = () => {
             onChange={handleFileSelect}
           />
 
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSend();
-              }
-            }}
-            className='text-ink placeholder-ink-muted max-h-[200px] flex-1 resize-none border-none bg-transparent p-2 text-[15px] leading-relaxed outline-0 focus:ring-0'
-            placeholder={PLACEHOLDERS.ASK_ABOUT_FASHION_TRENDS}
-            rows={1}
-          />
+          <div className='relative flex flex-1'>
+            <AnimatedPlaceholder
+              hidden={input !== ''}
+              animate={!inputFocused}
+            />
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
+              className='text-ink max-h-[200px] flex-1 resize-none border-none bg-transparent p-2 text-[15px] leading-relaxed outline-0 focus:ring-0'
+              rows={1}
+            />
+          </div>
 
           <button
             onClick={handleSend}
