@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-@import 'tailwindcss';
-
 @theme {
   /* Defining '--font-playfair' automatically creates 
     the 'font-playfair' utility class.
