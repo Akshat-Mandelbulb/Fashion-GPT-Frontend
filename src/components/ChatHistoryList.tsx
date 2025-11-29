@@ -31,19 +31,20 @@ const ChatHistoryList = () => {
 
   return (
     <List
-      className='scrollbar flex flex-1 flex-col gap-2 overflow-y-auto p-2'
+      className='scrollbar flex flex-1 flex-col gap-2 p-2'
       rowCount={conversations?.length || 0}
-      rowHeight={6}
-      rowProps={{ conversations }}
-      rowComponent={({ index, conversations }) => {
+      rowHeight={64}
+      rowProps={{}}
+      rowComponent={({ index, style }) => {
         const { id, title, image_count, message_count } =
-          conversations?.[index] || {};
+          conversations![index] || {};
         return (
           <ChatHistoryCard
             key={id}
             title={title}
             numberOfMessages={message_count}
             numberOfImages={image_count}
+            style={style}
           />
         );
       }}

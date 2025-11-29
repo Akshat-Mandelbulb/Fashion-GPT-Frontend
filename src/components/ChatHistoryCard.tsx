@@ -1,5 +1,6 @@
 import { LABELS } from '@constants/labels';
 import { classNames } from '@utils';
+import { memo } from 'react';
 
 const { MESSAGES, IMAGES } = LABELS;
 
@@ -8,9 +9,11 @@ interface ChatHistoryCardProps {
   numberOfMessages?: number;
   numberOfImages?: number;
   active?: boolean;
+  style?: React.CSSProperties;
 }
 
 const ChatHistoryCard = ({
+  style,
   title,
   active,
   numberOfMessages,
@@ -22,6 +25,7 @@ const ChatHistoryCard = ({
         'hover:bg-surface-hover relative mb-1 cursor-pointer rounded-md p-3 transition-colors duration-200',
         active ? 'bg-brand' : 'bg-transparent',
       )}
+      style={style}
     >
       <p
         className={classNames(
@@ -48,4 +52,4 @@ const ChatHistoryCard = ({
   );
 };
 
-export default ChatHistoryCard;
+export default memo(ChatHistoryCard);
