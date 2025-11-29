@@ -4,18 +4,61 @@ import { VscSend } from 'react-icons/vsc';
 
 import UploadImageIcon from '@assets/svg/UploadImageIcon';
 import { LABELS } from '@constants/labels';
+import useCreateConversation from '@network/hooks/useCreateConversation';
+import useConversationChat from '@network/hooks/useConversationChat';
+import { useAppDispatch } from '@store';
+import { addMessage, setLoadingMessage } from '@store/reducers/messages';
+import { MessageRole } from '@ts/Chat';
+
 import AnimatedPlaceholder from './AnimatedPlaceholder';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
 const InputArea = () => {
+  const dispatch = useAppDispatch();
   const [inputFocused, setInputFocused] = useState(false);
   const [input, setInput] = useState('');
   const [selectedFiles] = useState([]);
+  const [conversationId, setConversationId] = useState('');
 
   const fileInputRef = useRef(null);
 
-  const handleSend = () => {};
+  const { mutateAsync: createConversationMutation } = useCreateConversation();
+  const { mutateAsync: conversationChatMutation } =
+    useConversationChat(conversationId);
+
+  const handleSend = async () => {
+    const query = input.trim();
+    if (!query) return;
+
+    setInput('');
+
+    dispatch(
+      addMessage({
+        id: Date.now().toString(),
+        role: MessageRole.USER,
+        text: query,
+        images: [],
+      }),
+    );
+
+    try {
+      dispatch(setLoadingMessage(true));
+      const { id: conversationId } = await createConversationMutation({
+        title: 'New Chat',
+      });
+      setConversationId(conversationId);
+
+      await conversationChatMutation({
+        conversation_id: conversationId,
+        query,
+      });
+    } catch (error) {
+      console.error('Error while sending message: ', error);
+    } finally {
+      dispatch(setLoadingMessage(false));
+    }
+  };
 
   const handleFileSelect = (e: ChangeEvent<HTMLInputElement>) => {};
 
@@ -23,7 +66,7 @@ const InputArea = () => {
 
   return (
     <div className='border-surface-hover bg-canvas border-t p-6'>
-      <div className='border-surface-hover mx-auto flex max-w-[800px] flex-col gap-2 rounded-xl border bg-white p-3 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
+      <div className='border-surface-hover mx-auto flex max-w-[800px] flex-col gap-2 rounded-xl border bg-white px-3 py-2.5 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
         {/* File Previews inside Input */}
         {selectedFiles.length > 0 && (
           <div className='flex gap-2 overflow-x-auto px-1 py-2'>
@@ -87,7 +130,7 @@ const InputArea = () => {
 
           <button
             onClick={handleSend}
-            disabled={!input.trim() && selectedFiles.length === 0}
+            disabled={selectedFiles.length > 0 && !!input.trim()}
             className='bg-brand hover:bg-brand-dark disabled:bg-line rounded-md p-2.5 text-white transition-colors disabled:cursor-not-allowed'
           >
             <VscSend className='-rotate-90' />

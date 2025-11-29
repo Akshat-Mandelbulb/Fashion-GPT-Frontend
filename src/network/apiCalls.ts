@@ -5,6 +5,8 @@ import type {
   RequestChatConversation,
   RequestCreateConversation,
   RequestListConversations,
+  ResponseChatConversation,
+  ResponseConversation,
   ResponseListConversations,
 } from '@ts/api';
 
@@ -12,11 +14,21 @@ import { _delete, _get, _post } from './instanceMethods';
 
 const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
 
-export const apiCreateConversation = (
+export const apiCreateConversation = async (
   body: RequestCreateConversation,
   config?: AxiosRequestConfig,
 ) => {
-  return _post(CONVERSATIONS_URL.CONVERSATIONS, body, config);
+  try {
+    const response = await _post<
+      ResponseConversation,
+      RequestCreateConversation | undefined
+    >(CONVERSATIONS_URL.CONVERSATIONS, body, { ...config });
+
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching conversations: ${error}`);
+    throw error;
+  }
 };
 
 export const apiListConversations = async (
@@ -73,11 +85,22 @@ export const apiUploadConversationImages = (
   );
 };
 
-export const apiChatConversation = (
+export const apiChatConversation = async (
   body: RequestChatConversation,
   config?: AxiosRequestConfig,
 ) => {
-  return _post(CONVERSATIONS_URL.CHAT(body.conversation_id), body, config);
+  try {
+    const response = await _post<ResponseChatConversation>(
+      CONVERSATIONS_URL.CHAT(body.conversation_id),
+      body,
+      config,
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching conversations: ${error}`);
+    throw error;
+  }
 };
 
 export const healthCheck = () => {

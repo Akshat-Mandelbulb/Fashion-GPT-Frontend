@@ -1,6 +1,6 @@
 export interface RequestCreateConversation {
   title: string;
-  designer_id: string;
+  designer_id?: string;
 }
 
 export interface RequestListConversations {
@@ -10,6 +10,14 @@ export interface RequestListConversations {
 export interface RequestChatConversation {
   conversation_id: string;
   query: string;
+}
+
+export interface ResponseChatConversation {
+  conversation_id: string;
+  message_id: string;
+  answer: string;
+  images: string[];
+  tokens_used: number;
 }
 
 export interface ResponseConversation {

@@ -1,20 +1,57 @@
 import { LABELS } from '@constants/labels';
 import type { Message } from '@ts/Chat';
 import { classNames } from '@utils';
+import FashionLoader from './FashionLoader';
+import { useEffect, useRef } from 'react';
 
-const { APP_NAME, YOU } = LABELS;
+const { APP_NAME, YOU, ANALYZING } = LABELS;
 
-const MessageBubble = ({ role, text, images }: Message) => {
+interface MessageBubbleProps extends Message {
+  shouldScroll: boolean;
+}
+
+export const LoadingMessage = () => (
+  <div
+    className={classNames(
+      `animate-[fadeIn_0.3s]`,
+      'border-surface-hover rounded-xl border bg-white p-6',
+    )}
+  >
+    <p className='text-brand mb-3 text-sm font-semibold tracking-wider uppercase'>
+      {APP_NAME}
+    </p>
+    <p className='text-ink leading-relaxed whitespace-pre-wrap'>
+      <FashionLoader className='mr-2 inline-block' />
+      {ANALYZING}
+    </p>
+  </div>
+);
+
+const MessageBubble = ({
+  role,
+  text,
+  images,
+  shouldScroll,
+}: MessageBubbleProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+
   const isAssistant = role === 'assistant';
 
   const showImages = images && images.length > 0;
 
+  useEffect(() => {
+    if (!isAssistant && shouldScroll) {
+      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [shouldScroll, isAssistant]);
+
   return (
     <div
+      ref={ref}
       className={classNames(
-        `animate-[fadeIn_0.3s]`,
+        `animate-[fadeIn_0.3s] py-6`,
         isAssistant
-          ? 'border-surface-hover rounded-xl border bg-white p-6'
+          ? 'border-surface-hover mb-3 rounded-xl border bg-white p-6'
           : 'px-6',
       )}
     >

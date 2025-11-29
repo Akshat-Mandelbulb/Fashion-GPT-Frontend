@@ -20,6 +20,7 @@ export const LABELS = {
     'Your personal fashion design assistant',
   UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES:
     ' Upload images and chat about your fashion choices',
+  ANALYZING: 'Analyzing...',
 };
 
 export const PLACEHOLDERS = {

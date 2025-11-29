@@ -21,3 +21,25 @@
     transform: translateY(-10px);
   }
 }
+
+.fashion-loader {
+  font-size: 24px;
+  display: inline-block;
+  animation: glow 2s infinite ease-in-out;
+}
+
+/* Glow pulse animation */
+@keyframes glow {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+}
