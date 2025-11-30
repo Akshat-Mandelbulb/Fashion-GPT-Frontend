@@ -1,8 +1,11 @@
+import { useEffect, useRef } from 'react';
+import Markdown from 'react-markdown';
+
 import { LABELS } from '@constants/labels';
 import type { Message } from '@ts/Chat';
 import { classNames } from '@utils';
+
 import FashionLoader from './FashionLoader';
-import { useEffect, useRef } from 'react';
 
 const { APP_NAME, YOU, ANALYZING } = LABELS;
 
@@ -82,9 +85,26 @@ const MessageBubble = ({
       )}
 
       {/* Text Content */}
-      <p className='text-ink leading-relaxed whitespace-pre-wrap'>
-        {messageContent}
-      </p>
+      <div className='prose prose-slate text-ink max-w-none list-disc leading-relaxed'>
+        <Markdown
+          components={{
+            ul: ({ ...props }) => (
+              <ul
+                className='mb-4 list-disc pl-5'
+                {...props}
+              />
+            ),
+            ol: ({ ...props }) => (
+              <ol
+                className='mb-4 list-decimal pl-5'
+                {...props}
+              />
+            ),
+          }}
+        >
+          {messageContent}
+        </Markdown>
+      </div>
     </div>
   );
 };
