@@ -20,16 +20,17 @@ export const LoadingMessage = () => (
     <p className='text-brand mb-3 text-sm font-semibold tracking-wider uppercase'>
       {APP_NAME}
     </p>
-    <p className='text-ink leading-relaxed whitespace-pre-wrap'>
-      <FashionLoader className='mr-2 inline-block' />
-      {ANALYZING}
-    </p>
+    <div className='text-ink flex items-center gap-2 leading-relaxed whitespace-pre-wrap'>
+      <FashionLoader className='inline-block' />
+      <span>{ANALYZING}</span>
+    </div>
   </div>
 );
 
 const MessageBubble = ({
   role,
   text,
+  content,
   images,
   shouldScroll,
 }: MessageBubbleProps) => {
@@ -38,6 +39,8 @@ const MessageBubble = ({
   const isAssistant = role === 'assistant';
 
   const showImages = images && images.length > 0;
+
+  const messageContent = content || text;
 
   useEffect(() => {
     if (!isAssistant && shouldScroll) {
@@ -79,7 +82,9 @@ const MessageBubble = ({
       )}
 
       {/* Text Content */}
-      <p className='text-ink leading-relaxed whitespace-pre-wrap'>{text}</p>
+      <p className='text-ink leading-relaxed whitespace-pre-wrap'>
+        {messageContent}
+      </p>
     </div>
   );
 };

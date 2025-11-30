@@ -31,7 +31,7 @@ const useConversationChat = (conversationId: string = '') => {
     );
 
     queryClient.setQueryData(
-      QUERY_KEYS.conversationChat(conversation_id),
+      QUERY_KEYS.conversationsList,
       (list: ResponseListConversations) => {
         const conversation = list.find(({ id }) => id === conversation_id);
         if (!conversation) return list;

@@ -11,6 +11,7 @@ import type {
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
+import type { Message } from '@ts/Chat';
 
 const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
 
@@ -62,11 +63,21 @@ export const apiDeleteConversation = (
   return _delete(CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId), config);
 };
 
-export const apiGetConversationMessages = (
+export const apiGetConversationMessages = async (
   conversationId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return _get(CONVERSATIONS_URL.MESSAGES(conversationId), config);
+  try {
+    const response = await _get<Message[]>(
+      CONVERSATIONS_URL.MESSAGES(conversationId),
+      config,
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching conversation messages: ${error}`);
+    throw error;
+  }
 };
 
 export const apiUploadConversationImages = (

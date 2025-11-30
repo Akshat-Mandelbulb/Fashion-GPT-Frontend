@@ -1,4 +1,4 @@
-import { List } from 'react-window';
+import { memo } from 'react';
 
 import { LABELS } from '@constants/labels';
 import useConversationsList from '@network/hooks/useConversationsList';
@@ -30,26 +30,18 @@ const ChatHistoryList = () => {
   }
 
   return (
-    <List
-      className='scrollbar flex flex-1 flex-col gap-2 p-2'
-      rowCount={conversations?.length || 0}
-      rowHeight={64}
-      rowProps={{}}
-      rowComponent={({ index, style }) => {
-        const { id, title, image_count, message_count } =
-          conversations![index] || {};
-        return (
-          <ChatHistoryCard
-            key={id}
-            title={title}
-            numberOfMessages={message_count}
-            numberOfImages={image_count}
-            style={style}
-          />
-        );
-      }}
-    />
+    <div className='scrollbar relative flex flex-col gap-2 overflow-y-auto p-2'>
+      {conversations?.map((conversation) => (
+        <ChatHistoryCard
+          key={conversation.id}
+          conversationId={conversation.id}
+          title={conversation.title}
+          numberOfMessages={conversation.message_count}
+          numberOfImages={conversation.image_count}
+        />
+      ))}
+    </div>
   );
 };
 
-export default ChatHistoryList;
+export default memo(ChatHistoryList);

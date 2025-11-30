@@ -6,6 +6,8 @@ export enum MessageRole {
 export interface Message {
   id: string;
   role: MessageRole;
-  text: string;
+  text?: string;
+  //! Remove content key from response
+  content?: string;
   images?: string[];
 }

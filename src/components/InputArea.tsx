@@ -6,8 +6,13 @@ import UploadImageIcon from '@assets/svg/UploadImageIcon';
 import { LABELS } from '@constants/labels';
 import useCreateConversation from '@network/hooks/useCreateConversation';
 import useConversationChat from '@network/hooks/useConversationChat';
-import { useAppDispatch } from '@store';
-import { addMessage, setLoadingMessage } from '@store/reducers/messages';
+import { useAppDispatch, useAppSelector } from '@store';
+import {
+  addMessage,
+  messageState,
+  setCurrentConversationId,
+  setLoadingMessage,
+} from '@store/reducers/messages';
 import { MessageRole } from '@ts/Chat';
 
 import AnimatedPlaceholder from './AnimatedPlaceholder';
@@ -16,16 +21,18 @@ const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
 const InputArea = () => {
   const dispatch = useAppDispatch();
+  const { currentConversationId } = useAppSelector(messageState);
+
   const [inputFocused, setInputFocused] = useState(false);
   const [input, setInput] = useState('');
   const [selectedFiles] = useState([]);
-  const [conversationId, setConversationId] = useState('');
 
   const fileInputRef = useRef(null);
 
   const { mutateAsync: createConversationMutation } = useCreateConversation();
-  const { mutateAsync: conversationChatMutation } =
-    useConversationChat(conversationId);
+  const { mutateAsync: conversationChatMutation } = useConversationChat(
+    currentConversationId ?? '',
+  );
 
   const handleSend = async () => {
     const query = input.trim();
@@ -44,10 +51,15 @@ const InputArea = () => {
 
     try {
       dispatch(setLoadingMessage(true));
-      const { id: conversationId } = await createConversationMutation({
-        title: 'New Chat',
-      });
-      setConversationId(conversationId);
+      let conversationId = currentConversationId;
+
+      if (!conversationId) {
+        const { id } = await createConversationMutation({
+          title: 'New Chat',
+        });
+        dispatch(setCurrentConversationId(id));
+        conversationId = id;
+      }
 
       await conversationChatMutation({
         conversation_id: conversationId,
