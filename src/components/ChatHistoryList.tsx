@@ -30,7 +30,7 @@ const ChatHistoryList = () => {
   }
 
   return (
-    <div className='scrollbar relative flex flex-col gap-2 overflow-y-auto p-2'>
+    <div className='scrollbar relative flex flex-col overflow-y-auto p-2'>
       {conversations?.map((conversation) => (
         <ChatHistoryCard
           key={conversation.id}

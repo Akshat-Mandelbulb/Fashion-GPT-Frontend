@@ -7,6 +7,7 @@ import type {
   RequestListConversations,
   ResponseChatConversation,
   ResponseConversation,
+  ResponseConversationImages,
   ResponseListConversations,
 } from '@ts/api';
 
@@ -80,7 +81,7 @@ export const apiGetConversationMessages = async (
   }
 };
 
-export const apiUploadConversationImages = (
+export const apiUploadConversationImages = async (
   conversationId: string,
   files: File[],
   config?: AxiosRequestConfig,
@@ -89,11 +90,21 @@ export const apiUploadConversationImages = (
 
   files.forEach((file) => formData.append('files', file));
 
-  return _post(
-    CONVERSATIONS_URL.UPLOAD_IMAGES(conversationId),
-    formData,
-    config,
-  );
+  try {
+    const response = await _post<ResponseConversationImages>(
+      CONVERSATIONS_URL.UPLOAD_IMAGES(conversationId),
+      formData,
+      {
+        ...config,
+        headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
+      },
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(`Error uploading conversation images: ${error}`);
+    throw error;
+  }
 };
 
 export const apiChatConversation = async (

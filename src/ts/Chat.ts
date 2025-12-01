@@ -1,3 +1,5 @@
+import type { ResponseChatImage } from './api';
+
 export enum MessageRole {
   USER = 'user',
   ASSISTANT = 'assistant',
@@ -9,5 +11,5 @@ export interface Message {
   text?: string;
   //! Remove content key from response
   content?: string;
-  images?: string[];
+  images?: ResponseChatImage[];
 }

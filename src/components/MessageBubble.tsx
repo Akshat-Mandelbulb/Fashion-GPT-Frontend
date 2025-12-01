@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import Markdown from 'react-markdown';
 
 import { LABELS } from '@constants/labels';
@@ -6,6 +6,7 @@ import type { Message } from '@ts/Chat';
 import { classNames } from '@utils';
 
 import FashionLoader from './FashionLoader';
+import type { ResponseChatImage } from '@ts/api';
 
 const { APP_NAME, YOU, ANALYZING } = LABELS;
 
@@ -29,6 +30,25 @@ export const LoadingMessage = () => (
     </div>
   </div>
 );
+
+const Images = memo(({ images }: { images: ResponseChatImage[] }) => {
+  return (
+    <div className='mt-2 flex flex-wrap gap-3'>
+      {images?.map(({ url }) => (
+        <div
+          key={url}
+          className='border-surface-hover h-48 w-48 overflow-hidden rounded-lg border'
+        >
+          <img
+            src={url}
+            alt='attached content'
+            className='h-full w-full object-cover'
+          />
+        </div>
+      ))}
+    </div>
+  );
+});
 
 const MessageBubble = ({
   role,
@@ -67,22 +87,7 @@ const MessageBubble = ({
       </p>
 
       {/* Image Grid (if images exist) */}
-      {showImages && (
-        <div className='mb-4 flex flex-wrap gap-3'>
-          {images.map((img, i) => (
-            <div
-              key={i}
-              className='border-surface-hover h-48 w-48 overflow-hidden rounded-lg border'
-            >
-              <img
-                src={img}
-                alt='attached content'
-                className='h-full w-full object-cover'
-              />
-            </div>
-          ))}
-        </div>
-      )}
+      {showImages && !isAssistant && <Images images={images} />}
 
       {/* Text Content */}
       <div className='prose prose-slate text-ink max-w-none list-disc leading-relaxed'>
@@ -105,6 +110,8 @@ const MessageBubble = ({
           {messageContent}
         </Markdown>
       </div>
+
+      {showImages && isAssistant && <Images images={images} />}
     </div>
   );
 };

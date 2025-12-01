@@ -12,11 +12,18 @@ export interface RequestChatConversation {
   query: string;
 }
 
+export interface ResponseChatImage {
+  url: string;
+  description: string;
+  tags?: string[];
+  colors?: string[];
+}
+
 export interface ResponseChatConversation {
   conversation_id: string;
   message_id: string;
   answer: string;
-  images: string[];
+  images: ResponseChatImage[];
   tokens_used: number;
 }
 
@@ -32,3 +39,20 @@ export interface ResponseConversation {
 }
 
 export type ResponseListConversations = ResponseConversation[];
+
+export interface ResponseImage {
+  filename: string;
+  image_id: string;
+  status: string;
+  message: string;
+  thumbnail_url: string;
+}
+
+export interface ResponseConversationImages {
+  conversation_id: string;
+  total: number;
+  successful: number;
+  failed: number;
+  results: ResponseImage[];
+  message: string;
+}

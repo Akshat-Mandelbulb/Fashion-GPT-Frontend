@@ -11,7 +11,7 @@ import type {
 } from '@ts/api';
 import { MessageRole } from '@ts/Chat';
 
-const useConversationChat = (conversationId: string = '') => {
+const useConversationChat = () => {
   const queryClient = useQueryClient();
   const dispatch = useAppDispatch();
 
@@ -52,7 +52,6 @@ const useConversationChat = (conversationId: string = '') => {
     );
   };
   return useMutation({
-    mutationKey: QUERY_KEYS.conversationChat(conversationId),
     mutationFn: (body: RequestChatConversation) => apiChatConversation(body),
     onSuccess,
   });
