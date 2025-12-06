@@ -49,9 +49,9 @@ const ChatHistoryList = () => {
   }
 
   return (
-    <div className='flex h-full w-full flex-1 flex-col overflow-y-auto pl-2'>
+    <div className='flex h-full w-full flex-1 flex-col overflow-y-auto'>
       <Virtuoso
-        className='scrollbar relative my-2 flex h-full w-full flex-1 flex-col overflow-y-auto'
+        className='scrollbar relative flex h-full w-full flex-1 flex-col overflow-y-auto'
         data={conversations}
         totalCount={conversations.length}
         itemSize={() => 64}
@@ -67,6 +67,20 @@ const ChatHistoryList = () => {
         components={{
           Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
           EmptyPlaceholder,
+          List: (props) => (
+            <div
+              className='p-2'
+              {...props}
+              style={{
+                ...props.style,
+                paddingTop:
+                  (parseFloat(String(props.style?.paddingTop || 0)) || 0) + 10,
+                paddingBottom:
+                  (parseFloat(String(props.style?.paddingBottom || 0)) || 0) +
+                  10,
+              }}
+            />
+          ),
         }}
         endReached={() => hasNextPage && fetchNextPage()}
       />
