@@ -18,7 +18,7 @@ export const LoadingMessage = memo(() => (
   <div
     className={classNames(
       `animate-[fadeIn_0.3s]`,
-      'border-surface-hover rounded-xl border bg-white p-6',
+      'border-surface-hover w-full rounded-xl border bg-white p-6',
     )}
   >
     <p className='text-brand mb-3 text-sm font-semibold tracking-wider uppercase'>

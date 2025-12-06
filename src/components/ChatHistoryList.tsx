@@ -82,7 +82,7 @@ const ChatHistoryList = () => {
             />
           ),
         }}
-        endReached={() => hasNextPage && fetchNextPage()}
+        endReached={() => hasNextPage && !isFetchingNextPage && fetchNextPage()}
       />
     </div>
   );

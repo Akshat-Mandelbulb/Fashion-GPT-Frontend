@@ -133,7 +133,7 @@ const InputArea = () => {
 
   return (
     <div className='border-surface-hover bg-canvas border-t p-6'>
-      <div className='border-surface-hover mx-auto flex max-w-[800px] flex-col gap-2 rounded-xl border bg-white px-3 py-2.5 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
+      <div className='border-surface-hover mx-auto flex max-w-[1000px] flex-col gap-2 rounded-xl border bg-white px-3 py-2.5 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
         {/* File Previews inside Input */}
         {hasFiles && (
           <>
