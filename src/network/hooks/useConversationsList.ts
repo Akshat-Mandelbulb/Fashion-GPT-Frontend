@@ -21,7 +21,7 @@ const useConversationsList = (enabled: boolean = true) => {
     queryFn: ({ pageParam }) => apiListConversations({ offset: pageParam }),
     initialPageParam: 0,
     getNextPageParam: ({ limit, offset, total }) => {
-      if (total === offset + limit) return undefined;
+      if (total < offset + limit) return undefined;
       return limit + offset;
     },
     enabled,

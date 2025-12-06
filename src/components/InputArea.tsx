@@ -1,11 +1,10 @@
-import { useCallback, useRef, useState, type ChangeEvent } from 'react';
+import { memo, useCallback, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
 
 import UploadImageIcon from '@assets/svg/UploadImageIcon';
 import { LABELS } from '@constants/labels';
-import useCreateConversation from '@network/hooks/useCreateConversation';
 import useConversationChat from '@network/hooks/useConversationChat';
 import { useAppDispatch, useAppSelector } from '@store';
 import {
@@ -14,10 +13,9 @@ import {
   setCurrentConversationId,
   setLoadingMessage,
 } from '@store/reducers/messages';
-import { MessageRole } from '@ts/Chat';
+import { MessageRole, type Message } from '@ts/Chat';
 
 import AnimatedPlaceholder from './AnimatedPlaceholder';
-import useConversationImages from '@network/hooks/useConversationImages';
 import type { ResponseChatImage } from '@ts/api';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
@@ -37,8 +35,6 @@ const InputArea = () => {
 
   const hasFiles = selectedFiles.length > 0;
 
-  const { mutateAsync: createConversationMutation } = useCreateConversation();
-  const { mutateAsync: conversationImagesMutation } = useConversationImages();
   const { mutateAsync: conversationChatMutation } = useConversationChat();
 
   const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
@@ -62,39 +58,34 @@ const InputArea = () => {
       description: index.toString(),
     }));
 
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: MessageRole.USER,
+      text: query,
+      images: previewImages,
+      createdAt: Date.now(),
+      conversationId: '',
+    };
+
     dispatch(
       addMessage({
-        id: Date.now().toString(),
-        role: MessageRole.USER,
-        text: query,
-        images: previewImages,
+        ...userMessage,
+        replaceable: true,
       }),
     );
 
+    dispatch(setCurrentConversationId(undefined));
+
     try {
       dispatch(setLoadingMessage(true));
-      let conversationId = currentConversationId;
-
-      if (!conversationId) {
-        const { id } = await createConversationMutation({
-          title: 'New Chat',
-        });
-        dispatch(setCurrentConversationId(id));
-        conversationId = id;
-        navigate(`/chat/${id}`, { replace: true });
-      }
-
-      if (hasFiles) {
-        await conversationImagesMutation({
-          conversationId,
-          files: selectedFiles,
-        });
-      }
-
-      await conversationChatMutation({
-        conversationId,
+      const response = await conversationChatMutation({
+        conversationId: currentConversationId,
         query,
       });
+
+      if (!currentConversationId && response?.user?.conversationId) {
+        navigate(`/chat/${response.user.conversationId}`);
+      }
     } catch (error) {
       console.error('Error while sending message: ', error);
     } finally {
@@ -132,7 +123,7 @@ const InputArea = () => {
         }}
         onFocus={() => setInputFocused(true)}
         onBlur={() => setInputFocused(false)}
-        className='text-ink scrollbar field-sizing-content max-h-[200px] min-h-[40px] w-full flex-1 resize-none border-none bg-transparent p-2 text-[15px] leading-relaxed outline-0 focus:ring-0'
+        className='text-ink scrollbar field-sizing-content max-h-[200px] min-h-10 w-full flex-1 resize-none border-none bg-transparent p-2 text-[15px] leading-relaxed outline-0 focus:ring-0'
         rows={6}
         autoFocus
         onInput={handleInput}
@@ -215,4 +206,4 @@ const InputArea = () => {
   );
 };
 
-export default InputArea;
+export default memo(InputArea);

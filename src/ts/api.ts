@@ -1,4 +1,4 @@
-import type { Conversation, Message } from './Chat';
+import type { Conversation, Message, MessageRole } from './Chat';
 
 export interface PaginatedResponse<T> {
   limit: number;
@@ -23,8 +23,8 @@ export interface RequestListConversations extends PaginatedRequest {
 }
 
 export interface RequestChatConversation {
-  conversationId: string;
   query: string;
+  conversationId?: string;
 }
 
 export interface ResponseChatImage {
@@ -34,9 +34,14 @@ export interface ResponseChatImage {
   colors?: string[];
 }
 
-export type ResponseChatConversations = PaginatedResponse<Message>;
+export type ResponseMessages = PaginatedResponse<Message>;
 
 export type ResponseListConversations = PaginatedResponse<Conversation>;
+
+export interface ResponseChat {
+  [MessageRole.USER]: Message;
+  [MessageRole.ASSISTANT]: Message;
+}
 
 export interface ResponseImage {
   filename: string;

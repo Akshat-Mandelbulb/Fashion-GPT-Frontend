@@ -7,32 +7,20 @@ import {
 import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
 import { useAppDispatch } from '@store';
-import { addMessage } from '@store/reducers/messages';
+import { addMessage, setCurrentConversationId } from '@store/reducers/messages';
 import type {
   RequestChatConversation,
-  ResponseChatConversation,
+  ResponseChat,
   ResponseListConversations,
 } from '@ts/api';
-import { MessageRole } from '@ts/Chat';
 
 const useConversationChat = () => {
   const queryClient = useQueryClient();
   const dispatch = useAppDispatch();
 
-  const onSuccess = ({
-    images,
-    conversationId,
-    answer,
-    messageId,
-  }: ResponseChatConversation) => {
-    dispatch(
-      addMessage({
-        id: messageId,
-        role: MessageRole.ASSISTANT,
-        text: answer,
-        images,
-      }),
-    );
+  const onSuccess = ({ user, assistant }: ResponseChat) => {
+    dispatch(setCurrentConversationId(user.conversationId));
+    dispatch(addMessage([user, assistant]));
 
     queryClient.setQueryData(
       QUERY_KEYS.conversationsList,
@@ -41,14 +29,17 @@ const useConversationChat = () => {
           ...list,
           pages: list.pages?.map((page) => {
             const paginatedConversation = page.results.find(
-              ({ id }) => id === conversationId,
+              ({ id }) => id === user.conversationId,
             );
             if (!paginatedConversation) return page;
 
             return {
               ...page,
               messageCount: paginatedConversation.messageCount + 1,
-              imageCount: paginatedConversation.imageCount + images.length,
+              imageCount:
+                paginatedConversation.imageCount +
+                (user.images?.length ?? 0) +
+                (assistant.images?.length ?? 0),
             };
           }),
         };

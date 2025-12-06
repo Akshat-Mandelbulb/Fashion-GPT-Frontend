@@ -2,14 +2,17 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { Message } from '@ts/Chat';
 
+interface StateMessage extends Message {
+  replaceable?: boolean;
+}
+
 interface MessageState {
-  currentConversationId: string | null;
-  messages: Message[];
+  messages: StateMessage[];
   loading: boolean;
+  currentConversationId?: string;
 }
 
 const initialState: MessageState = {
-  currentConversationId: null,
   messages: [],
   loading: false,
 };
@@ -20,7 +23,7 @@ const messageSlice = createSlice({
   reducers: {
     setCurrentConversationId: (
       state,
-      { payload }: PayloadAction<string | null>,
+      { payload }: PayloadAction<string | undefined>,
     ) => {
       state.currentConversationId = payload;
     },
@@ -33,11 +36,24 @@ const messageSlice = createSlice({
       state.currentConversationId = payload.conversationId;
       state.messages = payload.messages;
     },
-    addMessage: (state, { payload }: PayloadAction<Message>) => {
-      state.messages.push(payload);
+    addMessage: (
+      state,
+      { payload }: PayloadAction<StateMessage | StateMessage[]>,
+    ) => {
+      const lastMessage = state.messages[state.messages.length - 1];
+
+      if (lastMessage?.replaceable) {
+        state.messages.pop();
+      }
+
+      if (Array.isArray(payload)) {
+        state.messages.push(...payload);
+      } else {
+        state.messages.push(payload);
+      }
     },
     clearMessages: (state) => {
-      state.currentConversationId = null;
+      state.currentConversationId = undefined;
       state.messages = [];
     },
     setLoadingMessage: (state, { payload }: PayloadAction<boolean>) => {

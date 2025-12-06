@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   useInfiniteQuery,
   type InfiniteData,
@@ -7,13 +7,17 @@ import {
 
 import { apiGetConversationMessages } from '@network/apiCalls';
 import { QUERY_KEYS } from '@constants/query';
-import type { ResponseChatConversations } from '@ts/api';
+import type { ResponseMessages } from '@ts/api';
+import { useAppDispatch } from '@store';
+import { setMessages } from '@store/reducers/messages';
 
 const useConversationMessages = (conversationId?: string) => {
+  const dispatch = useAppDispatch();
+
   const { data, ...rest } = useInfiniteQuery<
-    ResponseChatConversations,
+    ResponseMessages,
     Error,
-    InfiniteData<ResponseChatConversations>,
+    InfiniteData<ResponseMessages>,
     QueryKey,
     number
   >({
@@ -26,6 +30,10 @@ const useConversationMessages = (conversationId?: string) => {
       if (total === offset + limit) return undefined;
       return limit + offset;
     },
+    refetchOnMount: true,
+    refetchOnReconnect: true,
+    refetchOnWindowFocus: false,
+    staleTime: 60 * 60 * 1000,
   });
 
   const messages = useMemo(
@@ -34,7 +42,13 @@ const useConversationMessages = (conversationId?: string) => {
   );
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
 
-  return { ...rest, messages, total };
+  useEffect(() => {
+    if (conversationId) {
+      dispatch(setMessages({ conversationId, messages }));
+    }
+  }, [messages, conversationId, dispatch]);
+
+  return { ...rest, total };
 };
 
 export default useConversationMessages;

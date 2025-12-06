@@ -2,11 +2,11 @@ import { memo, useEffect, useRef } from 'react';
 import Markdown from 'react-markdown';
 
 import { LABELS } from '@constants/labels';
+import type { ResponseChatImage } from '@ts/api';
 import type { Message } from '@ts/Chat';
 import { classNames } from '@utils';
 
 import FashionLoader from './FashionLoader';
-import type { ResponseChatImage } from '@ts/api';
 
 const { APP_NAME, YOU, ANALYZING } = LABELS;
 
@@ -14,7 +14,7 @@ interface MessageBubbleProps extends Message {
   shouldScroll: boolean;
 }
 
-export const LoadingMessage = () => (
+export const LoadingMessage = memo(() => (
   <div
     className={classNames(
       `animate-[fadeIn_0.3s]`,
@@ -29,7 +29,7 @@ export const LoadingMessage = () => (
       <span>{ANALYZING}</span>
     </div>
   </div>
-);
+));
 
 const Images = memo(({ images }: { images: ResponseChatImage[] }) => {
   return (
@@ -113,4 +113,4 @@ const MessageBubble = ({
   );
 };
 
-export default MessageBubble;
+export default memo(MessageBubble);

@@ -68,7 +68,7 @@ const ChatHistoryList = () => {
           Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
           EmptyPlaceholder,
         }}
-        endReached={() => fetchNextPage()}
+        endReached={() => hasNextPage && fetchNextPage()}
       />
     </div>
   );

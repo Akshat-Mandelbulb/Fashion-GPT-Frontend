@@ -8,8 +8,8 @@ export const API_URLS = {
     CONVERSATIONS: '/api/conversations',
     CONVERSATIONS_ID: (conversationId: string) =>
       `/api/conversations/${conversationId}`,
-    CHAT: (conversationId: string) =>
-      `/api/conversations/${conversationId}/chat`,
+    CHAT: (conversationId?: string) =>
+      `/api/conversations${conversationId ? `/${conversationId}` : ''}/chat`,
     UPLOAD_IMAGES: (conversationId: string) =>
       `/api/conversations/${conversationId}/images`,
     MESSAGES: (conversationId: string) =>

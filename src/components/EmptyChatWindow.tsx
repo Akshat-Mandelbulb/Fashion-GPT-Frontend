@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { LABELS } from '@constants/labels';
 
 import FeatureInfoTiles from './FeatureInfoTiles';
@@ -21,4 +22,4 @@ const EmptyChatWindow = () => {
   );
 };
 
-export default EmptyChatWindow;
+export default memo(EmptyChatWindow);

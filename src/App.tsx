@@ -1,8 +1,9 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import ChatWindow from '@components/ChatWindow';
 import Sidebar from '@components/Sidebar';
+import { ROUTES } from '@constants/routes';
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -13,18 +14,18 @@ const App = () => {
         <Sidebar />
         <Routes>
           <Route
-            path='/chat'
+            path={ROUTES.CHAT}
             element={<ChatWindow />}
           />
           <Route
-            path='/chat/:conversationId'
+            path={ROUTES.CHAT_CONVERSATION}
             element={<ChatWindow />}
           />
           <Route
             path='*'
             element={
               <Navigate
-                to='/chat'
+                to={ROUTES.CHAT}
                 replace
               />
             }

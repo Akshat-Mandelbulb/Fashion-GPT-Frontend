@@ -5,13 +5,14 @@ import type {
   RequestChatConversation,
   RequestCreateConversation,
   RequestListConversations,
-  ResponseChatConversations,
+  ResponseMessages,
   ResponseConversationImages,
   ResponseListConversations,
+  ResponseChat,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
-import type { Conversation, Message } from '@ts/Chat';
+import type { Conversation } from '@ts/Chat';
 
 const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
 
@@ -69,7 +70,7 @@ export const apiGetConversationMessages = async (
   config?: AxiosRequestConfig,
 ) => {
   try {
-    const response = await _get<ResponseChatConversations>(
+    const response = await _get<ResponseMessages>(
       CONVERSATIONS_URL.MESSAGES(conversationId),
       { ...config, params },
     );
@@ -112,7 +113,7 @@ export const apiChatConversation = async (
   config?: AxiosRequestConfig,
 ) => {
   try {
-    const response = await _post<Message>(
+    const response = await _post<ResponseChat>(
       CONVERSATIONS_URL.CHAT(body.conversationId),
       body,
       config,
