@@ -10,9 +10,9 @@ import type {
   ResponseConversationImages,
   ResponseListConversations,
 } from '@ts/api';
+import type { Message } from '@ts/Chat';
 
 import { _delete, _get, _post } from './instanceMethods';
-import type { Message } from '@ts/Chat';
 
 const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
 
@@ -113,7 +113,7 @@ export const apiChatConversation = async (
 ) => {
   try {
     const response = await _post<ResponseChatConversation>(
-      CONVERSATIONS_URL.CHAT(body.conversation_id),
+      CONVERSATIONS_URL.CHAT(body.conversationId),
       body,
       config,
     );

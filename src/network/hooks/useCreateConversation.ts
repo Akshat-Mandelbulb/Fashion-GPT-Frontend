@@ -20,9 +20,9 @@ const useCreateConversation = () => {
     mutationKey: QUERY_KEYS.createConversation,
     mutationFn: ({
       title,
-      designer_id = 'demo-designer',
+      designerId = 'demo-designer',
     }: RequestCreateConversation) =>
-      apiCreateConversation({ title, designer_id }),
+      apiCreateConversation({ title, designerId }),
     onSuccess: insertNewChatInConversationList,
   });
 };

@@ -1,3 +1,5 @@
+@use './index.css';
+
 .animate-slide-cycle {
   animation: slideCycle 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   animation-delay: 3s;
@@ -42,4 +44,27 @@
     opacity: 0.5;
     transform: scale(1);
   }
+}
+
+/* Skeleton Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  /* Using hex codes since variables are not resolving correctly */
+  background: #e5dbce;
+  background: linear-gradient(
+    90deg,
+    #e5dbce 25%,
+    rgba(#a39a95, 0.5) 50%,
+    #e5dbce 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
 }

@@ -41,7 +41,7 @@ const ChatHistoryCard = ({
   return (
     <button
       className={classNames(
-        'hover:bg-surface-hover relative mb-1 flex w-auto cursor-pointer flex-col items-start rounded-md p-3 transition-colors duration-200',
+        'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-col items-start rounded-md p-3 transition-colors duration-200',
         isActive ? 'bg-brand pointer-events-none' : 'bg-transparent',
       )}
       style={style}

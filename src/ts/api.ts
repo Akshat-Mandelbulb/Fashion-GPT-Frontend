@@ -1,14 +1,24 @@
+export interface PaginatedResponse<T> {
+  limit: number;
+  offset: number;
+  results: T[];
+  size: number;
+  total: number;
+}
+
 export interface RequestCreateConversation {
   title: string;
-  designer_id?: string;
+  designerId?: string;
 }
 
 export interface RequestListConversations {
-  designer_id: string | null;
+  designerId?: string;
+  limit?: number;
+  offset?: number;
 }
 
 export interface RequestChatConversation {
-  conversation_id: string;
+  conversationId: string;
   query: string;
 }
 
@@ -20,36 +30,35 @@ export interface ResponseChatImage {
 }
 
 export interface ResponseChatConversation {
-  conversation_id: string;
-  message_id: string;
+  conversationId: string;
+  messageId: string;
   answer: string;
   images: ResponseChatImage[];
-  tokens_used: number;
+  tokensUsed: number;
 }
 
 export interface ResponseConversation {
+  createdAt: number;
+  designerId: string;
   id: string;
+  imageCount: number;
+  messageCount: number;
   title: string;
-  azure_index_name: string;
-  designer_id: string;
-  created_at: string;
-  updated_at: string;
-  message_count: number;
-  image_count: number;
+  updatedAt: number;
 }
 
-export type ResponseListConversations = ResponseConversation[];
+export type ResponseListConversations = PaginatedResponse<ResponseConversation>;
 
 export interface ResponseImage {
   filename: string;
-  image_id: string;
+  imageId: string;
   status: string;
   message: string;
-  thumbnail_url: string;
+  thumbnailUrl: string;
 }
 
 export interface ResponseConversationImages {
-  conversation_id: string;
+  conversationId: string;
   total: number;
   successful: number;
   failed: number;

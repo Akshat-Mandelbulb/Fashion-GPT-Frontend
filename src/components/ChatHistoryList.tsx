@@ -1,45 +1,75 @@
 import { memo } from 'react';
+import { Virtuoso } from 'react-virtuoso';
 
 import { LABELS } from '@constants/labels';
 import useConversationsList from '@network/hooks/useConversationsList';
 
 import ChatHistoryCard from './ChatHistoryCard';
+import ChatCardSkeleton from './skeletons/ChatCardSkeleton';
 
-const { LOADING_CONVERSATIONS, NO_CONVERSATIONS_FOUND } = LABELS;
+const { NO_CONVERSATIONS_FOUND } = LABELS;
+
+const Footer = ({ loading }: { loading: boolean }) => {
+  if (!loading) return null;
+
+  return (
+    <>
+      <ChatCardSkeleton />
+      <ChatCardSkeleton />
+      <ChatCardSkeleton />
+    </>
+  );
+};
+
+const EmptyPlaceholder = () => {
+  return (
+    <div className='text-ink-muted flex flex-1 flex-col items-center justify-center py-6'>
+      <p className='text-sm'>{NO_CONVERSATIONS_FOUND}</p>
+    </div>
+  );
+};
 
 const ChatHistoryList = () => {
-  const { isLoading, data: conversations } = useConversationsList();
-
-  const hasConversations = conversations && conversations?.length > 0;
+  const {
+    isLoading,
+    conversations,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useConversationsList();
 
   if (isLoading) {
     return (
-      <div className='text-ink-muted flex flex-1 flex-col items-center justify-center gap-3 py-10'>
-        <div className='border-line border-t-brand h-6 w-6 animate-spin rounded-full border-[3px]' />
-        <p className='text-sm'>{LOADING_CONVERSATIONS}</p>
-      </div>
-    );
-  }
-
-  if (!hasConversations) {
-    return (
-      <div className='text-ink-muted flex flex-1 flex-col items-center justify-center py-6'>
-        <p className='text-sm'>{NO_CONVERSATIONS_FOUND}</p>
-      </div>
+      <>
+        <ChatCardSkeleton />
+        <ChatCardSkeleton />
+        <ChatCardSkeleton />
+      </>
     );
   }
 
   return (
-    <div className='scrollbar relative flex flex-col overflow-y-auto p-2'>
-      {conversations?.map((conversation) => (
-        <ChatHistoryCard
-          key={conversation.id}
-          conversationId={conversation.id}
-          title={conversation.title}
-          numberOfMessages={conversation.message_count}
-          numberOfImages={conversation.image_count}
-        />
-      ))}
+    <div className='flex h-full w-full flex-1 flex-col overflow-y-auto pl-2'>
+      <Virtuoso
+        className='scrollbar relative my-2 flex h-full w-full flex-1 flex-col overflow-y-auto'
+        data={conversations}
+        totalCount={conversations.length}
+        itemSize={() => 64}
+        itemContent={(_, { id, imageCount, messageCount, title }) => (
+          <ChatHistoryCard
+            key={id}
+            conversationId={id}
+            title={title}
+            numberOfMessages={messageCount}
+            numberOfImages={imageCount}
+          />
+        )}
+        components={{
+          Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
+          EmptyPlaceholder,
+        }}
+        endReached={() => fetchNextPage()}
+      />
     </div>
   );
 };

@@ -1,18 +1,43 @@
-import { useQuery } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  type InfiniteData,
+  type QueryKey,
+} from '@tanstack/react-query';
 
 import { QUERY_KEYS } from '@constants/query';
 import { apiListConversations } from '@network/apiCalls';
+import type { ResponseListConversations } from '@ts/api';
+import { useMemo } from 'react';
 
 const useConversationsList = (enabled: boolean = true) => {
-  return useQuery({
+  const { data, ...rest } = useInfiniteQuery<
+    ResponseListConversations,
+    Error,
+    InfiniteData<ResponseListConversations>,
+    QueryKey,
+    number
+  >({
     queryKey: QUERY_KEYS.conversationsList,
-    queryFn: () => apiListConversations(),
+    queryFn: ({ pageParam }) => apiListConversations({ offset: pageParam }),
+    initialPageParam: 0,
+    getNextPageParam: ({ limit, offset, total }) => {
+      if (total === offset + limit) return undefined;
+      return limit + offset;
+    },
     enabled,
     refetchOnMount: true,
     refetchOnReconnect: true,
     refetchOnWindowFocus: false,
     staleTime: 60 * 60 * 1000,
   });
+
+  const conversations = useMemo(
+    () => (data?.pages ?? []).flatMap(({ results }) => results),
+    [data],
+  );
+  const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
+
+  return { ...rest, conversations, total };
 };
 
 export default useConversationsList;

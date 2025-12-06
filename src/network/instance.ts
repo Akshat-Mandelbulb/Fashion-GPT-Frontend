@@ -7,4 +7,11 @@ const instance = axios.create({
   },
 });
 
+instance.interceptors.response.use(
+  (response) => response.data,
+  (error) => {
+    throw error;
+  },
+);
+
 export default instance;
