@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState, type ChangeEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
 
@@ -22,6 +23,7 @@ import type { ResponseChatImage } from '@ts/api';
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
 const InputArea = () => {
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { currentConversationId } = useAppSelector(messageState);
 
@@ -79,6 +81,7 @@ const InputArea = () => {
         });
         dispatch(setCurrentConversationId(id));
         conversationId = id;
+        navigate(`/chat/${id}`, { replace: true });
       }
 
       if (hasFiles) {
@@ -89,7 +92,7 @@ const InputArea = () => {
       }
 
       await conversationChatMutation({
-        conversation_id: conversationId,
+        conversationId,
         query,
       });
     } catch (error) {

@@ -5,14 +5,13 @@ import type {
   RequestChatConversation,
   RequestCreateConversation,
   RequestListConversations,
-  ResponseChatConversation,
-  ResponseConversation,
+  ResponseChatConversations,
   ResponseConversationImages,
   ResponseListConversations,
 } from '@ts/api';
-import type { Message } from '@ts/Chat';
 
 import { _delete, _get, _post } from './instanceMethods';
+import type { Conversation, Message } from '@ts/Chat';
 
 const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
 
@@ -22,11 +21,11 @@ export const apiCreateConversation = async (
 ) => {
   try {
     const response = await _post<
-      ResponseConversation,
+      Conversation,
       RequestCreateConversation | undefined
     >(CONVERSATIONS_URL.CONVERSATIONS, body, { ...config });
 
-    return response.data;
+    return response;
   } catch (error) {
     console.error(`Error fetching conversations: ${error}`);
     throw error;
@@ -43,7 +42,7 @@ export const apiListConversations = async (
       RequestListConversations | undefined
     >(CONVERSATIONS_URL.CONVERSATIONS, { ...config, params });
 
-    return response.data;
+    return response;
   } catch (error) {
     console.error(`Error fetching conversations: ${error}`);
     throw error;
@@ -66,15 +65,16 @@ export const apiDeleteConversation = (
 
 export const apiGetConversationMessages = async (
   conversationId: string,
+  params: RequestListConversations,
   config?: AxiosRequestConfig,
 ) => {
   try {
-    const response = await _get<Message[]>(
+    const response = await _get<ResponseChatConversations>(
       CONVERSATIONS_URL.MESSAGES(conversationId),
-      config,
+      { ...config, params },
     );
 
-    return response.data;
+    return response;
   } catch (error) {
     console.error(`Error fetching conversation messages: ${error}`);
     throw error;
@@ -100,7 +100,7 @@ export const apiUploadConversationImages = async (
       },
     );
 
-    return response.data;
+    return response;
   } catch (error) {
     console.error(`Error uploading conversation images: ${error}`);
     throw error;
@@ -112,13 +112,13 @@ export const apiChatConversation = async (
   config?: AxiosRequestConfig,
 ) => {
   try {
-    const response = await _post<ResponseChatConversation>(
+    const response = await _post<Message>(
       CONVERSATIONS_URL.CHAT(body.conversationId),
       body,
       config,
     );
 
-    return response.data;
+    return response;
   } catch (error) {
     console.error(`Error fetching conversations: ${error}`);
     throw error;

@@ -1,16 +1,16 @@
 import { useRef } from 'react';
+import { useParams } from 'react-router-dom';
 
-import { useAppSelector } from '@store';
-import { messageState } from '@store/reducers/messages';
+import useConversationMessages from '@network/hooks/useConversationsMessages';
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
 import MessageBubble, { LoadingMessage } from './MessageBubble';
 
 const ChatWindow = () => {
+  const { conversationId } = useParams();
+  const { messages, isLoading } = useConversationMessages(conversationId);
   const messagesEndRef = useRef(null);
-
-  const { messages, loading } = useAppSelector(messageState);
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
@@ -27,7 +27,7 @@ const ChatWindow = () => {
                 shouldScroll={index === messages.length - 1}
               />
             ))}
-            {loading && <LoadingMessage />}
+            {isLoading && <LoadingMessage />}
             <div ref={messagesEndRef} />
           </div>
         )}

@@ -1,12 +1,9 @@
 import { memo } from 'react';
 
+import { useNavigate } from 'react-router-dom';
 import { LABELS } from '@constants/labels';
-import useConversationMessages from '@network/hooks/useConversationsMessages';
-import { useAppDispatch, useAppSelector } from '@store';
-import {
-  messageState,
-  setCurrentConversationId,
-} from '@store/reducers/messages';
+import { useAppSelector } from '@store';
+import { messageState } from '@store/reducers/messages';
 import { classNames } from '@utils';
 
 const { MESSAGES, IMAGES } = LABELS;
@@ -26,16 +23,13 @@ const ChatHistoryCard = ({
   numberOfMessages,
   numberOfImages,
 }: ChatHistoryCardProps) => {
-  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { currentConversationId } = useAppSelector(messageState);
 
   const isActive = currentConversationId === conversationId;
 
-  const { mutate: fetch } = useConversationMessages();
-
-  const handleClick = async () => {
-    dispatch(setCurrentConversationId(conversationId));
-    fetch(conversationId);
+  const handleClick = () => {
+    navigate(`/chat/${conversationId}`);
   };
 
   return (

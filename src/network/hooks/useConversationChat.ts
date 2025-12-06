@@ -1,4 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  useMutation,
+  useQueryClient,
+  type InfiniteData,
+} from '@tanstack/react-query';
 
 import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
@@ -17,13 +21,13 @@ const useConversationChat = () => {
 
   const onSuccess = ({
     images,
-    conversation_id,
+    conversationId,
     answer,
-    message_id,
+    messageId,
   }: ResponseChatConversation) => {
     dispatch(
       addMessage({
-        id: message_id,
+        id: messageId,
         role: MessageRole.ASSISTANT,
         text: answer,
         images,
@@ -32,22 +36,22 @@ const useConversationChat = () => {
 
     queryClient.setQueryData(
       QUERY_KEYS.conversationsList,
-      (list: ResponseListConversations) => {
-        const conversation = list.find(({ id }) => id === conversation_id);
-        if (!conversation) return list;
+      (list: InfiniteData<ResponseListConversations>) => {
+        return {
+          ...list,
+          pages: list.pages?.map((page) => {
+            const paginatedConversation = page.results.find(
+              ({ id }) => id === conversationId,
+            );
+            if (!paginatedConversation) return page;
 
-        return list.map((item) => {
-          const { id, image_count, message_count } = item;
-
-          if (id === conversation_id) {
             return {
-              ...item,
-              message_count: message_count + 1,
-              image_count: image_count + images.length,
+              ...page,
+              messageCount: paginatedConversation.messageCount + 1,
+              imageCount: paginatedConversation.imageCount + images.length,
             };
-          }
-          return item;
-        });
+          }),
+        };
       },
     );
   };

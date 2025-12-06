@@ -1,3 +1,5 @@
+import type { Conversation, Message } from './Chat';
+
 export interface PaginatedResponse<T> {
   limit: number;
   offset: number;
@@ -6,15 +8,18 @@ export interface PaginatedResponse<T> {
   total: number;
 }
 
+export interface PaginatedRequest {
+  limit?: number;
+  offset?: number;
+}
+
 export interface RequestCreateConversation {
   title: string;
   designerId?: string;
 }
 
-export interface RequestListConversations {
+export interface RequestListConversations extends PaginatedRequest {
   designerId?: string;
-  limit?: number;
-  offset?: number;
 }
 
 export interface RequestChatConversation {
@@ -29,25 +34,9 @@ export interface ResponseChatImage {
   colors?: string[];
 }
 
-export interface ResponseChatConversation {
-  conversationId: string;
-  messageId: string;
-  answer: string;
-  images: ResponseChatImage[];
-  tokensUsed: number;
-}
+export type ResponseChatConversations = PaginatedResponse<Message>;
 
-export interface ResponseConversation {
-  createdAt: number;
-  designerId: string;
-  id: string;
-  imageCount: number;
-  messageCount: number;
-  title: string;
-  updatedAt: number;
-}
-
-export type ResponseListConversations = PaginatedResponse<ResponseConversation>;
+export type ResponseListConversations = PaginatedResponse<Conversation>;
 
 export interface ResponseImage {
   filename: string;

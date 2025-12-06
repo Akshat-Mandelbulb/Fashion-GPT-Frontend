@@ -53,7 +53,6 @@ const Images = memo(({ images }: { images: ResponseChatImage[] }) => {
 const MessageBubble = ({
   role,
   text,
-  content,
   images,
   shouldScroll,
 }: MessageBubbleProps) => {
@@ -62,8 +61,6 @@ const MessageBubble = ({
   const isAssistant = role === 'assistant';
 
   const showImages = images && images.length > 0;
-
-  const messageContent = content || text;
 
   useEffect(() => {
     if (!isAssistant && shouldScroll) {
@@ -107,7 +104,7 @@ const MessageBubble = ({
             ),
           }}
         >
-          {messageContent}
+          {text}
         </Markdown>
       </div>
 
