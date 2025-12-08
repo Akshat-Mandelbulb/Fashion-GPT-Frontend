@@ -1,4 +1,11 @@
-import { memo, useCallback, useRef, useState, type ChangeEvent } from 'react';
+import {
+  memo,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from 'react';
 import { useNavigate } from 'react-router-dom';
 import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
@@ -32,6 +39,7 @@ const InputArea = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const cursorRef = useRef<number>(0);
 
   const hasFiles = selectedFiles.length > 0;
 
@@ -39,8 +47,16 @@ const InputArea = () => {
 
   const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
     const target = e.currentTarget;
+    cursorRef.current = target.selectionStart || 0;
     setInputSeparated(target.clientHeight > 50);
   };
+
+  useLayoutEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.setSelectionRange(cursorRef.current, cursorRef.current);
+      inputRef.current.focus();
+    }
+  }, [inputSeparated]);
 
   const handleSend = async () => {
     const query = input.trim();
