@@ -83,7 +83,7 @@ const ChatWindow = () => {
           EmptyPlaceholder: () => <EmptyChatWindow />,
           List: (props) => (
             <div
-              className='mx-auto max-w-[1000px]'
+              className='mx-auto flex max-w-[1000px] flex-col gap-3'
               {...props}
               style={{
                 ...props.style,
