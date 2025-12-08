@@ -6,8 +6,10 @@ import { classNames } from '@utils';
 import MessageImages from './MessageImages';
 import MessageContent from './MessageContent';
 import MessageHeader from './MessageHeader';
+import ShimmerBubble from './ShimmerBubble';
 
 const MessageBubble = ({
+  id,
   role,
   text,
   images,
@@ -25,6 +27,8 @@ const MessageBubble = ({
       ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [isOptimistic]);
+
+  if (!id) return <ShimmerBubble />;
 
   return (
     <div

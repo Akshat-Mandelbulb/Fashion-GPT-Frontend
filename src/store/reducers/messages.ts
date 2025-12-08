@@ -5,6 +5,7 @@ import type { Message } from '@ts/Chat';
 interface MessageState {
   loading: boolean;
   newConversationLoading?: boolean;
+  newMessageLoading?: Partial<Message>;
   inputMessage?: Message;
   currentConversationId?: string;
 }
@@ -27,6 +28,9 @@ const messageSlice = createSlice({
     setNewConversationLoading: (state, { payload }: PayloadAction<boolean>) => {
       state.newConversationLoading = payload;
     },
+    setNewMessageLoading: (state, { payload }: PayloadAction<boolean>) => {
+      state.newMessageLoading = payload ? {} : undefined;
+    },
     setInputMessage: (state, { payload }: PayloadAction<Message>) => {
       state.inputMessage = payload;
     },
@@ -45,6 +49,7 @@ export const {
   setLoadingMessage,
   setCurrentConversationId,
   setNewConversationLoading,
+  setNewMessageLoading,
 } = messageSlice.actions;
 export const messageState = (state: { messages: MessageState }) =>
   state.messages;

@@ -3,7 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { apiGetConversationMessages } from '@network/apiCalls';
 import { QUERY_KEYS } from '@constants/query';
 import { useAppDispatch } from '@store';
-import { clearInputMessage } from '@store/reducers/messages';
+import {
+  clearInputMessage,
+  setNewMessageLoading,
+} from '@store/reducers/messages';
 
 const useConversationMessages = (conversationId?: string) => {
   const dispatch = useAppDispatch();
@@ -13,6 +16,7 @@ const useConversationMessages = (conversationId?: string) => {
     queryFn: async () => {
       const response = await apiGetConversationMessages(conversationId!);
       dispatch(clearInputMessage());
+      dispatch(setNewMessageLoading(false));
       return response;
     },
     refetchOnMount: true,

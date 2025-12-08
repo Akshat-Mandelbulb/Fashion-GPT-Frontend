@@ -20,6 +20,7 @@ import {
   setCurrentConversationId,
   setLoadingMessage,
   setNewConversationLoading,
+  setNewMessageLoading,
 } from '@store/reducers/messages';
 import type { ResponseChatImage } from '@ts/api';
 import { MessageRole, type Message } from '@ts/Chat';
@@ -87,6 +88,7 @@ const InputArea = () => {
 
     dispatch(setInputMessage(userMessage));
     dispatch(setCurrentConversationId(currentConversationId));
+    dispatch(setNewMessageLoading(true));
 
     if (!currentConversationId) {
       dispatch(setNewConversationLoading(true));

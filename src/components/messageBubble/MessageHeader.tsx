@@ -11,6 +11,34 @@ interface MessageHeaderProps {
   createdAt: number;
 }
 
+export const ShimmerMessageHeader = () => {
+  return (
+    <div
+      className={
+        'transfrom flex translate-x-1 translate-y-9 flex-row items-center gap-2'
+      }
+    >
+      <div
+        className={
+          'bg-surface-hover/75 text-brand flex max-h-fit min-h-12 min-w-12 items-center justify-center rounded-full p-2 text-2xl'
+        }
+      >
+        F
+      </div>
+      <div className={'flex flex-col items-start'}>
+        <p
+          className={
+            'text-brand text-sm font-semibold tracking-wider uppercase'
+          }
+        >
+          {APP_NAME}
+        </p>
+        <div className={'skeleton-shimmer h-3.5 w-10 rounded-full'} />
+      </div>
+    </div>
+  );
+};
+
 const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
   return (
     <div

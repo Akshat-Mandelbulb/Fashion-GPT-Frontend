@@ -8,6 +8,7 @@ import {
   messageState,
   setCurrentConversationId,
 } from '@store/reducers/messages';
+import type { Message } from '@ts/Chat';
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
@@ -17,18 +18,20 @@ const ChatWindow = () => {
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
   const { messages } = useConversationMessages(conversationId);
-  const { inputMessage } = useAppSelector(messageState);
+  const { inputMessage, newMessageLoading } = useAppSelector(messageState);
 
   const [bottomPadding, setBottomPadding] = useState(0);
   const lastScrollTop = useRef(0);
 
   const virtusoRef = useRef<VirtuosoHandle>(null);
-  const footerRef = useRef<HTMLDivElement>(null);
 
   const messageList = useMemo(() => {
-    if (inputMessage) return [...messages, inputMessage];
-    return messages;
-  }, [messages, inputMessage]);
+    const newList = [...messages];
+    if (inputMessage) newList.push(inputMessage);
+    if (inputMessage && newMessageLoading)
+      newList.push(newMessageLoading as Message);
+    return newList;
+  }, [inputMessage, messages, newMessageLoading]);
 
   const optimisticMessageIndex = useMemo(
     () => messageList.findIndex(({ isOptimistic }) => !!isOptimistic),
@@ -83,7 +86,7 @@ const ChatWindow = () => {
           EmptyPlaceholder: () => <EmptyChatWindow />,
           List: (props) => (
             <div
-              className='mx-auto flex max-w-[1000px] flex-col gap-3'
+              className='mx-auto flex max-w-[1000px] flex-col gap-3 px-6'
               {...props}
               style={{
                 ...props.style,
@@ -96,7 +99,6 @@ const ChatWindow = () => {
               }}
             />
           ),
-          Footer: () => <div ref={footerRef} />,
         }}
       />
       <InputArea />

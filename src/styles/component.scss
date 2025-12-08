@@ -39,17 +39,15 @@
     radial-gradient(var(--r) at 0 0, #0000 98%, #000 101%) 100% 0 / var(--r)
       100% no-repeat,
     conic-gradient(#000 0 0) padding-box;
-  width: fit-content;
 }
 
 .message-bubble-left {
   --r: 30px;
-  
+
   border-top: var(--r) solid #0000;
   border-radius: var(--r) / 0 calc(2 * var(--r)) var(--r) 0;
   mask:
-  radial-gradient(var(--r) at 100% 0, #0000 98%, #000 101%) 0 0 / var(--r)
-  100% no-repeat,
-  conic-gradient(#000 0 0) padding-box;
-  width: fit-content;
+    radial-gradient(var(--r) at 100% 0, #0000 98%, #000 101%) 0 0 / var(--r)
+      100% no-repeat,
+    conic-gradient(#000 0 0) padding-box;
 }
