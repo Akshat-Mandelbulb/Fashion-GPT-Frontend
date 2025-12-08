@@ -84,9 +84,7 @@ const InputArea = () => {
       isOptimistic: true,
     };
 
-    if (!currentConversationId) {
-      dispatch(setInputMessage(userMessage));
-    }
+    dispatch(setInputMessage(userMessage));
     dispatch(setCurrentConversationId(currentConversationId));
 
     try {
@@ -94,7 +92,6 @@ const InputArea = () => {
       const response = await conversationChatMutation({
         conversationId: currentConversationId,
         query,
-        optimisticMessage: userMessage,
       });
 
       if (!currentConversationId && response?.user?.conversationId) {

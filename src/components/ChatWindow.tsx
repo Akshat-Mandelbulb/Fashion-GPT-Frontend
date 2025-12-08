@@ -3,8 +3,11 @@ import { useParams } from 'react-router-dom';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
 import useConversationMessages from '@network/hooks/useConversationsMessages';
-import { useAppDispatch } from '@store';
-import { setCurrentConversationId } from '@store/reducers/messages';
+import { useAppDispatch, useAppSelector } from '@store';
+import {
+  messageState,
+  setCurrentConversationId,
+} from '@store/reducers/messages';
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
@@ -14,21 +17,28 @@ const ChatWindow = () => {
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
   const { messages } = useConversationMessages(conversationId);
+  const { inputMessage } = useAppSelector(messageState);
+  console.log(`🚀 -- ChatWindow -- inputMessage:`, inputMessage);
+
+  const [bottomPadding, setBottomPadding] = useState(0);
+  const lastScrollTop = useRef(0);
 
   const virtusoRef = useRef<VirtuosoHandle>(null);
   const footerRef = useRef<HTMLDivElement>(null);
 
+  const messageList = useMemo(() => {
+    if (inputMessage) return [...messages, inputMessage];
+    return messages;
+  }, [messages, inputMessage]);
+
   const optimisticMessageIndex = useMemo(
-    () => messages.findIndex(({ isOptimistic }) => !!isOptimistic),
-    [messages],
+    () => messageList.findIndex(({ isOptimistic }) => !!isOptimistic),
+    [messageList],
   );
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
   }, [conversationId]);
-
-  const [bottomPadding, setBottomPadding] = useState(0);
-  const lastScrollTop = useRef(0);
 
   useEffect(() => {
     if (optimisticMessageIndex !== -1) {
@@ -60,7 +70,7 @@ const ChatWindow = () => {
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
       <Virtuoso
         className='scrollbar relative flex h-full w-full flex-1 flex-col overflow-y-auto'
-        data={messages}
+        data={messageList}
         increaseViewportBy={200}
         ref={virtusoRef}
         onScroll={handleScroll}

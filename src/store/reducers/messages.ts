@@ -27,7 +27,6 @@ const messageSlice = createSlice({
       state.inputMessage = payload;
     },
     clearInputMessage: (state) => {
-      state.currentConversationId = undefined;
       state.inputMessage = undefined;
     },
     setLoadingMessage: (state, { payload }: PayloadAction<boolean>) => {
