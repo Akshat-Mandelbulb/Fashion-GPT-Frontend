@@ -1,8 +1,10 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 
 import { LABELS } from '@constants/labels';
 import useConversationsList from '@network/hooks/useConversationsList';
+import { useAppSelector } from '@store';
+import { messageState } from '@store/reducers/messages';
 
 import ChatHistoryCard from './ChatHistoryCard';
 import ChatCardSkeleton from './skeletons/ChatCardSkeleton';
@@ -38,6 +40,14 @@ const ChatHistoryList = () => {
     isFetchingNextPage,
   } = useConversationsList();
 
+  const { newConversationLoading } = useAppSelector(messageState);
+
+  const conversationList = useMemo(() => {
+    if (!newConversationLoading) return conversations;
+
+    return [newConversationLoading, ...conversations];
+  }, [conversations, newConversationLoading]);
+
   if (isLoading) {
     return (
       <>
@@ -52,18 +62,24 @@ const ChatHistoryList = () => {
     <div className='flex h-full w-full flex-1 flex-col overflow-y-auto'>
       <Virtuoso
         className='scrollbar relative flex h-full w-full flex-1 flex-col overflow-y-auto'
-        data={conversations}
+        data={conversationList}
         totalCount={conversations.length}
         itemSize={() => 64}
-        itemContent={(_, { id, imageCount, messageCount, title }) => (
-          <ChatHistoryCard
-            key={id}
-            conversationId={id}
-            title={title}
-            numberOfMessages={messageCount}
-            numberOfImages={imageCount}
-          />
-        )}
+        itemContent={(_, data) => {
+          if (typeof data === 'boolean') return <ChatCardSkeleton />;
+
+          const { id, imageCount, messageCount, title } = data;
+
+          return (
+            <ChatHistoryCard
+              key={id}
+              conversationId={id}
+              title={title}
+              numberOfMessages={messageCount}
+              numberOfImages={imageCount}
+            />
+          );
+        }}
         components={{
           Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
           EmptyPlaceholder,

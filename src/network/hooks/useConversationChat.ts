@@ -3,7 +3,10 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
 import { useAppDispatch } from '@store';
-import { setCurrentConversationId } from '@store/reducers/messages';
+import {
+  setCurrentConversationId,
+  setNewConversationLoading,
+} from '@store/reducers/messages';
 import type { RequestChatConversation, ResponseChat } from '@ts/api';
 
 type MutationVariables = RequestChatConversation;
@@ -16,6 +19,7 @@ const useConversationChat = () => {
     { user }: ResponseChat,
     { conversationId }: MutationVariables,
   ) => {
+    dispatch(setNewConversationLoading(false));
     dispatch(setCurrentConversationId(user.conversationId));
 
     queryClient.invalidateQueries({

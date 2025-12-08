@@ -18,7 +18,6 @@ const ChatWindow = () => {
   const dispatch = useAppDispatch();
   const { messages } = useConversationMessages(conversationId);
   const { inputMessage } = useAppSelector(messageState);
-  console.log(`🚀 -- ChatWindow -- inputMessage:`, inputMessage);
 
   const [bottomPadding, setBottomPadding] = useState(0);
   const lastScrollTop = useRef(0);
