@@ -6,6 +6,8 @@ export interface PaginatedResponse<T> {
   results: T[];
   size: number;
   total: number;
+  previous: string | null;
+  next: string | null;
 }
 
 export interface PaginatedRequest {
@@ -34,7 +36,7 @@ export interface ResponseChatImage {
   colors?: string[];
 }
 
-export type ResponseMessages = PaginatedResponse<Message>;
+export type ResponseMessages = Message[];
 
 export type ResponseListConversations = PaginatedResponse<Conversation>;
 

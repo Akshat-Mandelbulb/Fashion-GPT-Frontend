@@ -1,18 +1,19 @@
 import { memo } from 'react';
 import { useParams } from 'react-router-dom';
+import { Virtuoso } from 'react-virtuoso';
 
 import useConversationMessages from '@network/hooks/useConversationsMessages';
+import { useAppSelector } from '@store';
+import { messageState } from '@store/reducers/messages';
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
 import MessageBubble from './MessageBubble';
-import { useAppSelector } from '@store';
-import { messageState } from '@store/reducers/messages';
-import { Virtuoso } from 'react-virtuoso';
 
 const ChatWindow = () => {
   const { conversationId } = useParams();
   useConversationMessages(conversationId);
+
   const { messages } = useAppSelector(messageState);
 
   return (

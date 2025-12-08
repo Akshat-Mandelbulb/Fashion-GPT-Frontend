@@ -13,10 +13,10 @@ import {
   setCurrentConversationId,
   setLoadingMessage,
 } from '@store/reducers/messages';
+import type { ResponseChatImage } from '@ts/api';
 import { MessageRole, type Message } from '@ts/Chat';
 
 import AnimatedPlaceholder from './AnimatedPlaceholder';
-import type { ResponseChatImage } from '@ts/api';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 

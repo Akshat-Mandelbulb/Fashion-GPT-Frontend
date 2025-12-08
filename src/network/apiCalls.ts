@@ -66,13 +66,12 @@ export const apiDeleteConversation = (
 
 export const apiGetConversationMessages = async (
   conversationId: string,
-  params: RequestListConversations,
   config?: AxiosRequestConfig,
 ) => {
   try {
     const response = await _get<ResponseMessages>(
       CONVERSATIONS_URL.MESSAGES(conversationId),
-      { ...config, params },
+      config,
     );
 
     return response;
