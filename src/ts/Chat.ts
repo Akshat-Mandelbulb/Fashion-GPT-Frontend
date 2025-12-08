@@ -22,4 +22,5 @@ export interface Message {
   role: MessageRole;
   text?: string;
   images?: ResponseChatImage[];
+  isOptimistic?: boolean;
 }

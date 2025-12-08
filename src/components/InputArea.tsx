@@ -15,7 +15,7 @@ import { LABELS } from '@constants/labels';
 import useConversationChat from '@network/hooks/useConversationChat';
 import { useAppDispatch, useAppSelector } from '@store';
 import {
-  addMessage,
+  setInputMessage,
   messageState,
   setCurrentConversationId,
   setLoadingMessage,
@@ -81,15 +81,12 @@ const InputArea = () => {
       images: previewImages,
       createdAt: Date.now(),
       conversationId: '',
+      isOptimistic: true,
     };
 
-    dispatch(
-      addMessage({
-        ...userMessage,
-        replaceable: true,
-      }),
-    );
-
+    if (!currentConversationId) {
+      dispatch(setInputMessage(userMessage));
+    }
     dispatch(setCurrentConversationId(currentConversationId));
 
     try {
@@ -97,6 +94,7 @@ const InputArea = () => {
       const response = await conversationChatMutation({
         conversationId: currentConversationId,
         query,
+        optimisticMessage: userMessage,
       });
 
       if (!currentConversationId && response?.user?.conversationId) {

@@ -1,10 +1,10 @@
-import { memo } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Virtuoso } from 'react-virtuoso';
+import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
 import useConversationMessages from '@network/hooks/useConversationsMessages';
-import { useAppSelector } from '@store';
-import { messageState } from '@store/reducers/messages';
+import { useAppDispatch } from '@store';
+import { setCurrentConversationId } from '@store/reducers/messages';
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
@@ -12,36 +12,69 @@ import MessageBubble from './MessageBubble';
 
 const ChatWindow = () => {
   const { conversationId } = useParams();
-  useConversationMessages(conversationId);
+  const dispatch = useAppDispatch();
+  const { messages } = useConversationMessages(conversationId);
 
-  const { messages } = useAppSelector(messageState);
+  const virtusoRef = useRef<VirtuosoHandle>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+
+  const optimisticMessageIndex = useMemo(
+    () => messages.findIndex(({ isOptimistic }) => !!isOptimistic),
+    [messages],
+  );
+
+  useEffect(() => {
+    dispatch(setCurrentConversationId(conversationId));
+  }, [conversationId]);
+
+  const [bottomPadding, setBottomPadding] = useState(0);
+  const lastScrollTop = useRef(0);
+
+  useEffect(() => {
+    if (optimisticMessageIndex !== -1) {
+      requestAnimationFrame(() => {
+        setBottomPadding(window.innerHeight);
+        requestAnimationFrame(() => {
+          virtusoRef?.current?.scrollToIndex({
+            index: optimisticMessageIndex,
+            align: 'start',
+            behavior: 'smooth',
+          });
+        });
+      });
+    }
+  }, [optimisticMessageIndex]);
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const currentScrollTop = (e.target as HTMLDivElement).scrollTop;
+    const diff = lastScrollTop.current - currentScrollTop;
+
+    if (diff > 0 && bottomPadding > 0) {
+      setBottomPadding((prev) => Math.max(0, prev - diff));
+    }
+
+    lastScrollTop.current = currentScrollTop;
+  };
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
       <Virtuoso
         className='scrollbar relative flex h-full w-full flex-1 flex-col overflow-y-auto'
         data={messages}
-        totalCount={messages.length}
-        itemContent={(
-          index,
-          { id, createdAt, role, images, text, conversationId, replaceable },
-        ) => (
+        increaseViewportBy={200}
+        ref={virtusoRef}
+        onScroll={handleScroll}
+        itemContent={(_, message) => (
           <MessageBubble
-            key={id}
-            id={id}
-            createdAt={createdAt}
-            role={role}
-            images={images}
-            text={text}
-            conversationId={conversationId}
-            shouldScroll={!!replaceable && index === messages.length - 1}
+            key={message.id}
+            {...message}
           />
         )}
         components={{
           EmptyPlaceholder: () => <EmptyChatWindow />,
           List: (props) => (
             <div
-              className='mx-auto max-w-[1000px] pb-[30%]'
+              className='mx-auto max-w-[1000px]'
               {...props}
               style={{
                 ...props.style,
@@ -49,10 +82,12 @@ const ChatWindow = () => {
                   (parseFloat(String(props.style?.paddingTop || 0)) || 0) + 20,
                 paddingBottom:
                   (parseFloat(String(props.style?.paddingBottom || 0)) || 0) +
-                  20,
+                  20 +
+                  bottomPadding,
               }}
             />
           ),
+          Footer: () => <div ref={footerRef} />,
         }}
       />
       <InputArea />

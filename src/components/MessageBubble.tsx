@@ -10,10 +10,6 @@ import FashionLoader from './FashionLoader';
 
 const { APP_NAME, YOU, ANALYZING } = LABELS;
 
-interface MessageBubbleProps extends Message {
-  shouldScroll: boolean;
-}
-
 export const LoadingMessage = memo(() => (
   <div
     className={classNames(
@@ -50,12 +46,7 @@ const Images = memo(({ images }: { images: ResponseChatImage[] }) => {
   );
 });
 
-const MessageBubble = ({
-  role,
-  text,
-  images,
-  shouldScroll,
-}: MessageBubbleProps) => {
+const MessageBubble = ({ role, text, images, isOptimistic }: Message) => {
   const ref = useRef<HTMLDivElement>(null);
 
   const isAssistant = role === 'assistant';
@@ -63,10 +54,10 @@ const MessageBubble = ({
   const showImages = images && images.length > 0;
 
   useEffect(() => {
-    if (!isAssistant && shouldScroll) {
+    if (isOptimistic) {
       ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [shouldScroll, isAssistant]);
+  }, [isOptimistic]);
 
   return (
     <div

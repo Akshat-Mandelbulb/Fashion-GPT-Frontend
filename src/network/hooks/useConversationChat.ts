@@ -7,7 +7,10 @@ import {
 import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
 import { useAppDispatch } from '@store';
-import { addMessage, setCurrentConversationId } from '@store/reducers/messages';
+import {
+  setCurrentConversationId,
+  clearInputMessage,
+} from '@store/reducers/messages';
 import type {
   RequestChatConversation,
   ResponseChat,
@@ -21,10 +24,10 @@ const useConversationChat = () => {
 
   const onSuccess = (
     { user, assistant }: ResponseChat,
-    { conversationId }: RequestChatConversation,
+    { conversationId, optimisticMessage }: MutationVariables,
   ) => {
+    dispatch(clearInputMessage());
     dispatch(setCurrentConversationId(user.conversationId));
-    dispatch(addMessage([user, assistant]));
 
     queryClient.setQueryData(
       QUERY_KEYS.conversationsList,
@@ -53,16 +56,63 @@ const useConversationChat = () => {
     if (conversationId) {
       queryClient.setQueryData(
         QUERY_KEYS.getConversationMessages(conversationId),
-        (messages: Message[]) => {
-          return [...messages, user, assistant];
+        (messages: Message[] = []) => {
+          const filteredHelper = messages.filter(
+            (msg) => msg.id !== optimisticMessage?.id,
+          );
+          return [...filteredHelper, user, assistant];
         },
       );
     }
   };
+
+  const onMutate = async ({
+    conversationId,
+    optimisticMessage,
+  }: MutationVariables) => {
+    if (!conversationId || !optimisticMessage) {
+      return { previousMessages: undefined };
+    }
+
+    await queryClient.cancelQueries({
+      queryKey: QUERY_KEYS.getConversationMessages(conversationId),
+    });
+
+    const previousMessages = queryClient.getQueryData<Message[]>(
+      QUERY_KEYS.getConversationMessages(conversationId),
+    );
+
+    queryClient.setQueryData(
+      QUERY_KEYS.getConversationMessages(conversationId),
+      (old: Message[] = []) => [...old, optimisticMessage],
+    );
+
+    return { previousMessages };
+  };
+
+  const onError = (
+    _error: Error,
+    { conversationId }: MutationVariables,
+    context?: { previousMessages: Message[] | undefined },
+  ) => {
+    if (conversationId && context?.previousMessages) {
+      queryClient.setQueryData(
+        QUERY_KEYS.getConversationMessages(conversationId),
+        context.previousMessages,
+      );
+    }
+  };
+
   return useMutation({
-    mutationFn: (body: RequestChatConversation) => apiChatConversation(body),
+    mutationFn: (body: MutationVariables) => apiChatConversation(body),
     onSuccess,
+    onMutate,
+    onError,
   });
 };
+
+interface MutationVariables extends RequestChatConversation {
+  optimisticMessage?: Message;
+}
 
 export default useConversationChat;
