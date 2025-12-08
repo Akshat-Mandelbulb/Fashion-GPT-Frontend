@@ -18,6 +18,7 @@ const useConversationMessages = (conversationId?: string) => {
     refetchOnWindowFocus: false,
     staleTime: 60 * 60 * 1000,
   });
+
   useEffect(() => {
     if (conversationId && messages.length) {
       dispatch(setMessages({ conversationId, messages }));

@@ -74,7 +74,7 @@ const InputArea = () => {
       }),
     );
 
-    dispatch(setCurrentConversationId(undefined));
+    dispatch(setCurrentConversationId(currentConversationId));
 
     try {
       dispatch(setLoadingMessage(true));

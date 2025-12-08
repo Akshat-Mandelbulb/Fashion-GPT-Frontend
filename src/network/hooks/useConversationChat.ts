@@ -13,12 +13,16 @@ import type {
   ResponseChat,
   ResponseListConversations,
 } from '@ts/api';
+import type { Message } from '@ts/Chat';
 
 const useConversationChat = () => {
   const queryClient = useQueryClient();
   const dispatch = useAppDispatch();
 
-  const onSuccess = ({ user, assistant }: ResponseChat) => {
+  const onSuccess = (
+    { user, assistant }: ResponseChat,
+    { conversationId }: RequestChatConversation,
+  ) => {
     dispatch(setCurrentConversationId(user.conversationId));
     dispatch(addMessage([user, assistant]));
 
@@ -45,6 +49,15 @@ const useConversationChat = () => {
         };
       },
     );
+
+    if (conversationId) {
+      queryClient.setQueryData(
+        QUERY_KEYS.getConversationMessages(conversationId),
+        (messages: Message[]) => {
+          return [...messages, user, assistant];
+        },
+      );
+    }
   };
   return useMutation({
     mutationFn: (body: RequestChatConversation) => apiChatConversation(body),
