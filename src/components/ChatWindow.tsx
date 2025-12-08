@@ -11,7 +11,7 @@ import {
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
-import MessageBubble from './MessageBubble';
+import MessageBubble from './messageBubble';
 
 const ChatWindow = () => {
   const { conversationId } = useParams();

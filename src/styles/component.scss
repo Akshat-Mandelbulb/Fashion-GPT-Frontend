@@ -45,7 +45,6 @@
 .message-bubble-left {
   --r: 30px;
   
-  padding-inline: 0.5em;
   border-top: var(--r) solid #0000;
   border-radius: var(--r) / 0 calc(2 * var(--r)) var(--r) 0;
   mask:
