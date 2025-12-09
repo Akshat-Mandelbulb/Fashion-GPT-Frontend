@@ -8,7 +8,7 @@ const { WELCOME_TO_FASH_NOVA_AI, YOUR_PERSONAL_FASHION_DESIGN_ASSISTANT } =
 
 const EmptyChatWindow = () => {
   return (
-    <div className='mx-auto max-w-[800px] py-10 text-center'>
+    <div className='w-full max-w-[1000px] py-10 text-center'>
       <div className='mb-6 text-6xl'>👗</div>
       <h2 className='text-brand mb-3 font-serif text-4xl font-light tracking-wide'>
         {WELCOME_TO_FASH_NOVA_AI}

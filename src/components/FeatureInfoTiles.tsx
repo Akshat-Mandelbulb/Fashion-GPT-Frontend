@@ -45,7 +45,7 @@ const InfoTile = ({ emoji, title, description }: FeatureInfoTileProps) => {
 
 const FeatureInfoTiles = () => {
   return (
-    <div className='mt-8 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] items-stretch gap-4'>
+    <div className='mt-8 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-stretch gap-4'>
       {LIST.map((card, idx) => (
         <InfoTile
           key={idx}

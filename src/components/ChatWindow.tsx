@@ -1,6 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 
 import useConversationMessages from '@network/hooks/useConversationsMessages';
 import { useAppDispatch, useAppSelector } from '@store';
@@ -9,6 +8,7 @@ import {
   setCurrentConversationId,
 } from '@store/reducers/messages';
 import type { Message } from '@ts/Chat';
+import { classNames } from '@utils';
 
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
@@ -23,7 +23,7 @@ const ChatWindow = () => {
   const [bottomPadding, setBottomPadding] = useState(0);
   const lastScrollTop = useRef(0);
 
-  const virtusoRef = useRef<VirtuosoHandle>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const messageList = useMemo(() => {
     const newList = [...messages];
@@ -38,6 +38,8 @@ const ChatWindow = () => {
     [messageList],
   );
 
+  const showEmptyChatWindow = !conversationId && messageList.length === 0;
+
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
   }, [conversationId]);
@@ -45,13 +47,25 @@ const ChatWindow = () => {
   useEffect(() => {
     if (optimisticMessageIndex !== -1) {
       requestAnimationFrame(() => {
-        setBottomPadding(window.innerHeight);
+        const messageNode = scrollRef.current?.children[0].children[
+          optimisticMessageIndex
+        ] as HTMLElement;
+        if (messageNode && scrollRef.current) {
+          // Scroll height - User Input container height - gap - Shimmer height
+          setBottomPadding(
+            scrollRef.current?.clientHeight -
+              messageNode.clientHeight -
+              12 -
+              208,
+          );
+        }
         requestAnimationFrame(() => {
-          virtusoRef?.current?.scrollToIndex({
-            index: optimisticMessageIndex,
-            align: 'start',
-            behavior: 'smooth',
-          });
+          if (messageNode && scrollRef.current) {
+            scrollRef.current.scrollTo({
+              top: messageNode.offsetTop,
+              behavior: 'smooth',
+            });
+          }
         });
       });
     }
@@ -70,37 +84,30 @@ const ChatWindow = () => {
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
-      <Virtuoso
-        className='scrollbar relative flex h-full w-full flex-1 flex-col overflow-y-auto'
-        data={messageList}
-        increaseViewportBy={200}
-        ref={virtusoRef}
-        onScroll={handleScroll}
-        itemContent={(_, message) => (
-          <MessageBubble
-            key={message.id}
-            {...message}
-          />
+      <div
+        className={classNames(
+          'scrollbar relative flex h-full w-full flex-1 flex-col items-center overflow-y-auto',
+          showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
         )}
-        components={{
-          EmptyPlaceholder: () => <EmptyChatWindow />,
-          List: (props) => (
-            <div
-              className='mx-auto flex max-w-[1000px] flex-col gap-3 px-6'
-              {...props}
-              style={{
-                ...props.style,
-                paddingTop:
-                  (parseFloat(String(props.style?.paddingTop || 0)) || 0) + 20,
-                paddingBottom:
-                  (parseFloat(String(props.style?.paddingBottom || 0)) || 0) +
-                  20 +
-                  bottomPadding,
-              }}
-            />
-          ),
-        }}
-      />
+        ref={scrollRef}
+        onScroll={handleScroll}
+      >
+        {showEmptyChatWindow ? (
+          <EmptyChatWindow />
+        ) : (
+          <ul
+            className='flex w-full max-w-[1000px] flex-col gap-3 px-6'
+            style={{ paddingBottom: bottomPadding }}
+          >
+            {messageList.map((message) => (
+              <MessageBubble
+                key={message.id}
+                {...message}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
       <InputArea />
     </div>
   );
