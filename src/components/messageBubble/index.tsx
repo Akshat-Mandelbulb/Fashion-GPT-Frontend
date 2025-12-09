@@ -34,7 +34,7 @@ const MessageBubble = ({
     <div
       ref={ref}
       className={classNames(
-        `flex animate-[fadeIn_0.3s] flex-col gap-3`,
+        `flex animate-[fadeIn_0.3s] flex-col`,
         isAssistant ? 'items-start pb-4' : 'items-end',
       )}
     >
@@ -46,23 +46,26 @@ const MessageBubble = ({
         className={classNames(
           'max-w-[90%] rounded-xl p-4',
           isAssistant
-            ? 'bg-surface-hover/75 message-bubble-left'
-            : 'bg-brand-dark message-bubble-right',
+            ? 'bg-surface-hover/50 message-bubble-left'
+            : 'bg-brand-dark/50 message-bubble-right',
         )}
       >
-        {showImages && !isAssistant && <MessageImages images={images} />}
-
         <div
           className={classNames(
             'prose prose-slate max-w-none list-disc leading-relaxed',
-            isAssistant ? 'text-ink' : 'text-canvas',
+            isAssistant ? 'text-ink' : 'text-black/80',
           )}
         >
           <MessageContent text={text} />
         </div>
-
         {showImages && isAssistant && <MessageImages images={images} />}
       </div>
+      {showImages && !isAssistant && (
+        <MessageImages
+          images={images}
+          dark
+        />
+      )}
     </div>
   );
 };

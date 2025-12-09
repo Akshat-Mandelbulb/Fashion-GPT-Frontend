@@ -88,13 +88,21 @@ export const apiUploadConversationImages = async (
 };
 
 export const apiChatConversation = async (
-  body: RequestChatConversation,
+  { query, conversationId, files = [] }: RequestChatConversation,
   config?: AxiosRequestConfig,
 ) => {
+  const formData = new FormData();
+  formData.append('query', query);
+
+  files.forEach((file) => formData.append('files', file));
+
   const response = await _post<ResponseChat>(
-    CONVERSATIONS_URL.CHAT(body.conversationId),
-    body,
-    config,
+    CONVERSATIONS_URL.CHAT(conversationId),
+    formData,
+    {
+      ...config,
+      headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
+    },
   );
 
   return response;

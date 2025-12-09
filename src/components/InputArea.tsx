@@ -22,8 +22,7 @@ import {
   setNewConversationLoading,
   setNewMessageLoading,
 } from '@store/reducers/messages';
-import type { ResponseChatImage } from '@ts/api';
-import { MessageRole, type Message } from '@ts/Chat';
+import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
 import AnimatedPlaceholder from './AnimatedPlaceholder';
 
@@ -71,9 +70,10 @@ const InputArea = () => {
       fileInputRef.current.value = '';
     }
 
-    const previewImages = images.map<ResponseChatImage>((file, index) => ({
-      url: URL.createObjectURL(file),
-      description: index.toString(),
+    const previewImages = images.map<ChatImage>((file, index) => ({
+      filename: file.name,
+      thumbnailUrl: URL.createObjectURL(file),
+      imageId: index.toString(),
     }));
 
     const userMessage: Message = {
@@ -99,6 +99,7 @@ const InputArea = () => {
       const response = await conversationChatMutation({
         conversationId: currentConversationId,
         query,
+        files: images,
       });
 
       if (!currentConversationId && response?.user?.conversationId) {

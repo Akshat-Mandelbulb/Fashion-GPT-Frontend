@@ -1,8 +1,13 @@
-import type { ResponseChatImage } from './api';
-
 export enum MessageRole {
   USER = 'user',
   ASSISTANT = 'assistant',
+}
+
+export interface ChatImage {
+  filename: string;
+  imageId: string;
+  thumbnailUrl: string;
+  aspectRatio?: number;
 }
 
 export interface Conversation {
@@ -21,6 +26,6 @@ export interface Message {
   id: string;
   role: MessageRole;
   text?: string;
-  images?: ResponseChatImage[];
+  images?: ChatImage[];
   isOptimistic?: boolean;
 }

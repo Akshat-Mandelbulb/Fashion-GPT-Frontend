@@ -26,14 +26,8 @@ export interface RequestListConversations extends PaginatedRequest {
 
 export interface RequestChatConversation {
   query: string;
+  files?: File[];
   conversationId?: string;
-}
-
-export interface ResponseChatImage {
-  url: string;
-  description: string;
-  tags?: string[];
-  colors?: string[];
 }
 
 export type ResponseMessages = Message[];

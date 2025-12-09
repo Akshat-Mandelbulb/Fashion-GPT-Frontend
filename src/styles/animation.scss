@@ -79,3 +79,25 @@
   background-size: 200% 100%;
   animation: shimmer 3s infinite linear;
 }
+
+.image-shimmer {
+  background: linear-gradient(
+    -45deg,
+    #e5dbce 30%,
+    rgba(#d4a88c, 0.25) 50%,
+    #e5dbce 70%
+  );
+  background-size: 300%;
+  animation: shimmer 3s infinite linear;
+}
+
+.image-shimmer-dark {
+  background: linear-gradient(
+    -45deg,
+    rgba(#d4a88c, 0.3) 30%,
+    rgba(#c49779, 0.5) 50%,
+    rgba(#d4a88c, 0.3) 70%
+  );
+  background-size: 300%;
+  animation: shimmer 3s infinite linear;
+}

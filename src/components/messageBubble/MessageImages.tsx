@@ -1,24 +1,27 @@
 import { memo } from 'react';
 
-import type { ResponseChatImage } from '@ts/api';
+import EnhancedImage from '@components/EnhancedImage';
+import type { ChatImage } from '@ts/Chat';
 
-const MessageImages = ({ images }: { images: ResponseChatImage[] }) => {
-  return (
-    <div className='mt-2 flex flex-wrap gap-3'>
-      {images?.map(({ url }) => (
-        <div
-          key={url}
-          className='border-surface-hover h-48 w-48 overflow-hidden rounded-lg border'
-        >
-          <img
-            src={url}
-            alt='attached content'
-            className='h-full w-full object-cover'
-          />
-        </div>
-      ))}
-    </div>
-  );
-};
+interface MessageImages {
+  images: ChatImage[];
+  dark?: boolean;
+}
+
+const MessageImages = ({ images, dark }: MessageImages) => (
+  <div className='mt-2 flex flex-wrap gap-3'>
+    {images?.map(({ imageId, thumbnailUrl, aspectRatio }) => (
+      <EnhancedImage
+        key={imageId}
+        src={thumbnailUrl}
+        aspectRatio={aspectRatio}
+        alt='attached content'
+        className='h-48 w-fit overflow-hidden rounded-lg object-contain'
+        loading='lazy'
+        dark={dark}
+      />
+    ))}
+  </div>
+);
 
 export default memo(MessageImages);
