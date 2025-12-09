@@ -1,16 +1,55 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { IoIosMenu, IoMdClose } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
+import { classNames } from '@utils';
 
 import ChatHistoryList from './ChatHistoryList';
 import NewChatButton from './NewChatButton';
-import { useState } from 'react';
-import { classNames } from '@utils';
 
 const { APP_NAME } = LABELS;
 
+const MIN_SIDEBAR_WIDTH = 200;
+const MAX_SIDEBAR_WIDTH = 500;
+
 const Sidebar = () => {
   const [showSidebar, setShowSidebar] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
+  const [sidebarWidth, setSidebarWidth] = useState(300);
+
+  const sidebarRef = useRef<HTMLElement>(null);
+
+  const startResizing = () => {
+    setIsResizing(true);
+  };
+
+  const stopResizing = useCallback(() => {
+    setIsResizing(false);
+  }, []);
+
+  const resize = useCallback(
+    (mouseMoveEvent: MouseEvent) => {
+      if (isResizing && sidebarRef.current) {
+        const newSize =
+          mouseMoveEvent.clientX -
+          sidebarRef.current.getBoundingClientRect().left;
+
+        if (MIN_SIDEBAR_WIDTH <= newSize && newSize <= MAX_SIDEBAR_WIDTH)
+          setSidebarWidth(newSize);
+      }
+    },
+    [isResizing],
+  );
+
+  useEffect(() => {
+    window.addEventListener('mousemove', resize);
+    window.addEventListener('mouseup', stopResizing);
+    return () => {
+      window.removeEventListener('mousemove', resize);
+      window.removeEventListener('mouseup', stopResizing);
+    };
+  }, [resize, stopResizing]);
+
   return (
     <>
       <button
@@ -29,26 +68,35 @@ const Sidebar = () => {
         )}
       />
       <aside
+        ref={sidebarRef}
         className={classNames(
-          'bg-sidebar border-line fixed z-21 flex h-screen w-64 shrink-0 transform flex-col overflow-hidden border-e transition-transform duration-300 md:relative md:w-72 md:translate-x-0 md:transform-none',
+          'bg-sidebar fixed z-21 flex h-screen shrink-0 transform flex-row overflow-hidden border-0 transition-transform duration-300 md:relative md:w-72 md:translate-x-0 md:transform-none',
           showSidebar ? 'translate-x-0' : '-translate-x-full',
         )}
+        style={{ width: sidebarWidth }}
+        onMouseDown={(e) => e.preventDefault()}
       >
-        <div className='border-b-line flex flex-col gap-2 border-b p-3'>
-          <div className='flex w-full flex-row justify-between'>
-            <h1 className='font-playfair text-brand text-xl font-light tracking-widest'>
-              {APP_NAME}
-            </h1>
-            <button
-              onClick={() => setShowSidebar(false)}
-              className='md:hidden'
-            >
-              <IoMdClose className='text-brand text-xl' />
-            </button>
+        <div className='flex w-full flex-1 flex-col'>
+          <div className='border-b-line flex flex-col gap-2 border-b p-3'>
+            <div className='flex w-full flex-row justify-between'>
+              <h1 className='font-playfair text-brand text-xl font-light tracking-widest'>
+                {APP_NAME}
+              </h1>
+              <button
+                onClick={() => setShowSidebar(false)}
+                className='md:hidden'
+              >
+                <IoMdClose className='text-brand text-xl' />
+              </button>
+            </div>
+            <NewChatButton />
           </div>
-          <NewChatButton />
+          <ChatHistoryList />
         </div>
-        <ChatHistoryList />
+        <div
+          className='bg-line h-full w-0.5 cursor-col-resize opacity-70 hover:opacity-100'
+          onMouseDown={startResizing}
+        />
       </aside>
     </>
   );

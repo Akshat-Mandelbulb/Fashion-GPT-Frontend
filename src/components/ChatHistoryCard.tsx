@@ -43,7 +43,7 @@ const ChatHistoryCard = ({
     >
       <p
         className={classNames(
-          'mb-1 truncate text-sm text-ellipsis',
+          'mb-1 w-full truncate text-left text-sm text-ellipsis',
           isActive ? 'text-white' : 'text-ink',
         )}
       >
