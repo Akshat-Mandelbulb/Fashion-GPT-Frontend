@@ -1,6 +1,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
 import { useAppDispatch, useAppSelector } from '@store';
 import {
@@ -10,15 +11,17 @@ import {
 import type { Message } from '@ts/Chat';
 import { classNames } from '@utils';
 
+import ActiveConversation from './ActiveConversation';
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
-import MessageBubble from './messageBubble';
 
 const ChatWindow = () => {
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
-  const { messages } = useConversationMessages(conversationId);
   const { inputMessage, newMessageLoading } = useAppSelector(messageState);
+
+  const { messages } = useConversationMessages(conversationId);
+  const { data: conversation } = useConversation(conversationId ?? '');
 
   const [bottomPadding, setBottomPadding] = useState(0);
   const lastScrollTop = useRef(0);
@@ -47,13 +50,14 @@ const ChatWindow = () => {
   useEffect(() => {
     if (optimisticMessageIndex !== -1) {
       requestAnimationFrame(() => {
-        const messageNode = scrollRef.current?.children[0].children[
+        const messageNode = scrollRef.current?.children[1].children[
           optimisticMessageIndex
         ] as HTMLElement;
         if (messageNode && scrollRef.current) {
-          // Scroll height - User Input container height - gap - Shimmer height
+          // Scroll height - header height - User Input container height - gap - Shimmer height
           setBottomPadding(
             scrollRef.current?.clientHeight -
+              72 -
               messageNode.clientHeight -
               12 -
               208,
@@ -95,17 +99,11 @@ const ChatWindow = () => {
         {showEmptyChatWindow ? (
           <EmptyChatWindow />
         ) : (
-          <ul
-            className='flex w-full max-w-[1000px] flex-col gap-3 px-6'
-            style={{ paddingBottom: bottomPadding }}
-          >
-            {messageList.map((message) => (
-              <MessageBubble
-                key={message.id}
-                {...message}
-              />
-            ))}
-          </ul>
+          <ActiveConversation
+            bottomPadding={bottomPadding}
+            conversationTitle={conversation?.title}
+            messages={messageList}
+          />
         )}
       </div>
       <InputArea />

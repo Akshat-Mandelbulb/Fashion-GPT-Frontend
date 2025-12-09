@@ -32,6 +32,7 @@ const MessageBubble = ({
 
   return (
     <div
+      key={id}
       ref={ref}
       className={classNames(
         `flex animate-[fadeIn_0.3s] flex-col`,

@@ -40,11 +40,14 @@ export const apiListConversations = async (
   return response;
 };
 
-export const apiGetConversation = (
+export const apiGetConversation = async (
   conversationId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return _get(CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId), config);
+  return await _get<Conversation>(
+    CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId),
+    config,
+  );
 };
 
 export const apiDeleteConversation = (
