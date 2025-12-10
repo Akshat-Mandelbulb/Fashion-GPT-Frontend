@@ -17,7 +17,9 @@ const LoadingChatWindow = () => {
         className='max-w-[40%]'
         messageLineClassNames={['w-[95%]']}
       />
-      <ShimmerBubble messageLineClassNames={['w-[95%]']} />
+      <ShimmerBubble
+        messageLineClassNames={['w-[95%]', 'w-[90%]', 'w-[40%]']}
+      />
     </>
   );
 };

@@ -20,8 +20,8 @@ const ShimmerMessageHeader = ({ user: isUser }: ShimmerMessageHeaderProps) => {
   return (
     <div
       className={classNames(
-        'transfrom flex translate-y-9 items-center gap-2',
-        isUser ? '-translate-x-1 flex-row-reverse' : 'translate-x-1 flex-row',
+        'transfrom flex items-center gap-2',
+        isUser ? 'flex-row-reverse' : 'flex-row',
       )}
     >
       <div
@@ -70,12 +70,12 @@ const ShimmerBubble = ({
         className={classNames(
           'flex w-full max-w-[90%] flex-col gap-2 rounded-xl p-4',
           'bg-surface-hover/50',
-          isUser ? 'message-bubble-right' : 'message-bubble-left',
           className,
         )}
       >
-        {messageLineClassNames.map((className) => (
+        {messageLineClassNames.map((className, index) => (
           <div
+            key={index}
             className={classNames(
               'h-4.5 rounded-full',
               'skeleton-shimmer-dark',

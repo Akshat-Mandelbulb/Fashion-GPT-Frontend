@@ -28,7 +28,7 @@ const ActiveConversation = ({
         )}
       </header>
       <ul
-        className='flex w-full max-w-[1000px] flex-col gap-3 px-6'
+        className='flex w-full max-w-[1000px] flex-col gap-3 p-6'
         style={{ paddingBottom: bottomPadding }}
       >
         {hasMessages ? (

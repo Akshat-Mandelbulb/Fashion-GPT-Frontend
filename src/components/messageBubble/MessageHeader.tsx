@@ -15,10 +15,8 @@ const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
   return (
     <div
       className={classNames(
-        'transfrom flex translate-y-6 items-center gap-2',
-        isAssistant
-          ? 'translate-x-1 flex-row'
-          : '-translate-x-1 flex-row-reverse',
+        'transfrom flex items-center gap-2',
+        isAssistant ? 'flex-row' : 'flex-row-reverse',
       )}
     >
       <div

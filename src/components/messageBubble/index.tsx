@@ -35,7 +35,7 @@ const MessageBubble = ({
       key={id}
       ref={ref}
       className={classNames(
-        `flex animate-[fadeIn_0.3s] flex-col`,
+        `flex animate-[fadeIn_0.3s] flex-col gap-3`,
         isAssistant ? 'items-start pb-4' : 'items-end',
       )}
     >
@@ -46,7 +46,7 @@ const MessageBubble = ({
       <div
         className={classNames(
           'max-w-[90%] rounded-xl p-4',
-          'bg-surface-hover/50 message-bubble-left',
+          'bg-surface-hover/50',
         )}
       >
         <div
