@@ -77,7 +77,7 @@ const InputArea = () => {
     }));
 
     const userMessage: Message = {
-      id: Date.now().toString(),
+      id: 'optimisticId',
       role: MessageRole.USER,
       text: query,
       images: previewImages,

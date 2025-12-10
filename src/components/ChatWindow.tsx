@@ -59,14 +59,11 @@ const ChatWindow = () => {
   useEffect(() => {
     if (optimisticMessageIndex !== -1) {
       requestAnimationFrame(() => {
-        const messageNode = scrollRef.current?.children[1].children[
-          optimisticMessageIndex
-        ] as HTMLElement;
+        const messageNode = document.querySelector('#optimisticId');
         if (messageNode && scrollRef.current) {
-          // Scroll height - header height - User Input container height - gap - Shimmer height
+          // Scroll height - User Input container height - gap - Shimmer height
           setBottomPadding(
             scrollRef.current?.clientHeight -
-              72 -
               messageNode.clientHeight -
               12 -
               134,
@@ -75,7 +72,7 @@ const ChatWindow = () => {
         requestAnimationFrame(() => {
           if (messageNode && scrollRef.current) {
             scrollRef.current.scrollTo({
-              top: messageNode.offsetTop,
+              top: scrollRef?.current?.scrollHeight,
               behavior: 'smooth',
             });
           }

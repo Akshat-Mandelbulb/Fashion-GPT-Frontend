@@ -34,6 +34,7 @@ const MessageBubble = ({
     <div
       key={id}
       ref={ref}
+      id={id}
       className={classNames(
         `flex animate-[fadeIn_0.3s] flex-col gap-3`,
         isAssistant ? 'items-start pb-4' : 'items-end',
