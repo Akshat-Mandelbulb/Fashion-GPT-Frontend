@@ -42,6 +42,7 @@ const ChatWindow = () => {
   );
 
   const showEmptyChatWindow = !conversationId && messageList.length === 0;
+  const hasMessages = !!conversationId && messageList.length === 0;
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
@@ -92,6 +93,7 @@ const ChatWindow = () => {
         className={classNames(
           'scrollbar relative flex h-full w-full flex-1 flex-col items-center overflow-y-auto',
           showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
+          !hasMessages ? 'overflow-hidden' : '',
         )}
         ref={scrollRef}
         onScroll={handleScroll}

@@ -3,6 +3,7 @@ import { memo } from 'react';
 import type { Message } from '@ts/Chat';
 
 import MessageBubble from './messageBubble';
+import LoadingChatWindow from './skeletons/LoadingChatWindow';
 
 interface ActiveConversationProps {
   messages: Message[];
@@ -13,8 +14,10 @@ interface ActiveConversationProps {
 const ActiveConversation = ({
   bottomPadding,
   conversationTitle,
-  messages,
+  messages = [],
 }: ActiveConversationProps) => {
+  const hasMessages = messages.length !== 0;
+
   return (
     <>
       <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
@@ -28,12 +31,18 @@ const ActiveConversation = ({
         className='flex w-full max-w-[1000px] flex-col gap-3 px-6'
         style={{ paddingBottom: bottomPadding }}
       >
-        {messages.map((message) => (
-          <MessageBubble
-            key={message.id}
-            {...message}
-          />
-        ))}
+        {hasMessages ? (
+          <>
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                {...message}
+              />
+            ))}
+          </>
+        ) : (
+          <LoadingChatWindow />
+        )}
       </ul>
     </>
   );

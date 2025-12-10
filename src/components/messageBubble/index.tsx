@@ -46,15 +46,13 @@ const MessageBubble = ({
       <div
         className={classNames(
           'max-w-[90%] rounded-xl p-4',
-          isAssistant
-            ? 'bg-surface-hover/50 message-bubble-left'
-            : 'bg-brand-dark/50 message-bubble-right',
+          'bg-surface-hover/50 message-bubble-left',
         )}
       >
         <div
           className={classNames(
             'prose prose-slate max-w-none list-disc leading-relaxed',
-            isAssistant ? 'text-ink' : 'text-black/80',
+            'text-ink',
           )}
         >
           <MessageContent text={text} />
