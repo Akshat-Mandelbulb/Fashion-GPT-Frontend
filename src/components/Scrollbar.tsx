@@ -1,53 +1,77 @@
 import React, { useEffect, useRef, useState } from 'react';
-
 import { classNames } from '@utils';
 
+const THUMB_HEIGHT = 48;
+const TRACK_PADDING = 4;
+
 const Scrollbar = () => {
-  const [scrollbarHeight, setScrollbarHeight] = useState(0);
-  const [scrollbarTop, setScrollbarTop] = useState(0);
+  const [thumbTop, setThumbTop] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  const ref = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const dragInfo = useRef({ startY: 0, startScrollTop: 0 });
 
   useEffect(() => {
-    const parentElement = ref.current?.parentElement;
+    const track = trackRef.current;
+    const parentElement = track?.parentElement;
 
-    if (!parentElement) return;
+    if (!parentElement || !track) return;
 
-    const { clientHeight, scrollHeight } = parentElement;
-    const heightPercentage = (clientHeight / scrollHeight) * 100;
-    setScrollbarHeight(heightPercentage);
+    const checkVisibility = () => {
+      const { clientHeight, scrollHeight } = parentElement;
+      setIsVisible(scrollHeight > clientHeight);
+    };
 
-    const handleParentScroll = (e: Event) => {
-      const target = e.target as HTMLElement;
+    checkVisibility();
+    const resizeObserver = new ResizeObserver(checkVisibility);
+    resizeObserver.observe(parentElement);
 
-      if (target) {
-        const { scrollHeight, scrollTop } = target;
-        if (scrollHeight > 0) {
-          const topPercentage = (scrollTop / scrollHeight) * 100;
-          setScrollbarTop(topPercentage);
-        }
+    const handleParentScroll = () => {
+      const { scrollHeight, clientHeight, scrollTop } = parentElement;
+
+      const trackHeight = track.clientHeight;
+      const maxThumbTravel = trackHeight - THUMB_HEIGHT - TRACK_PADDING * 2;
+
+      const maxScrollTop = scrollHeight - clientHeight;
+
+      if (maxScrollTop > 0 && maxThumbTravel > 0) {
+        const currentTop = (scrollTop / maxScrollTop) * maxThumbTravel;
+        setThumbTop(currentTop);
       }
     };
+
     parentElement.addEventListener('scroll', handleParentScroll);
+
+    handleParentScroll();
 
     return () => {
       parentElement.removeEventListener('scroll', handleParentScroll);
+      resizeObserver.disconnect();
     };
-  }, [ref]);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      if (!isDragging || !ref.current || !ref.current.parentElement) return;
-      const { clientHeight, scrollHeight } = ref.current.parentElement;
+      if (!isDragging || !trackRef.current || !trackRef.current.parentElement)
+        return;
+
+      const track = trackRef.current;
+      const parent = track.parentElement;
+      const { scrollHeight, clientHeight } = parent!;
+
       const deltaY = e.clientY - dragInfo.current.startY;
 
-      const deltaPercentage = deltaY / clientHeight;
-      const scrollDelta = deltaPercentage * scrollHeight;
+      const maxScrollTop = scrollHeight - clientHeight;
+      const trackHeight = track.clientHeight;
+      const maxThumbTravel = trackHeight - THUMB_HEIGHT - TRACK_PADDING * 2;
 
-      ref.current.parentElement.scrollTop =
-        dragInfo.current.startScrollTop + scrollDelta;
+      const scrollRatio = maxScrollTop / maxThumbTravel;
+
+      const newScrollTop =
+        dragInfo.current.startScrollTop + deltaY * scrollRatio;
+
+      parent!.scrollTop = newScrollTop;
     };
 
     const handleMouseUp = () => {
@@ -63,32 +87,38 @@ const Scrollbar = () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isDragging, ref]);
+  }, [isDragging]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.preventDefault(); // Prevent text selection while dragging
+    e.preventDefault();
     e.stopPropagation();
 
-    if (ref.current?.parentElement) {
+    if (trackRef.current?.parentElement) {
       setIsDragging(true);
       dragInfo.current = {
         startY: e.clientY,
-        startScrollTop: ref.current.parentElement.scrollTop,
+        startScrollTop: trackRef.current.parentElement.scrollTop,
       };
     }
   };
 
   return (
     <div
-      ref={ref}
+      ref={trackRef}
       className={classNames(
-        'absolute right-0 bottom-0 h-full bg-transparent px-0.5 py-1',
-        scrollbarHeight >= 100 ? 'opacity-0' : 'opacity-100',
+        'absolute top-0 right-0 bottom-0 w-4 bg-transparent p-1 transition-opacity duration-300',
+        isVisible ? 'opacity-100' : 'opacity-0',
       )}
     >
       <div
-        className='bg-line hover:bg-brand relative w-2 rounded-full transition-colors duration-300'
-        style={{ height: `${scrollbarHeight}%`, top: `${scrollbarTop}%` }}
+        className={classNames(
+          'bg-line w-full cursor-pointer rounded-full transition-colors duration-200',
+          isDragging ? 'bg-ink' : 'hover:bg-brand',
+        )}
+        style={{
+          height: `${THUMB_HEIGHT}px`,
+          transform: `translateY(${thumbTop}px)`,
+        }}
         onMouseDown={handleMouseDown}
       />
     </div>
