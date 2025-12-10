@@ -29,3 +29,8 @@ export interface Message {
   images?: ChatImage[];
   isOptimistic?: boolean;
 }
+
+export interface MessageSection {
+  displayTime: string;
+  messages: Message[];
+}

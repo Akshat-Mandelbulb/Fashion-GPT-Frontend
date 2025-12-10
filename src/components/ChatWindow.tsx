@@ -28,7 +28,7 @@ const ChatWindow = () => {
   const lastScrollTop = useRef(0);
   const messagesCountRef = useRef(0);
 
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLUListElement>(null);
 
   const messageList = useMemo(() => {
     const newList = [...messages];
@@ -84,8 +84,8 @@ const ChatWindow = () => {
     }
   }, [optimisticMessageIndex]);
 
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const currentScrollTop = (e.target as HTMLDivElement).scrollTop;
+  const handleScroll = (e: React.UIEvent<HTMLUListElement>) => {
+    const currentScrollTop = (e.target as HTMLUListElement).scrollTop;
     const diff = lastScrollTop.current - currentScrollTop;
 
     if (
@@ -104,20 +104,20 @@ const ChatWindow = () => {
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
       <div
         className={classNames(
-          'scrollbar relative flex h-full w-full flex-1 flex-col items-center',
+          'relative flex h-full w-full flex-1 flex-col items-center',
           showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
           hasMessages ? 'overflow-y-auto' : 'overflow-hidden',
         )}
-        ref={scrollRef}
-        onScroll={handleScroll}
       >
         {showEmptyChatWindow ? (
           <EmptyChatWindow />
         ) : (
           <ActiveConversation
+            ref={scrollRef}
             bottomPadding={bottomPadding}
             conversationTitle={conversation?.title}
             messages={messageList}
+            onScroll={handleScroll}
           />
         )}
       </div>

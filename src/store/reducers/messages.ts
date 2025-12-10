@@ -29,7 +29,7 @@ const messageSlice = createSlice({
       state.newConversationLoading = payload;
     },
     setNewMessageLoading: (state, { payload }: PayloadAction<boolean>) => {
-      state.newMessageLoading = payload ? {} : undefined;
+      state.newMessageLoading = payload ? { createdAt: Date.now() } : undefined;
     },
     setInputMessage: (state, { payload }: PayloadAction<Message>) => {
       state.inputMessage = payload;

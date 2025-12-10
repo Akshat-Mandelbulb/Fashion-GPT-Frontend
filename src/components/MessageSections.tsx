@@ -1,0 +1,35 @@
+import { memo } from 'react';
+
+import type { MessageSection } from '@ts/Chat';
+import MessageBubble from './messageBubble';
+
+interface MessageSectionProps {
+  messageSections: MessageSection[];
+}
+
+const MessageSections = ({ messageSections }: MessageSectionProps) => {
+  return (
+    <>
+      {messageSections.map(({ displayTime, messages }) => (
+        <div
+          key={displayTime}
+          className='relative flex w-full flex-col gap-2'
+        >
+          <p className='bg-line text-ink sticky top-0 w-fit self-center rounded-lg px-2 py-1 text-base font-bold'>
+            {displayTime}
+          </p>
+          <div className='flex w-full flex-col gap-2'>
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                {...message}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+};
+
+export default memo(MessageSections);
