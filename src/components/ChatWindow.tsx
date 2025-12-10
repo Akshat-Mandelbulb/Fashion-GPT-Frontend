@@ -1,4 +1,11 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type UIEvent,
+} from 'react';
 import { useParams } from 'react-router-dom';
 
 import useConversation from '@network/hooks/useConversation';
@@ -44,7 +51,6 @@ const ChatWindow = () => {
   );
 
   const showEmptyChatWindow = !conversationId && messageList.length === 0;
-  const hasMessages = !!conversationId && messageList.length !== 0;
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
@@ -81,8 +87,8 @@ const ChatWindow = () => {
     }
   }, [optimisticMessageIndex]);
 
-  const handleScroll = (e: React.UIEvent<HTMLUListElement>) => {
-    const currentScrollTop = (e.target as HTMLUListElement).scrollTop;
+  const handleScroll = (e: UIEvent<HTMLUListElement>) => {
+    const currentScrollTop = e.currentTarget.scrollTop;
     const diff = lastScrollTop.current - currentScrollTop;
 
     if (
@@ -99,11 +105,17 @@ const ChatWindow = () => {
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
+      <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
+        {conversation?.title ? (
+          <h3 className='text-ink text-2xl font-bold'>{conversation?.title}</h3>
+        ) : (
+          <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
+        )}
+      </header>
       <div
         className={classNames(
-          'relative flex h-full w-full flex-1 flex-col items-center',
+          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden',
           showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
-          hasMessages ? 'overflow-y-auto' : 'overflow-hidden',
         )}
       >
         {showEmptyChatWindow ? (
@@ -112,7 +124,6 @@ const ChatWindow = () => {
           <ActiveConversation
             ref={scrollRef}
             bottomPadding={bottomPadding}
-            conversationTitle={conversation?.title}
             messages={messageList}
             onScroll={handleScroll}
           />
