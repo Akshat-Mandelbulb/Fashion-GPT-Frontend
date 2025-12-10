@@ -20,11 +20,13 @@ const ChatWindow = () => {
   const dispatch = useAppDispatch();
   const { inputMessage, newMessageLoading } = useAppSelector(messageState);
 
-  const { messages } = useConversationMessages(conversationId);
+  const { messages, isFetching } = useConversationMessages(conversationId);
   const { data: conversation } = useConversation(conversationId ?? '');
 
   const [bottomPadding, setBottomPadding] = useState(0);
+
   const lastScrollTop = useRef(0);
+  const messagesCountRef = useRef(0);
 
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -49,6 +51,12 @@ const ChatWindow = () => {
   }, [conversationId]);
 
   useEffect(() => {
+    setTimeout(() => {
+      messagesCountRef.current = messages.length;
+    }, 1000);
+  }, [messages]);
+
+  useEffect(() => {
     if (optimisticMessageIndex !== -1) {
       requestAnimationFrame(() => {
         const messageNode = scrollRef.current?.children[1].children[
@@ -61,7 +69,7 @@ const ChatWindow = () => {
               72 -
               messageNode.clientHeight -
               12 -
-              208,
+              134,
           );
         }
         requestAnimationFrame(() => {
@@ -80,7 +88,12 @@ const ChatWindow = () => {
     const currentScrollTop = (e.target as HTMLDivElement).scrollTop;
     const diff = lastScrollTop.current - currentScrollTop;
 
-    if (diff > 0 && bottomPadding > 0) {
+    if (
+      !isFetching &&
+      messagesCountRef.current === messages.length &&
+      diff > 0 &&
+      bottomPadding > 0
+    ) {
       setBottomPadding((prev) => Math.max(0, prev - diff));
     }
 
