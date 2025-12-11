@@ -105,13 +105,17 @@ const ChatWindow = () => {
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
-      <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
-        {conversation?.title ? (
-          <h3 className='text-ink text-2xl font-bold'>{conversation?.title}</h3>
-        ) : (
-          <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
-        )}
-      </header>
+      {!showEmptyChatWindow && (
+        <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
+          {conversation?.title ? (
+            <h3 className='text-ink text-2xl font-bold'>
+              {conversation?.title}
+            </h3>
+          ) : (
+            <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
+          )}
+        </header>
+      )}
       <div
         className={classNames(
           'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden',

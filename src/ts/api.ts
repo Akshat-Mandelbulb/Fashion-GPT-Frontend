@@ -47,6 +47,13 @@ export interface ResponseImage {
   thumbnailUrl: string;
 }
 
+export interface SasImage {
+  aspectRatio: number;
+  expiry: number;
+  imageId: string;
+  url: string;
+}
+
 export interface ResponseConversationImages {
   conversationId: string;
   total: number;

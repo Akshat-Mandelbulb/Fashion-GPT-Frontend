@@ -3,6 +3,7 @@ export const API_URLS = {
     UPLOAD: '/api/images/upload',
     BULK_UPLOAD: '/api/images/bulk-upload',
     DELETE: (imageId: string) => `/api/images/${imageId}`,
+    GET: (imageId: string) => `/api/images/${imageId}`,
   },
   CONVERSATIONS_URL: {
     CONVERSATIONS: '/api/conversations',
