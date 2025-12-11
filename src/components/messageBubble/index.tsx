@@ -28,7 +28,13 @@ const MessageBubble = ({
     }
   }, [isOptimistic]);
 
-  if (!id) return <ShimmerBubble messageLineClassNames={['w-[95%]']} />;
+  if (!id)
+    return (
+      <ShimmerBubble
+        key={createdAt}
+        messageLineClassNames={['w-[95%]']}
+      />
+    );
 
   return (
     <div

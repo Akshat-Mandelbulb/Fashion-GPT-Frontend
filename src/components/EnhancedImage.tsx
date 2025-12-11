@@ -43,19 +43,6 @@ const EnhancedImage = ({
     if (onLoad) onLoad(e);
   };
 
-  if (!aspectRatio) {
-    return (
-      <img
-        {...rest}
-        src={src}
-        className={className}
-        style={style}
-        onLoad={handleLoad}
-        ref={ref}
-      />
-    );
-  }
-
   return (
     <div
       className={classNames(

@@ -70,11 +70,36 @@ const InputArea = () => {
       fileInputRef.current.value = '';
     }
 
-    const previewImages = images.map<ChatImage>((file, index) => ({
-      filename: file.name,
-      thumbnailUrl: URL.createObjectURL(file),
-      imageId: index.toString(),
-    }));
+    const imagePromises = images.map((file, index) => {
+      return new Promise<ChatImage>((resolve) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        img.onload = () => {
+          const aspectRatio = img.width / img.height;
+
+          resolve({
+            filename: file.name,
+            thumbnailUrl: objectUrl,
+            imageId: index.toString(),
+            aspectRatio: aspectRatio,
+          });
+        };
+
+        img.onerror = () => {
+          resolve({
+            filename: file.name,
+            thumbnailUrl: objectUrl,
+            imageId: index.toString(),
+            aspectRatio: undefined,
+          });
+        };
+
+        img.src = objectUrl;
+      });
+    });
+
+    const previewImages = await Promise.all(imagePromises);
 
     const userMessage: Message = {
       id: 'optimisticId',

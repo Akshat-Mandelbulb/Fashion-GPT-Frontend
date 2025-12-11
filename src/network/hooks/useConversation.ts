@@ -19,6 +19,9 @@ const useConversation = (conversationId: string) => {
           return true;
       }
     },
+    refetchOnMount: true,
+    refetchOnReconnect: true,
+    refetchOnWindowFocus: false,
   });
 };
 
