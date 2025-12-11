@@ -10,17 +10,16 @@ import React, {
 import useSasImage from '@network/hooks/useSasImage';
 import { classNames } from '@utils';
 
-interface EnhancedImageProps extends DetailedHTMLProps<
+export interface EnhancedImageProps extends DetailedHTMLProps<
   ImgHTMLAttributes<HTMLImageElement>,
   HTMLImageElement
 > {
-  imageId: string;
   aspectRatio?: number;
   dark?: boolean;
 }
 
 const EnhancedImage = ({
-  imageId,
+  src,
   aspectRatio,
   dark,
   className,
@@ -31,15 +30,13 @@ const EnhancedImage = ({
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const { imageUrl } = useSasImage(imageId);
-
   useEffect(() => {
     if (ref.current && ref.current.complete) {
       requestAnimationFrame(() => {
         setIsLoaded(true);
       });
     }
-  }, []);
+  }, [src]);
 
   const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     setIsLoaded(true);
@@ -50,7 +47,7 @@ const EnhancedImage = ({
     return (
       <img
         {...rest}
-        src={imageUrl}
+        src={src}
         className={className}
         style={style}
         onLoad={handleLoad}
@@ -70,7 +67,7 @@ const EnhancedImage = ({
     >
       <img
         {...rest}
-        src={imageUrl}
+        src={src}
         className={classNames(
           'h-full w-full object-cover transition-opacity duration-300 ease-in-out',
           isLoaded ? 'opacity-100' : 'opacity-0',
