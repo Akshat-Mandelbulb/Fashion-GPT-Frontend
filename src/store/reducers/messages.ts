@@ -3,16 +3,14 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { Message } from '@ts/Chat';
 
 interface MessageState {
-  loading: boolean;
+  newMessages: Message[];
   newConversationLoading?: boolean;
   newMessageLoading?: Partial<Message>;
-  inputMessage?: Message;
   currentConversationId?: string;
 }
 
 const initialState: MessageState = {
-  loading: false,
-  inputMessage: undefined,
+  newMessages: [],
 };
 
 const messageSlice = createSlice({
@@ -23,32 +21,34 @@ const messageSlice = createSlice({
       state,
       { payload }: PayloadAction<string | undefined>,
     ) => {
+      if (
+        state.currentConversationId &&
+        state.currentConversationId !== payload
+      ) {
+        state.newMessages = [];
+      }
       state.currentConversationId = payload;
     },
     setNewConversationLoading: (state, { payload }: PayloadAction<boolean>) => {
       state.newConversationLoading = payload;
     },
+    setAddNewMessage: (state, { payload }: PayloadAction<Message>) => {
+      state.newMessages = [...state.newMessages, payload];
+    },
+    clearNewMessages: (state) => {
+      state.newMessages = [];
+    },
     setNewMessageLoading: (state, { payload }: PayloadAction<boolean>) => {
       state.newMessageLoading = payload ? { createdAt: Date.now() } : undefined;
-    },
-    setInputMessage: (state, { payload }: PayloadAction<Message>) => {
-      state.inputMessage = payload;
-    },
-    clearInputMessage: (state) => {
-      state.inputMessage = undefined;
-    },
-    setLoadingMessage: (state, { payload }: PayloadAction<boolean>) => {
-      state.loading = payload;
     },
   },
 });
 
 export const {
-  setInputMessage,
-  clearInputMessage,
-  setLoadingMessage,
   setCurrentConversationId,
   setNewConversationLoading,
+  setAddNewMessage,
+  clearNewMessages,
   setNewMessageLoading,
 } = messageSlice.actions;
 export const messageState = (state: { messages: MessageState }) =>

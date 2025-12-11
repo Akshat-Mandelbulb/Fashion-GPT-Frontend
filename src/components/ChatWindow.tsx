@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
+import { ROUTES } from '@constants/routes';
 import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
 import { useAppDispatch, useAppSelector } from '@store';
@@ -21,13 +22,13 @@ import { classNames } from '@utils';
 import ActiveConversation from './ActiveConversation';
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
-import { ROUTES } from '@constants/routes';
 
 const ChatWindow = () => {
   const navigate = useNavigate();
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
-  const { inputMessage, newMessageLoading } = useAppSelector(messageState);
+  const { currentConversationId, newMessages, newMessageLoading } =
+    useAppSelector(messageState);
 
   const {
     data: conversation,
@@ -47,19 +48,18 @@ const ChatWindow = () => {
   const scrollRef = useRef<HTMLUListElement>(null);
 
   const messageList = useMemo(() => {
-    const newList = [...messages];
-    if (inputMessage) newList.push(inputMessage);
-    if (inputMessage && newMessageLoading)
-      newList.push(newMessageLoading as Message);
+    const newList = [...messages, ...newMessages];
+    if (newMessageLoading) newList.push(newMessageLoading as Message);
     return newList;
-  }, [inputMessage, messages, newMessageLoading]);
+  }, [messages, newMessages, newMessageLoading]);
 
   const optimisticMessageIndex = useMemo(
     () => messageList.findIndex(({ isOptimistic }) => !!isOptimistic),
     [messageList],
   );
 
-  const showEmptyChatWindow = !conversationId && messageList.length === 0;
+  const showEmptyChatWindow =
+    !conversationId && !currentConversationId && messageList.length === 0;
 
   useEffect(() => {
     if (conversationError && conversationError.status === 404) {
@@ -133,7 +133,7 @@ const ChatWindow = () => {
       )}
       <div
         className={classNames(
-          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden',
+          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden px-6',
           showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
         )}
       >

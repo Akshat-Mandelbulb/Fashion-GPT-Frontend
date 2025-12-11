@@ -3,7 +3,7 @@ import { IoMdAdd } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
 import { ROUTES } from '@constants/routes';
-import { clearInputMessage } from '@store/reducers/messages';
+import { clearNewMessages } from '@store/reducers/messages';
 import { useAppDispatch } from '@store';
 
 const { NEW_CHAT } = LABELS;
@@ -14,7 +14,7 @@ const NewChatButton = () => {
 
   const handleClick = () => {
     navigate(ROUTES.CHAT);
-    dispatch(clearInputMessage());
+    dispatch(clearNewMessages());
   };
 
   return (

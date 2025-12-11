@@ -15,10 +15,9 @@ import { LABELS } from '@constants/labels';
 import useConversationChat from '@network/hooks/useConversationChat';
 import { useAppDispatch, useAppSelector } from '@store';
 import {
-  setInputMessage,
   messageState,
+  setAddNewMessage,
   setCurrentConversationId,
-  setLoadingMessage,
   setNewConversationLoading,
   setNewMessageLoading,
 } from '@store/reducers/messages';
@@ -111,7 +110,7 @@ const InputArea = () => {
       isOptimistic: true,
     };
 
-    dispatch(setInputMessage(userMessage));
+    dispatch(setAddNewMessage(userMessage));
     dispatch(setCurrentConversationId(currentConversationId));
     dispatch(setNewMessageLoading(true));
 
@@ -119,22 +118,11 @@ const InputArea = () => {
       dispatch(setNewConversationLoading(true));
     }
 
-    try {
-      dispatch(setLoadingMessage(true));
-      const response = await conversationChatMutation({
-        conversationId: currentConversationId,
-        query,
-        files: images,
-      });
-
-      if (!currentConversationId && response?.user?.conversationId) {
-        navigate(`/chat/${response.user.conversationId}`);
-      }
-    } catch (error) {
-      console.error('Error while sending message: ', error);
-    } finally {
-      dispatch(setLoadingMessage(false));
-    }
+    conversationChatMutation({
+      conversationId: currentConversationId,
+      query,
+      files: images,
+    });
   };
 
   const handleImageUpload = () => {
