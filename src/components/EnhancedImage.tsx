@@ -1,13 +1,11 @@
 import React, {
   memo,
-  useEffect,
   useRef,
   useState,
   type DetailedHTMLProps,
   type ImgHTMLAttributes,
 } from 'react';
 
-import useSasImage from '@network/hooks/useSasImage';
 import { classNames } from '@utils';
 
 export interface EnhancedImageProps extends DetailedHTMLProps<
@@ -29,14 +27,6 @@ const EnhancedImage = ({
 }: EnhancedImageProps) => {
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    if (ref.current && ref.current.complete) {
-      requestAnimationFrame(() => {
-        setIsLoaded(true);
-      });
-    }
-  }, [src]);
 
   const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     setIsLoaded(true);
@@ -61,6 +51,7 @@ const EnhancedImage = ({
         )}
         ref={ref}
         onLoad={handleLoad}
+        loading='lazy'
       />
     </div>
   );
