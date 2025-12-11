@@ -6,7 +6,7 @@ import {
   useState,
   type UIEvent,
 } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
@@ -21,14 +21,23 @@ import { classNames } from '@utils';
 import ActiveConversation from './ActiveConversation';
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
+import { ROUTES } from '@constants/routes';
 
 const ChatWindow = () => {
+  const navigate = useNavigate();
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
   const { inputMessage, newMessageLoading } = useAppSelector(messageState);
 
-  const { messages, isFetching } = useConversationMessages(conversationId);
-  const { data: conversation } = useConversation(conversationId ?? '');
+  const {
+    data: conversation,
+    isSuccess: conversationSuccess,
+    error: conversationError,
+  } = useConversation(conversationId ?? '');
+  const { messages, isFetching } = useConversationMessages(
+    conversationSuccess,
+    conversationId,
+  );
 
   const [bottomPadding, setBottomPadding] = useState(0);
 
@@ -51,6 +60,12 @@ const ChatWindow = () => {
   );
 
   const showEmptyChatWindow = !conversationId && messageList.length === 0;
+
+  useEffect(() => {
+    if (conversationError && conversationError.status === 404) {
+      navigate(ROUTES.CHAT, { replace: true });
+    }
+  }, [conversationError]);
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
