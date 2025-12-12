@@ -34,7 +34,7 @@ const ChatWindow = () => {
     data: conversation,
     isSuccess: conversationSuccess,
     error: conversationError,
-  } = useConversation(conversationId ?? '');
+  } = useConversation(conversationId ?? currentConversationId ?? '');
   const { messages, isFetching } = useConversationMessages(
     conversationSuccess,
     conversationId,

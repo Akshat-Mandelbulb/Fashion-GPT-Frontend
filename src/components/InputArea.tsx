@@ -101,7 +101,7 @@ const InputArea = () => {
     const previewImages = await Promise.all(imagePromises);
 
     const userMessage: Message = {
-      id: 'optimisticId',
+      messageId: 'optimisticId',
       role: MessageRole.USER,
       text: query,
       images: previewImages,

@@ -68,12 +68,12 @@ const ChatHistoryList = () => {
         itemContent={(_, data) => {
           if (typeof data === 'boolean') return <ChatCardSkeleton />;
 
-          const { id, imageCount, messageCount, title } = data;
+          const { conversationId, imageCount, messageCount, title } = data;
 
           return (
             <ChatHistoryCard
-              key={id}
-              conversationId={id}
+              key={conversationId}
+              conversationId={conversationId}
               title={title}
               numberOfMessages={messageCount}
               numberOfImages={imageCount}

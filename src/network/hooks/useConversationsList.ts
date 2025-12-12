@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   useInfiniteQuery,
   type InfiniteData,
@@ -6,10 +7,13 @@ import {
 
 import { QUERY_KEYS } from '@constants/query';
 import { apiListConversations } from '@network/apiCalls';
+import { useAppSelector } from '@store';
+import { messageState } from '@store/reducers/messages';
 import type { ResponseListConversations } from '@ts/api';
-import { useMemo } from 'react';
 
 const useConversationsList = (enabled: boolean = true) => {
+  const { newConversations } = useAppSelector(messageState);
+
   const { data, ...rest } = useInfiniteQuery<
     ResponseListConversations,
     Error,
@@ -32,8 +36,12 @@ const useConversationsList = (enabled: boolean = true) => {
   });
 
   const conversations = useMemo(
-    () => (data?.pages ?? []).flatMap(({ results }) => results),
-    [data],
+    () =>
+      (data?.pages ?? []).flatMap(({ results }) => [
+        ...newConversations,
+        ...results,
+      ]),
+    [newConversations, data],
   );
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
 

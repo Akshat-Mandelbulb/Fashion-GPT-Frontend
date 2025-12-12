@@ -37,6 +37,7 @@ export type ResponseListConversations = PaginatedResponse<Conversation>;
 export interface ResponseChat {
   [MessageRole.USER]: Message;
   [MessageRole.ASSISTANT]: Message;
+  newConversation: Conversation;
 }
 
 export interface ResponseImage {

@@ -4,6 +4,7 @@ import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
 import { useAppDispatch } from '@store';
 import {
+  setAddNewConversation,
   setAddNewMessage,
   setCurrentConversationId,
   setNewConversationLoading,
@@ -18,12 +19,15 @@ const useConversationChat = () => {
   const dispatch = useAppDispatch();
 
   const onSuccess = (
-    { assistant }: ResponseChat,
+    { assistant, newConversation }: ResponseChat,
     { conversationId }: MutationVariables,
   ) => {
-    dispatch(setAddNewMessage(assistant));
+    if (newConversation) dispatch(setAddNewConversation(newConversation));
     dispatch(setNewConversationLoading(false));
+
+    dispatch(setAddNewMessage(assistant));
     dispatch(setNewMessageLoading(false));
+
     dispatch(setCurrentConversationId(assistant.conversationId));
 
     queryClient.invalidateQueries({
