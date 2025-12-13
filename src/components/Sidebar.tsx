@@ -5,6 +5,7 @@ import { LABELS } from '@constants/labels';
 import { combineClassnames } from '@utils';
 
 import ChatHistoryList from './ChatHistoryList';
+import Collapsible from './Collapsible';
 import NewChatButton from './NewChatButton';
 
 const { APP_NAME } = LABELS;
@@ -91,7 +92,17 @@ const Sidebar = () => {
             </div>
             <NewChatButton />
           </div>
-          <ChatHistoryList />
+          <div className='h-wull flex w-full flex-1 flex-col'>
+            <Collapsible
+              title='Conversations'
+              borderTop={false}
+            >
+              <ChatHistoryList />
+            </Collapsible>
+            <Collapsible title='Collections'>
+              <ChatHistoryList />
+            </Collapsible>
+          </div>
         </div>
         <div
           className='bg-line h-full w-0.5 cursor-col-resize opacity-70 hover:opacity-100'
