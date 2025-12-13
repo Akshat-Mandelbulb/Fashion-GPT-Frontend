@@ -2,13 +2,13 @@ import { memo } from 'react';
 
 import FashionLoader from '@components/FashionLoader';
 import { LABELS } from '@constants/labels';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 const { APP_NAME, ANALYZING } = LABELS;
 
 export const LoadingMessage = () => (
   <div
-    className={classNames(
+    className={combineClassnames(
       `animate-[fadeIn_0.3s]`,
       'border-surface-hover w-full rounded-xl border bg-white p-6',
     )}

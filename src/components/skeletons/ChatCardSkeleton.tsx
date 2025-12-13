@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 interface ChatCardSkeletonProps {
   style?: React.CSSProperties;
@@ -9,7 +9,7 @@ interface ChatCardSkeletonProps {
 const ChatCardSkeleton = ({ style }: ChatCardSkeletonProps) => {
   return (
     <div
-      className={classNames(
+      className={combineClassnames(
         'pointer-events-none relative mb-1 flex w-auto flex-col items-start rounded-md bg-transparent p-3',
       )}
       style={style}

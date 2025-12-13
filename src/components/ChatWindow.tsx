@@ -17,7 +17,7 @@ import {
   setCurrentConversationId,
 } from '@store/reducers/messages';
 import type { Message } from '@ts/Chat';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 import ActiveConversation from './ActiveConversation';
 import EmptyChatWindow from './EmptyChatWindow';
@@ -132,7 +132,7 @@ const ChatWindow = () => {
         </header>
       )}
       <div
-        className={classNames(
+        className={combineClassnames(
           'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden px-6',
           showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
         )}

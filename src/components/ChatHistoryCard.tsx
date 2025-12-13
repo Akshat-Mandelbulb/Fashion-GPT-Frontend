@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { LABELS } from '@constants/labels';
 import { useAppSelector } from '@store';
 import { messageState } from '@store/reducers/messages';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 const { MESSAGES, IMAGES } = LABELS;
 
@@ -34,15 +34,15 @@ const ChatHistoryCard = ({
 
   return (
     <button
-      className={classNames(
-        'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-col items-start rounded-md p-3 transition-colors duration-200',
+      className={combineClassnames(
+        'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-col items-start rounded-md px-3 py-1.5 transition-colors duration-200',
         isActive ? 'bg-brand pointer-events-none' : 'bg-transparent',
       )}
       style={style}
       onClick={handleClick}
     >
       <p
-        className={classNames(
+        className={combineClassnames(
           'mb-1 w-full truncate text-left text-sm text-ellipsis',
           isActive ? 'text-white' : 'text-ink',
         )}
@@ -50,7 +50,7 @@ const ChatHistoryCard = ({
         {title}
       </p>
       <div
-        className={classNames(
+        className={combineClassnames(
           'flex gap-2 text-xs lowercase',
           isActive ? 'text-white' : 'text-ink-muted',
         )}

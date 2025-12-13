@@ -87,14 +87,6 @@ const ChatHistoryList = () => {
             <div
               className='p-2'
               {...props}
-              style={{
-                ...props.style,
-                paddingTop:
-                  (parseFloat(String(props.style?.paddingTop || 0)) || 0) + 10,
-                paddingBottom:
-                  (parseFloat(String(props.style?.paddingBottom || 0)) || 0) +
-                  10,
-              }}
             />
           ),
         }}

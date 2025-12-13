@@ -6,7 +6,7 @@ import React, {
   type ImgHTMLAttributes,
 } from 'react';
 
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 export interface EnhancedImageProps extends DetailedHTMLProps<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -35,7 +35,7 @@ const EnhancedImage = ({
 
   return (
     <div
-      className={classNames(
+      className={combineClassnames(
         className ?? '',
         'relative overflow-hidden',
         !isLoaded ? (dark ? 'image-shimmer-dark' : 'image-shimmer') : '',
@@ -45,7 +45,7 @@ const EnhancedImage = ({
       <img
         {...rest}
         src={src}
-        className={classNames(
+        className={combineClassnames(
           'h-full w-full object-cover transition-opacity duration-300 ease-in-out',
           isLoaded ? 'opacity-100' : 'opacity-0',
         )}

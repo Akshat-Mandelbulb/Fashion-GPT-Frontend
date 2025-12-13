@@ -1,4 +1,4 @@
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
 
 interface FashionLoaderProps extends DetailedHTMLProps<
@@ -18,7 +18,7 @@ const FashionLoader = ({
     <div
       {...props}
       style={{ height: 100 }}
-      className={classNames('fashion-loader', className)}
+      className={combineClassnames('fashion-loader', className)}
     >
       {icon}
     </div>
