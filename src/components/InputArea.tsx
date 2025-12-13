@@ -6,7 +6,6 @@ import {
   useState,
   type ChangeEvent,
 } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
 
@@ -28,7 +27,6 @@ import AnimatedPlaceholder from './AnimatedPlaceholder';
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
 const InputArea = () => {
-  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { currentConversationId } = useAppSelector(messageState);
 
