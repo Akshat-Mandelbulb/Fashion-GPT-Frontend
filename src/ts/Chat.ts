@@ -13,7 +13,7 @@ export interface ChatImage {
 export interface Conversation {
   createdAt: number;
   designerId: string;
-  id: string;
+  conversationId: string;
   imageCount: number;
   messageCount: number;
   title: string;
@@ -23,7 +23,7 @@ export interface Conversation {
 export interface Message {
   conversationId: string;
   createdAt: number;
-  id: string;
+  messageId: string;
   role: MessageRole;
   text?: string;
   images?: ChatImage[];

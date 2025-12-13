@@ -21,7 +21,7 @@ const MessageSections = ({ messageSections }: MessageSectionProps) => {
           <div className='flex w-full flex-col gap-2'>
             {messages.map((message) => (
               <MessageBubble
-                key={message.id}
+                key={message.messageId}
                 {...message}
               />
             ))}

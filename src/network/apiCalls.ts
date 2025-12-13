@@ -9,12 +9,13 @@ import type {
   ResponseConversationImages,
   ResponseListConversations,
   ResponseChat,
+  SasImage,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
 import type { Conversation } from '@ts/Chat';
 
-const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
+const { CONVERSATIONS_URL, IMAGES_URL } = API_URLS;
 
 export const apiCreateConversation = async (
   body: RequestCreateConversation,
@@ -111,6 +112,9 @@ export const apiChatConversation = async (
   return response;
 };
 
-export const healthCheck = () => {
-  return _get(HEALTH_URL);
+export const apiGetImageById = async (
+  imageId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<SasImage>(IMAGES_URL.GET(imageId), config);
 };

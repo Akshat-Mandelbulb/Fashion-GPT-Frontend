@@ -6,7 +6,6 @@ import {
   useState,
   type ChangeEvent,
 } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
 
@@ -15,10 +14,9 @@ import { LABELS } from '@constants/labels';
 import useConversationChat from '@network/hooks/useConversationChat';
 import { useAppDispatch, useAppSelector } from '@store';
 import {
-  setInputMessage,
   messageState,
+  setAddNewMessage,
   setCurrentConversationId,
-  setLoadingMessage,
   setNewConversationLoading,
   setNewMessageLoading,
 } from '@store/reducers/messages';
@@ -29,7 +27,6 @@ import AnimatedPlaceholder from './AnimatedPlaceholder';
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
 const InputArea = () => {
-  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { currentConversationId } = useAppSelector(messageState);
 
@@ -70,14 +67,39 @@ const InputArea = () => {
       fileInputRef.current.value = '';
     }
 
-    const previewImages = images.map<ChatImage>((file, index) => ({
-      filename: file.name,
-      thumbnailUrl: URL.createObjectURL(file),
-      imageId: index.toString(),
-    }));
+    const imagePromises = images.map((file, index) => {
+      return new Promise<ChatImage>((resolve) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        img.onload = () => {
+          const aspectRatio = img.width / img.height;
+
+          resolve({
+            filename: file.name,
+            thumbnailUrl: objectUrl,
+            imageId: index.toString(),
+            aspectRatio: aspectRatio,
+          });
+        };
+
+        img.onerror = () => {
+          resolve({
+            filename: file.name,
+            thumbnailUrl: objectUrl,
+            imageId: index.toString(),
+            aspectRatio: undefined,
+          });
+        };
+
+        img.src = objectUrl;
+      });
+    });
+
+    const previewImages = await Promise.all(imagePromises);
 
     const userMessage: Message = {
-      id: 'optimisticId',
+      messageId: 'optimisticId',
       role: MessageRole.USER,
       text: query,
       images: previewImages,
@@ -86,7 +108,7 @@ const InputArea = () => {
       isOptimistic: true,
     };
 
-    dispatch(setInputMessage(userMessage));
+    dispatch(setAddNewMessage(userMessage));
     dispatch(setCurrentConversationId(currentConversationId));
     dispatch(setNewMessageLoading(true));
 
@@ -94,22 +116,11 @@ const InputArea = () => {
       dispatch(setNewConversationLoading(true));
     }
 
-    try {
-      dispatch(setLoadingMessage(true));
-      const response = await conversationChatMutation({
-        conversationId: currentConversationId,
-        query,
-        files: images,
-      });
-
-      if (!currentConversationId && response?.user?.conversationId) {
-        navigate(`/chat/${response.user.conversationId}`);
-      }
-    } catch (error) {
-      console.error('Error while sending message: ', error);
-    } finally {
-      dispatch(setLoadingMessage(false));
-    }
+    conversationChatMutation({
+      conversationId: currentConversationId,
+      query,
+      files: images,
+    });
   };
 
   const handleImageUpload = () => {

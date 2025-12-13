@@ -12,4 +12,5 @@ export const QUERY_KEYS = {
     conversationId,
     'chat',
   ],
+  getSasImage: (imageId: string) => ['sas_image', imageId],
 };

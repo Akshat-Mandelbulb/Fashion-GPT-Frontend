@@ -9,7 +9,7 @@ import MessageHeader from './MessageHeader';
 import ShimmerBubble from './ShimmerBubble';
 
 const MessageBubble = ({
-  id,
+  messageId,
   role,
   text,
   images,
@@ -28,13 +28,19 @@ const MessageBubble = ({
     }
   }, [isOptimistic]);
 
-  if (!id) return <ShimmerBubble messageLineClassNames={['w-[95%]']} />;
+  if (!messageId)
+    return (
+      <ShimmerBubble
+        key={createdAt}
+        messageLineClassNames={['w-[95%]']}
+      />
+    );
 
   return (
     <div
-      key={id}
+      key={messageId}
       ref={ref}
-      id={id}
+      id={messageId}
       className={classNames(
         `flex animate-[fadeIn_0.3s] flex-col gap-3`,
         isAssistant ? 'items-start pb-4' : 'items-end',

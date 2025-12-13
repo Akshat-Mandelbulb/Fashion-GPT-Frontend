@@ -4,8 +4,11 @@ import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
 import { useAppDispatch } from '@store';
 import {
+  setAddNewConversation,
+  setAddNewMessage,
   setCurrentConversationId,
   setNewConversationLoading,
+  setNewMessageLoading,
 } from '@store/reducers/messages';
 import type { RequestChatConversation, ResponseChat } from '@ts/api';
 
@@ -16,22 +19,28 @@ const useConversationChat = () => {
   const dispatch = useAppDispatch();
 
   const onSuccess = (
-    { user }: ResponseChat,
+    { assistant, newConversation }: ResponseChat,
     { conversationId }: MutationVariables,
   ) => {
+    if (newConversation) dispatch(setAddNewConversation(newConversation));
     dispatch(setNewConversationLoading(false));
-    dispatch(setCurrentConversationId(user.conversationId));
+
+    dispatch(setAddNewMessage(assistant));
+    dispatch(setNewMessageLoading(false));
+
+    dispatch(setCurrentConversationId(assistant.conversationId));
 
     queryClient.invalidateQueries({
       queryKey: QUERY_KEYS.conversationsList,
       exact: true,
-      refetchType: 'active',
+      refetchType: 'none',
     });
 
     if (conversationId) {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.getConversationMessages(conversationId),
         exact: true,
+        refetchType: 'none',
       });
     }
   };

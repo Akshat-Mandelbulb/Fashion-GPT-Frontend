@@ -1,14 +1,14 @@
-import { classNames } from '@utils';
 import React, {
   memo,
-  useEffect,
   useRef,
   useState,
   type DetailedHTMLProps,
   type ImgHTMLAttributes,
 } from 'react';
 
-interface EnhancedImageProps extends DetailedHTMLProps<
+import { classNames } from '@utils';
+
+export interface EnhancedImageProps extends DetailedHTMLProps<
   ImgHTMLAttributes<HTMLImageElement>,
   HTMLImageElement
 > {
@@ -17,6 +17,7 @@ interface EnhancedImageProps extends DetailedHTMLProps<
 }
 
 const EnhancedImage = ({
+  src,
   aspectRatio,
   dark,
   className,
@@ -27,30 +28,10 @@ const EnhancedImage = ({
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  useEffect(() => {
-    if (ref.current && ref.current.complete) {
-      requestAnimationFrame(() => {
-        setIsLoaded(true);
-      });
-    }
-  }, []);
-
   const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     setIsLoaded(true);
     if (onLoad) onLoad(e);
   };
-
-  if (!aspectRatio) {
-    return (
-      <img
-        className={className}
-        style={style}
-        onLoad={handleLoad}
-        ref={ref}
-        {...rest}
-      />
-    );
-  }
 
   return (
     <div
@@ -63,12 +44,14 @@ const EnhancedImage = ({
     >
       <img
         {...rest}
+        src={src}
         className={classNames(
           'h-full w-full object-cover transition-opacity duration-300 ease-in-out',
           isLoaded ? 'opacity-100' : 'opacity-0',
         )}
         ref={ref}
         onLoad={handleLoad}
+        loading='lazy'
       />
     </div>
   );

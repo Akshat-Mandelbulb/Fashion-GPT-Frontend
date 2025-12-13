@@ -37,6 +37,7 @@ export type ResponseListConversations = PaginatedResponse<Conversation>;
 export interface ResponseChat {
   [MessageRole.USER]: Message;
   [MessageRole.ASSISTANT]: Message;
+  newConversation: Conversation;
 }
 
 export interface ResponseImage {
@@ -45,6 +46,13 @@ export interface ResponseImage {
   status: string;
   message: string;
   thumbnailUrl: string;
+}
+
+export interface SasImage {
+  aspectRatio: number;
+  expiry: number;
+  imageId: string;
+  url: string;
 }
 
 export interface ResponseConversationImages {

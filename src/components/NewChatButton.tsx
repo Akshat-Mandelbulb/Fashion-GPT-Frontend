@@ -3,18 +3,26 @@ import { IoMdAdd } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
 import { ROUTES } from '@constants/routes';
-import { clearInputMessage } from '@store/reducers/messages';
+import { clearMessageStates } from '@store/reducers/messages';
 import { useAppDispatch } from '@store';
+import { useQueryClient } from '@tanstack/react-query';
+import { QUERY_KEYS } from '@constants/query';
 
 const { NEW_CHAT } = LABELS;
 
 const NewChatButton = () => {
+  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const handleClick = () => {
     navigate(ROUTES.CHAT);
-    dispatch(clearInputMessage());
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.conversationsList,
+      exact: true,
+      refetchType: 'all',
+    });
+    dispatch(clearMessageStates());
   };
 
   return (

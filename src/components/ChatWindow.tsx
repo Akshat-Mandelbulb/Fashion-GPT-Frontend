@@ -6,8 +6,9 @@ import {
   useState,
   type UIEvent,
 } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
+import { ROUTES } from '@constants/routes';
 import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
 import { useAppDispatch, useAppSelector } from '@store';
@@ -23,12 +24,21 @@ import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
 
 const ChatWindow = () => {
+  const navigate = useNavigate();
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
-  const { inputMessage, newMessageLoading } = useAppSelector(messageState);
+  const { currentConversationId, newMessages, newMessageLoading } =
+    useAppSelector(messageState);
 
-  const { messages, isFetching } = useConversationMessages(conversationId);
-  const { data: conversation } = useConversation(conversationId ?? '');
+  const {
+    data: conversation,
+    isSuccess: conversationSuccess,
+    error: conversationError,
+  } = useConversation(conversationId ?? currentConversationId ?? '');
+  const { messages, isFetching } = useConversationMessages(
+    conversationSuccess,
+    conversationId,
+  );
 
   const [bottomPadding, setBottomPadding] = useState(0);
 
@@ -38,19 +48,24 @@ const ChatWindow = () => {
   const scrollRef = useRef<HTMLUListElement>(null);
 
   const messageList = useMemo(() => {
-    const newList = [...messages];
-    if (inputMessage) newList.push(inputMessage);
-    if (inputMessage && newMessageLoading)
-      newList.push(newMessageLoading as Message);
+    const newList = [...messages, ...newMessages];
+    if (newMessageLoading) newList.push(newMessageLoading as Message);
     return newList;
-  }, [inputMessage, messages, newMessageLoading]);
+  }, [messages, newMessages, newMessageLoading]);
 
   const optimisticMessageIndex = useMemo(
     () => messageList.findIndex(({ isOptimistic }) => !!isOptimistic),
     [messageList],
   );
 
-  const showEmptyChatWindow = !conversationId && messageList.length === 0;
+  const showEmptyChatWindow =
+    !conversationId && !currentConversationId && messageList.length === 0;
+
+  useEffect(() => {
+    if (conversationError && conversationError.status === 404) {
+      navigate(ROUTES.CHAT, { replace: true });
+    }
+  }, [conversationError]);
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
@@ -105,16 +120,20 @@ const ChatWindow = () => {
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
-      <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
-        {conversation?.title ? (
-          <h3 className='text-ink text-2xl font-bold'>{conversation?.title}</h3>
-        ) : (
-          <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
-        )}
-      </header>
+      {!showEmptyChatWindow && (
+        <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
+          {conversation?.title ? (
+            <h3 className='text-ink text-2xl font-bold'>
+              {conversation?.title}
+            </h3>
+          ) : (
+            <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
+          )}
+        </header>
+      )}
       <div
         className={classNames(
-          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden',
+          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden px-6',
           showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
         )}
       >
