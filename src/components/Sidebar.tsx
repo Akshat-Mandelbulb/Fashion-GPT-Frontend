@@ -105,9 +105,11 @@ const Sidebar = () => {
           </div>
         </div>
         <div
-          className='bg-line h-full w-0.5 cursor-col-resize opacity-70 hover:opacity-100'
+          className='group bg-line relative h-full w-0.5 cursor-col-resize'
           onMouseDown={startResizing}
-        />
+        >
+          <div className='bg-brand absolute top-0 right-0 bottom-0 z-10 hidden w-1 opacity-60 group-hover:block' />
+        </div>
       </aside>
     </>
   );
