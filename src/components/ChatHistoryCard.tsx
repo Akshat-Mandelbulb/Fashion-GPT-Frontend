@@ -35,7 +35,7 @@ const ChatHistoryCard = ({
   return (
     <button
       className={combineClassnames(
-        'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-col items-start rounded-md px-3 py-1.5 transition-colors duration-200',
+        'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-col items-start overflow-hidden rounded-md px-3 py-1.5 transition-colors duration-200',
         isActive ? 'bg-brand pointer-events-none' : 'bg-transparent',
       )}
       style={style}
@@ -43,7 +43,7 @@ const ChatHistoryCard = ({
     >
       <p
         className={combineClassnames(
-          'mb-1 w-full truncate text-left text-sm text-ellipsis',
+          'mb-1 w-full truncate text-left text-sm',
           isActive ? 'text-white' : 'text-ink',
         )}
       >
