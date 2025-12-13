@@ -3,13 +3,14 @@ export const API_URLS = {
     UPLOAD: '/api/images/upload',
     BULK_UPLOAD: '/api/images/bulk-upload',
     DELETE: (imageId: string) => `/api/images/${imageId}`,
+    GET: (imageId: string) => `/api/images/${imageId}`,
   },
   CONVERSATIONS_URL: {
     CONVERSATIONS: '/api/conversations',
     CONVERSATIONS_ID: (conversationId: string) =>
       `/api/conversations/${conversationId}`,
-    CHAT: (conversationId: string) =>
-      `/api/conversations/${conversationId}/chat`,
+    CHAT: (conversationId?: string) =>
+      `/api/conversations${conversationId ? `/${conversationId}` : ''}/chat`,
     UPLOAD_IMAGES: (conversationId: string) =>
       `/api/conversations/${conversationId}/images`,
     MESSAGES: (conversationId: string) =>

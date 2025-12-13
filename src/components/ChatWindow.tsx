@@ -1,42 +1,156 @@
-import { useRef } from 'react';
+import {
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type UIEvent,
+} from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
-import { useAppSelector } from '@store';
-import { messageState } from '@store/reducers/messages';
+import { ROUTES } from '@constants/routes';
+import useConversation from '@network/hooks/useConversation';
+import useConversationMessages from '@network/hooks/useConversationsMessages';
+import { useAppDispatch, useAppSelector } from '@store';
+import {
+  messageState,
+  setCurrentConversationId,
+} from '@store/reducers/messages';
+import type { Message } from '@ts/Chat';
+import { classNames } from '@utils';
 
+import ActiveConversation from './ActiveConversation';
 import EmptyChatWindow from './EmptyChatWindow';
 import InputArea from './InputArea';
-import MessageBubble, { LoadingMessage } from './MessageBubble';
 
 const ChatWindow = () => {
-  const messagesEndRef = useRef(null);
+  const navigate = useNavigate();
+  const { conversationId } = useParams();
+  const dispatch = useAppDispatch();
+  const { currentConversationId, newMessages, newMessageLoading } =
+    useAppSelector(messageState);
 
-  const { messages, loading } = useAppSelector(messageState);
+  const {
+    data: conversation,
+    isSuccess: conversationSuccess,
+    error: conversationError,
+  } = useConversation(conversationId ?? currentConversationId ?? '');
+  const { messages, isFetching } = useConversationMessages(
+    conversationSuccess,
+    conversationId,
+  );
+
+  const [bottomPadding, setBottomPadding] = useState(0);
+
+  const lastScrollTop = useRef(0);
+  const messagesCountRef = useRef(0);
+
+  const scrollRef = useRef<HTMLUListElement>(null);
+
+  const messageList = useMemo(() => {
+    const newList = [...messages, ...newMessages];
+    if (newMessageLoading) newList.push(newMessageLoading as Message);
+    return newList;
+  }, [messages, newMessages, newMessageLoading]);
+
+  const optimisticMessageIndex = useMemo(
+    () => messageList.findIndex(({ isOptimistic }) => !!isOptimistic),
+    [messageList],
+  );
+
+  const showEmptyChatWindow =
+    !conversationId && !currentConversationId && messageList.length === 0;
+
+  useEffect(() => {
+    if (conversationError && conversationError.status === 404) {
+      navigate(ROUTES.CHAT, { replace: true });
+    }
+  }, [conversationError]);
+
+  useEffect(() => {
+    dispatch(setCurrentConversationId(conversationId));
+  }, [conversationId]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      messagesCountRef.current = messages.length;
+    }, 1000);
+  }, [messages]);
+
+  useEffect(() => {
+    if (optimisticMessageIndex !== -1) {
+      requestAnimationFrame(() => {
+        const messageNode = document.querySelector('#optimisticId');
+        if (messageNode && scrollRef.current) {
+          // Scroll height - User Input container height - gap - Shimmer height
+          setBottomPadding(
+            scrollRef.current?.clientHeight -
+              messageNode.clientHeight -
+              12 -
+              134,
+          );
+        }
+        requestAnimationFrame(() => {
+          if (messageNode && scrollRef.current) {
+            scrollRef.current.scrollTo({
+              top: scrollRef?.current?.scrollHeight,
+              behavior: 'smooth',
+            });
+          }
+        });
+      });
+    }
+  }, [optimisticMessageIndex]);
+
+  const handleScroll = (e: UIEvent<HTMLUListElement>) => {
+    const currentScrollTop = e.currentTarget.scrollTop;
+    const diff = lastScrollTop.current - currentScrollTop;
+
+    if (
+      !isFetching &&
+      messagesCountRef.current === messages.length &&
+      diff > 0 &&
+      bottomPadding > 0
+    ) {
+      setBottomPadding((prev) => Math.max(0, prev - diff));
+    }
+
+    lastScrollTop.current = currentScrollTop;
+  };
 
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
-      {/* Messages Area */}
-      <div className='scrollbar flex-1 overflow-y-auto p-6'>
-        {messages.length === 0 ? (
+      {!showEmptyChatWindow && (
+        <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
+          {conversation?.title ? (
+            <h3 className='text-ink text-2xl font-bold'>
+              {conversation?.title}
+            </h3>
+          ) : (
+            <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
+          )}
+        </header>
+      )}
+      <div
+        className={classNames(
+          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden px-6',
+          showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
+        )}
+      >
+        {showEmptyChatWindow ? (
           <EmptyChatWindow />
         ) : (
-          <div className='mx-auto max-w-[800px] pb-[30%]'>
-            {messages.map((msg, index) => (
-              <MessageBubble
-                key={msg.id}
-                {...msg}
-                shouldScroll={index === messages.length - 1}
-              />
-            ))}
-            {loading && <LoadingMessage />}
-            <div ref={messagesEndRef} />
-          </div>
+          <ActiveConversation
+            ref={scrollRef}
+            bottomPadding={bottomPadding}
+            messages={messageList}
+            onScroll={handleScroll}
+          />
         )}
       </div>
-
-      {/* Input Area */}
       <InputArea />
     </div>
   );
 };
 
-export default ChatWindow;
+export default memo(ChatWindow);

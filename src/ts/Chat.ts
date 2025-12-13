@@ -1,15 +1,36 @@
-import type { ResponseChatImage } from './api';
-
 export enum MessageRole {
   USER = 'user',
   ASSISTANT = 'assistant',
 }
 
+export interface ChatImage {
+  filename: string;
+  imageId: string;
+  thumbnailUrl: string;
+  aspectRatio?: number;
+}
+
+export interface Conversation {
+  createdAt: number;
+  designerId: string;
+  conversationId: string;
+  imageCount: number;
+  messageCount: number;
+  title: string;
+  updatedAt: number;
+}
+
 export interface Message {
-  id: string;
+  conversationId: string;
+  createdAt: number;
+  messageId: string;
   role: MessageRole;
   text?: string;
-  //! Remove content key from response
-  content?: string;
-  images?: ResponseChatImage[];
+  images?: ChatImage[];
+  isOptimistic?: boolean;
+}
+
+export interface MessageSection {
+  displayTime: string;
+  messages: Message[];
 }

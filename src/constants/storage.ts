@@ -1,0 +1,3 @@
+export const STORAGE_KEYS = {
+  IMAGE_SAS_URLS: 'IMAGE_SAS_URLS',
+};

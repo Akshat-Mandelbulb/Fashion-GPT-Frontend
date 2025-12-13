@@ -5,56 +5,50 @@ import type {
   RequestChatConversation,
   RequestCreateConversation,
   RequestListConversations,
-  ResponseChatConversation,
-  ResponseConversation,
+  ResponseMessages,
   ResponseConversationImages,
   ResponseListConversations,
+  ResponseChat,
+  SasImage,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
-import type { Message } from '@ts/Chat';
+import type { Conversation } from '@ts/Chat';
 
-const { CONVERSATIONS_URL, HEALTH_URL } = API_URLS;
+const { CONVERSATIONS_URL, IMAGES_URL } = API_URLS;
 
 export const apiCreateConversation = async (
   body: RequestCreateConversation,
   config?: AxiosRequestConfig,
 ) => {
-  try {
-    const response = await _post<
-      ResponseConversation,
-      RequestCreateConversation | undefined
-    >(CONVERSATIONS_URL.CONVERSATIONS, body, { ...config });
+  const response = await _post<
+    Conversation,
+    RequestCreateConversation | undefined
+  >(CONVERSATIONS_URL.CONVERSATIONS, body, { ...config });
 
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching conversations: ${error}`);
-    throw error;
-  }
+  return response;
 };
 
 export const apiListConversations = async (
   params?: RequestListConversations,
   config?: AxiosRequestConfig,
 ) => {
-  try {
-    const response = await _get<
-      ResponseListConversations,
-      RequestListConversations | undefined
-    >(CONVERSATIONS_URL.CONVERSATIONS, { ...config, params });
+  const response = await _get<
+    ResponseListConversations,
+    RequestListConversations | undefined
+  >(CONVERSATIONS_URL.CONVERSATIONS, { ...config, params });
 
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching conversations: ${error}`);
-    throw error;
-  }
+  return response;
 };
 
-export const apiGetConversation = (
+export const apiGetConversation = async (
   conversationId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return _get(CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId), config);
+  return await _get<Conversation>(
+    CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId),
+    config,
+  );
 };
 
 export const apiDeleteConversation = (
@@ -68,17 +62,12 @@ export const apiGetConversationMessages = async (
   conversationId: string,
   config?: AxiosRequestConfig,
 ) => {
-  try {
-    const response = await _get<Message[]>(
-      CONVERSATIONS_URL.MESSAGES(conversationId),
-      config,
-    );
+  const response = await _get<ResponseMessages>(
+    CONVERSATIONS_URL.MESSAGES(conversationId),
+    config,
+  );
 
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching conversation messages: ${error}`);
-    throw error;
-  }
+  return response;
 };
 
 export const apiUploadConversationImages = async (
@@ -90,41 +79,42 @@ export const apiUploadConversationImages = async (
 
   files.forEach((file) => formData.append('files', file));
 
-  try {
-    const response = await _post<ResponseConversationImages>(
-      CONVERSATIONS_URL.UPLOAD_IMAGES(conversationId),
-      formData,
-      {
-        ...config,
-        headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
-      },
-    );
+  const response = await _post<ResponseConversationImages>(
+    CONVERSATIONS_URL.UPLOAD_IMAGES(conversationId),
+    formData,
+    {
+      ...config,
+      headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
+    },
+  );
 
-    return response.data;
-  } catch (error) {
-    console.error(`Error uploading conversation images: ${error}`);
-    throw error;
-  }
+  return response;
 };
 
 export const apiChatConversation = async (
-  body: RequestChatConversation,
+  { query, conversationId, files = [] }: RequestChatConversation,
   config?: AxiosRequestConfig,
 ) => {
-  try {
-    const response = await _post<ResponseChatConversation>(
-      CONVERSATIONS_URL.CHAT(body.conversation_id),
-      body,
-      config,
-    );
+  const formData = new FormData();
+  formData.append('query', query);
 
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching conversations: ${error}`);
-    throw error;
-  }
+  files.forEach((file) => formData.append('files', file));
+
+  const response = await _post<ResponseChat>(
+    CONVERSATIONS_URL.CHAT(conversationId),
+    formData,
+    {
+      ...config,
+      headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
+    },
+  );
+
+  return response;
 };
 
-export const healthCheck = () => {
-  return _get(HEALTH_URL);
+export const apiGetImageById = async (
+  imageId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<SasImage>(IMAGES_URL.GET(imageId), config);
 };

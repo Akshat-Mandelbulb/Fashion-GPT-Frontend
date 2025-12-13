@@ -1,22 +1,32 @@
-import { useMutation } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
+import { useQuery } from '@tanstack/react-query';
 
 import { apiGetConversationMessages } from '@network/apiCalls';
-import { useAppDispatch } from '@store';
-import { setMessages } from '@store/reducers/messages';
-import type { Message } from '@ts/Chat';
+import { QUERY_KEYS } from '@constants/query';
 
-const useConversationMessages = () => {
-  const dispatch = useAppDispatch();
-
-  const onSuccess = (data: Message[], input: string) => {
-    dispatch(setMessages({ messages: data, conversationId: input }));
-  };
-
-  return useMutation({
-    mutationFn: (conversationId: string) =>
-      apiGetConversationMessages(conversationId),
-    onSuccess,
+const useConversationMessages = (
+  enabled?: boolean,
+  conversationId?: string,
+) => {
+  const { data: messages = [], ...rest } = useQuery({
+    enabled: !!conversationId && enabled,
+    queryKey: QUERY_KEYS.getConversationMessages(conversationId!),
+    queryFn: () => apiGetConversationMessages(conversationId!),
+    retry: (_, error) => {
+      const { status } = error as AxiosError;
+      switch (status) {
+        case 404:
+          return false;
+        default:
+          return true;
+      }
+    },
+    refetchOnMount: true,
+    refetchOnReconnect: true,
+    refetchOnWindowFocus: false,
   });
+
+  return { ...rest, messages };
 };
 
 export default useConversationMessages;

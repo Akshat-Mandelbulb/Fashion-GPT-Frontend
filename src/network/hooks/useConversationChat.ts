@@ -3,56 +3,50 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@constants/query';
 import { apiChatConversation } from '@network/apiCalls';
 import { useAppDispatch } from '@store';
-import { addMessage } from '@store/reducers/messages';
-import type {
-  RequestChatConversation,
-  ResponseChatConversation,
-  ResponseListConversations,
-} from '@ts/api';
-import { MessageRole } from '@ts/Chat';
+import {
+  setAddNewConversation,
+  setAddNewMessage,
+  setCurrentConversationId,
+  setNewConversationLoading,
+  setNewMessageLoading,
+} from '@store/reducers/messages';
+import type { RequestChatConversation, ResponseChat } from '@ts/api';
+
+type MutationVariables = RequestChatConversation;
 
 const useConversationChat = () => {
   const queryClient = useQueryClient();
   const dispatch = useAppDispatch();
 
-  const onSuccess = ({
-    images,
-    conversation_id,
-    answer,
-    message_id,
-  }: ResponseChatConversation) => {
-    dispatch(
-      addMessage({
-        id: message_id,
-        role: MessageRole.ASSISTANT,
-        text: answer,
-        images,
-      }),
-    );
+  const onSuccess = (
+    { assistant, newConversation }: ResponseChat,
+    { conversationId }: MutationVariables,
+  ) => {
+    if (newConversation) dispatch(setAddNewConversation(newConversation));
+    dispatch(setNewConversationLoading(false));
 
-    queryClient.setQueryData(
-      QUERY_KEYS.conversationsList,
-      (list: ResponseListConversations) => {
-        const conversation = list.find(({ id }) => id === conversation_id);
-        if (!conversation) return list;
+    dispatch(setAddNewMessage(assistant));
+    dispatch(setNewMessageLoading(false));
 
-        return list.map((item) => {
-          const { id, image_count, message_count } = item;
+    dispatch(setCurrentConversationId(assistant.conversationId));
 
-          if (id === conversation_id) {
-            return {
-              ...item,
-              message_count: message_count + 1,
-              image_count: image_count + images.length,
-            };
-          }
-          return item;
-        });
-      },
-    );
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.conversationsList,
+      exact: true,
+      refetchType: 'none',
+    });
+
+    if (conversationId) {
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.getConversationMessages(conversationId),
+        exact: true,
+        refetchType: 'none',
+      });
+    }
   };
+
   return useMutation({
-    mutationFn: (body: RequestChatConversation) => apiChatConversation(body),
+    mutationFn: (body: MutationVariables) => apiChatConversation(body),
     onSuccess,
   });
 };

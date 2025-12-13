@@ -1,3 +1,5 @@
+@use './index.css';
+
 .animate-slide-cycle {
   animation: slideCycle 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   animation-delay: 3s;
@@ -42,4 +44,60 @@
     opacity: 0.5;
     transform: scale(1);
   }
+}
+
+/* Skeleton Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: #e5dbce;
+  background: linear-gradient(
+    90deg,
+    #e5dbce 25%,
+    rgba(#a39a95, 0.5) 50%,
+    #e5dbce 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+.skeleton-shimmer-dark {
+  background: #5a4e48;
+  background: linear-gradient(
+    90deg,
+    #d8ccbd 25%,
+    rgba(#d4a88c, 0.25) 50%,
+    #d8ccbd 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+.image-shimmer {
+  background: linear-gradient(
+    -45deg,
+    #e5dbce 30%,
+    rgba(#a39a95, 0.5) 50%,
+    #e5dbce 70%
+  );
+  background-size: 300%;
+  animation: shimmer 3s infinite linear;
+}
+
+.image-shimmer-dark {
+  background: linear-gradient(
+    -45deg,
+    rgba(#d4a88c, 0.3) 30%,
+    rgba(#c49779, 0.5) 50%,
+    rgba(#d4a88c, 0.3) 70%
+  );
+  background-size: 300%;
+  animation: shimmer 3s infinite linear;
 }

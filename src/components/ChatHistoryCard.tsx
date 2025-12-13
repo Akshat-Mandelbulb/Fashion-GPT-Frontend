@@ -1,12 +1,9 @@
 import { memo } from 'react';
 
+import { useNavigate } from 'react-router-dom';
 import { LABELS } from '@constants/labels';
-import useConversationMessages from '@network/hooks/useConversationsMessages';
-import { useAppDispatch, useAppSelector } from '@store';
-import {
-  messageState,
-  setCurrentConversationId,
-} from '@store/reducers/messages';
+import { useAppSelector } from '@store';
+import { messageState } from '@store/reducers/messages';
 import { classNames } from '@utils';
 
 const { MESSAGES, IMAGES } = LABELS;
@@ -26,22 +23,19 @@ const ChatHistoryCard = ({
   numberOfMessages,
   numberOfImages,
 }: ChatHistoryCardProps) => {
-  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { currentConversationId } = useAppSelector(messageState);
 
   const isActive = currentConversationId === conversationId;
 
-  const { mutate: fetch } = useConversationMessages();
-
-  const handleClick = async () => {
-    dispatch(setCurrentConversationId(conversationId));
-    fetch(conversationId);
+  const handleClick = () => {
+    navigate(`/chat/${conversationId}`);
   };
 
   return (
     <button
       className={classNames(
-        'hover:bg-surface-hover relative mb-1 flex w-auto cursor-pointer flex-col items-start rounded-md p-3 transition-colors duration-200',
+        'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-col items-start rounded-md p-3 transition-colors duration-200',
         isActive ? 'bg-brand pointer-events-none' : 'bg-transparent',
       )}
       style={style}
@@ -49,7 +43,7 @@ const ChatHistoryCard = ({
     >
       <p
         className={classNames(
-          'mb-1 truncate text-sm text-ellipsis',
+          'mb-1 w-full truncate text-left text-sm text-ellipsis',
           isActive ? 'text-white' : 'text-ink',
         )}
       >

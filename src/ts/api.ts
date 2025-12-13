@@ -1,55 +1,62 @@
-export interface RequestCreateConversation {
-  title: string;
-  designer_id?: string;
+import type { Conversation, Message, MessageRole } from './Chat';
+
+export interface PaginatedResponse<T> {
+  limit: number;
+  offset: number;
+  results: T[];
+  size: number;
+  total: number;
+  previous: string | null;
+  next: string | null;
 }
 
-export interface RequestListConversations {
-  designer_id: string | null;
+export interface PaginatedRequest {
+  limit?: number;
+  offset?: number;
+}
+
+export interface RequestCreateConversation {
+  title: string;
+  designerId?: string;
+}
+
+export interface RequestListConversations extends PaginatedRequest {
+  designerId?: string;
 }
 
 export interface RequestChatConversation {
-  conversation_id: string;
   query: string;
+  files?: File[];
+  conversationId?: string;
 }
 
-export interface ResponseChatImage {
-  url: string;
-  description: string;
-  tags?: string[];
-  colors?: string[];
-}
+export type ResponseMessages = Message[];
 
-export interface ResponseChatConversation {
-  conversation_id: string;
-  message_id: string;
-  answer: string;
-  images: ResponseChatImage[];
-  tokens_used: number;
-}
+export type ResponseListConversations = PaginatedResponse<Conversation>;
 
-export interface ResponseConversation {
-  id: string;
-  title: string;
-  azure_index_name: string;
-  designer_id: string;
-  created_at: string;
-  updated_at: string;
-  message_count: number;
-  image_count: number;
+export interface ResponseChat {
+  [MessageRole.USER]: Message;
+  [MessageRole.ASSISTANT]: Message;
+  newConversation: Conversation;
 }
-
-export type ResponseListConversations = ResponseConversation[];
 
 export interface ResponseImage {
   filename: string;
-  image_id: string;
+  imageId: string;
   status: string;
   message: string;
-  thumbnail_url: string;
+  thumbnailUrl: string;
+}
+
+export interface SasImage {
+  aspectRatio: number;
+  expiry: number;
+  imageId: string;
+  url: string;
 }
 
 export interface ResponseConversationImages {
-  conversation_id: string;
+  conversationId: string;
   total: number;
   successful: number;
   failed: number;

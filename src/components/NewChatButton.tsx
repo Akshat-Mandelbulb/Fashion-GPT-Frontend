@@ -1,18 +1,34 @@
+import { useNavigate } from 'react-router-dom';
 import { IoMdAdd } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
+import { ROUTES } from '@constants/routes';
+import { clearMessageStates } from '@store/reducers/messages';
 import { useAppDispatch } from '@store';
-import { clearMessages } from '@store/reducers/messages';
+import { useQueryClient } from '@tanstack/react-query';
+import { QUERY_KEYS } from '@constants/query';
 
 const { NEW_CHAT } = LABELS;
 
 const NewChatButton = () => {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
+
+  const handleClick = () => {
+    navigate(ROUTES.CHAT);
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.conversationsList,
+      exact: true,
+      refetchType: 'all',
+    });
+    dispatch(clearMessageStates());
+  };
 
   return (
     <button
       className='border-brand text-ink hover:bg-brand flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border p-3 text-sm transition-all duration-300 hover:text-white'
-      onClick={() => dispatch(clearMessages())}
+      onClick={handleClick}
     >
       <IoMdAdd className='h-4 w-4' />
       <span>{NEW_CHAT}</span>

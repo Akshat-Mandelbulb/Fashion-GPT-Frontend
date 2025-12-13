@@ -1,17 +1,18 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { Message } from '@ts/Chat';
+import type { Conversation, Message } from '@ts/Chat';
 
 interface MessageState {
-  currentConversationId: string | null;
-  messages: Message[];
-  loading: boolean;
+  newConversations: Conversation[];
+  newMessages: Message[];
+  newConversationLoading?: boolean;
+  newMessageLoading?: Partial<Message>;
+  currentConversationId?: string;
 }
 
 const initialState: MessageState = {
-  currentConversationId: null,
-  messages: [],
-  loading: false,
+  newConversations: [],
+  newMessages: [],
 };
 
 const messageSlice = createSlice({
@@ -20,38 +21,52 @@ const messageSlice = createSlice({
   reducers: {
     setCurrentConversationId: (
       state,
-      { payload }: PayloadAction<string | null>,
+      { payload }: PayloadAction<string | undefined>,
     ) => {
+      if (
+        state.currentConversationId &&
+        state.currentConversationId !== payload
+      ) {
+        state.newMessages = [];
+      }
       state.currentConversationId = payload;
     },
-    setMessages: (
+    setNewConversationLoading: (state, { payload }: PayloadAction<boolean>) => {
+      state.newConversationLoading = payload;
+    },
+    setAddNewConversation: (
       state,
-      {
-        payload,
-      }: PayloadAction<{ messages: Message[]; conversationId: string }>,
+      { payload }: PayloadAction<Conversation>,
     ) => {
-      state.currentConversationId = payload.conversationId;
-      state.messages = payload.messages;
+      state.newConversations = [payload, ...state.newConversations];
     },
-    addMessage: (state, { payload }: PayloadAction<Message>) => {
-      state.messages.push(payload);
+    setAddNewMessage: (state, { payload }: PayloadAction<Message>) => {
+      state.newMessages = [...state.newMessages, payload];
     },
-    clearMessages: (state) => {
-      state.currentConversationId = null;
-      state.messages = [];
+    clearNewMessages: (state) => {
+      state.newMessages = [];
     },
-    setLoadingMessage: (state, { payload }: PayloadAction<boolean>) => {
-      state.loading = payload;
+    setNewMessageLoading: (state, { payload }: PayloadAction<boolean>) => {
+      state.newMessageLoading = payload ? { createdAt: Date.now() } : undefined;
+    },
+    clearMessageStates: (state) => {
+      state.currentConversationId = undefined;
+      state.newConversationLoading = false;
+      state.newConversations = [];
+      state.newMessageLoading = undefined;
+      state.newMessages = [];
     },
   },
 });
 
 export const {
-  addMessage,
-  clearMessages,
-  setLoadingMessage,
-  setMessages,
   setCurrentConversationId,
+  setAddNewConversation,
+  setNewConversationLoading,
+  setAddNewMessage,
+  setNewMessageLoading,
+  clearNewMessages,
+  clearMessageStates,
 } = messageSlice.actions;
 export const messageState = (state: { messages: MessageState }) =>
   state.messages;
