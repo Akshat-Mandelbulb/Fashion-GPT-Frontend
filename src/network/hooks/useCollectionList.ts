@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import {
   useInfiniteQuery,
   type InfiniteData,
@@ -8,14 +8,18 @@ import {
 import { QUERY_KEYS } from '@constants/query';
 import { apiListCollections } from '@network/apiCalls';
 import type { ResponseListCollections } from '@ts/api';
-import { useAppSelector } from '@store';
-import { collectionState } from '@store/reducers/collections';
+import { useAppDispatch, useAppSelector } from '@store';
+import {
+  collectionState,
+  resetNewCollections,
+} from '@store/reducers/collections';
 import type { Collection } from '@ts/Chat';
 
 const useCollectionList = (enabled: boolean = true) => {
+  const dispatch = useAppDispatch();
   const { newCollections } = useAppSelector(collectionState);
 
-  const { data, ...rest } = useInfiniteQuery<
+  const { data, isRefetching, isRefetchError, ...rest } = useInfiniteQuery<
     ResponseListCollections,
     Error,
     InfiniteData<ResponseListCollections>,
@@ -44,6 +48,12 @@ const useCollectionList = (enabled: boolean = true) => {
     return [...newCollections, ...resultsCollections];
   }, [data, newCollections]);
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
+
+  useEffect(() => {
+    if (!isRefetching && !isRefetchError && data) {
+      dispatch(resetNewCollections());
+    }
+  }, [isRefetching, data, isRefetchError]);
 
   return { ...rest, collections, total };
 };

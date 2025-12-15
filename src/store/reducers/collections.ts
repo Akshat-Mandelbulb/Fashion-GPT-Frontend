@@ -31,6 +31,9 @@ const collectionSlice = createSlice({
     setAddNewCollection: (state, { payload }: PayloadAction<Collection>) => {
       state.newCollections = [payload, ...state.newCollections];
     },
+    resetNewCollections: (state) => {
+      state.newCollections = [];
+    },
   },
 });
 
@@ -38,6 +41,7 @@ export const {
   setCurrentCollectionId,
   setAddNewCollection,
   setNewCollectionLoading,
+  resetNewCollections,
 } = collectionSlice.actions;
 
 export const collectionState = (state: { collections: CollectionState }) =>
