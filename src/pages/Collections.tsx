@@ -2,6 +2,23 @@ import { useNavigate } from 'react-router-dom';
 import { IoIosArrowBack, IoMdAdd } from 'react-icons/io';
 import Modal from '@components/modal';
 import { MODAL_TYPES } from '@constants/modals';
+import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
+
+const EmptyCollections = () => {
+  return (
+    <div className='flex flex-1 flex-col items-center justify-center gap-4 pb-5'>
+      <BoxWithLidIcon className='text-ink-muted h-40 w-40' />
+      <div className='flex flex-col items-center justify-center'>
+        <p className='text-ink-muted text-4xl font-bold tracking-tight'>
+          No Collections Yet
+        </p>
+        <p className='text-ink-muted'>
+          Start building your first collection now
+        </p>
+      </div>
+    </div>
+  );
+};
 
 const Collections = () => {
   const navigate = useNavigate();
@@ -29,6 +46,9 @@ const Collections = () => {
           <p className='text-white'>New Collection</p>
         </button>
       </header>
+      <main className='flex flex-1 pt-5'>
+        <EmptyCollections />
+      </main>
     </div>
   );
 };
