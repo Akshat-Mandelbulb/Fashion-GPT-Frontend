@@ -1,0 +1,75 @@
+import { Activity, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
+
+import { MODAL_COMPONENTS, type ModalType } from '@constants/modals';
+import store, { useAppSelector } from '@store';
+import {
+  closeModal,
+  modalManager,
+  openModal,
+  type ModalPropsType,
+} from '@store/reducers/modals';
+import type { ModalPropsMap } from '@ts/modal';
+import { combineClassnames } from '@utils';
+
+const modalRoot = document.querySelector('#modal-root') as Element;
+
+const Modal = () => {
+  const { isOpen, modalProps } = useAppSelector(modalManager);
+  const {
+    openModalType,
+    childrenProps,
+    classNames,
+    closeOnOutsideClick,
+    onClose,
+  } = modalProps || {};
+
+  const handleClose = (e: MouseEvent) => {
+    e.preventDefault();
+    if (closeOnOutsideClick) {
+      onClose?.();
+      Modal.close();
+    }
+  };
+
+  const Component = openModalType
+    ? (MODAL_COMPONENTS[openModalType] as any)
+    : null;
+
+  return createPortal(
+    <Activity mode={isOpen ? 'visible' : 'hidden'}>
+      <div
+        className={combineClassnames('fixed inset-0 z-50', classNames?.modal)}
+      >
+        <button
+          className={combineClassnames(
+            'fixed inset-0 z-0 bg-black/30 backdrop-blur-xs',
+            classNames?.overlay,
+          )}
+          onClick={handleClose}
+        />
+        <div
+          className={combineClassnames(
+            'relative z-1 flex h-full w-full items-center justify-center p-10',
+            classNames?.container,
+          )}
+        >
+          {Component && <Component {...(childrenProps as any)} />}
+        </div>
+      </div>
+    </Activity>,
+    modalRoot,
+  );
+};
+
+Modal.open = <T extends ModalType>(
+  payload: ModalPropsType<ModalPropsMap[T]>,
+) => {
+  return store.dispatch(openModal(payload));
+};
+
+Modal.close = () => {
+  store.dispatch(closeModal());
+};
+
+export default Modal;
