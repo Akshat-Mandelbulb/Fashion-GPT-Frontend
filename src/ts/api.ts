@@ -1,4 +1,4 @@
-import type { Conversation, Message, MessageRole } from './Chat';
+import type { Collection, Conversation, Message, MessageRole } from './Chat';
 
 export interface PaginatedResponse<T> {
   limit: number;
@@ -33,6 +33,7 @@ export interface RequestChatConversation {
 export type ResponseMessages = Message[];
 
 export type ResponseListConversations = PaginatedResponse<Conversation>;
+export type ResponseListCollections = PaginatedResponse<Collection>;
 
 export interface ResponseChat {
   [MessageRole.USER]: Message;

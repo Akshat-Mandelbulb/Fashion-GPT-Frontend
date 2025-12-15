@@ -16,6 +16,9 @@ export const API_URLS = {
     MESSAGES: (conversationId: string) =>
       `/api/conversations/${conversationId}/messages`,
   },
+  COLLECTION_URL: {
+    COLLECTIONS: '/api/collections',
+  },
   FASHION_URL: {
     QUERY: '/api/fashion/query',
   },

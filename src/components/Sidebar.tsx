@@ -7,6 +7,7 @@ import { combineClassnames } from '@utils';
 import ChatHistoryList from './ChatHistoryList';
 import Collapsible from './Collapsible';
 import NewChatButton from './NewChatButton';
+import CollectionList from './CollectionList';
 
 const { APP_NAME } = LABELS;
 
@@ -100,7 +101,7 @@ const Sidebar = () => {
               <ChatHistoryList />
             </Collapsible>
             <Collapsible title='Collections'>
-              <ChatHistoryList />
+              <CollectionList />
             </Collapsible>
           </div>
         </div>

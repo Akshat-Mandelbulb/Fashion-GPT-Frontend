@@ -65,8 +65,9 @@ const Collapsible = ({
       >
         <div
           className={combineClassnames(
-            'flex-1 overflow-hidden pl-2',
+            'flex-1 overflow-hidden',
             classNames?.container ?? '',
+            open ? 'pt-3 pl-2' : '',
           )}
         >
           {children}

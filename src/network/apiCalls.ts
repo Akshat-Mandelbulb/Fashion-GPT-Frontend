@@ -10,12 +10,14 @@ import type {
   ResponseListConversations,
   ResponseChat,
   SasImage,
+  PaginatedRequest,
+  ResponseListCollections,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
 import type { Conversation } from '@ts/Chat';
 
-const { CONVERSATIONS_URL, IMAGES_URL } = API_URLS;
+const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL } = API_URLS;
 
 export const apiCreateConversation = async (
   body: RequestCreateConversation,
@@ -39,6 +41,16 @@ export const apiListConversations = async (
   >(CONVERSATIONS_URL.CONVERSATIONS, { ...config, params });
 
   return response;
+};
+
+export const apiListCollections = async (
+  params?: PaginatedRequest,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<ResponseListCollections, PaginatedRequest | undefined>(
+    COLLECTION_URL.COLLECTIONS,
+    { ...config, params },
+  );
 };
 
 export const apiGetConversation = async (

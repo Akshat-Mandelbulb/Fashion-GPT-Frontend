@@ -34,3 +34,14 @@ export interface MessageSection {
   displayTime: string;
   messages: Message[];
 }
+
+export interface Collection {
+  collectionId: string;
+  name: string;
+  isShared: string;
+  createdAt: number;
+  updatedAt: number;
+  cover_image_url?: string;
+  description: string;
+  images: string[];
+}
