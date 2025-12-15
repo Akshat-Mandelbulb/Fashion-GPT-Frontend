@@ -9,12 +9,13 @@ interface SasImageProps extends Omit<EnhancedImageProps, 'src'> {
 }
 
 const SasImage = ({ imageId, ...rest }: SasImageProps) => {
-  const { imageUrl } = useSasImage(imageId);
+  const { image } = useSasImage(imageId);
 
   return (
     <EnhancedImage
-      src={imageUrl}
       {...rest}
+      src={image?.url}
+      filename={image?.filename ?? ''}
     />
   );
 };

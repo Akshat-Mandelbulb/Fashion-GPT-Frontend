@@ -6,18 +6,22 @@ import React, {
   type ImgHTMLAttributes,
 } from 'react';
 
+import { MODAL_TYPES } from '@constants/modals';
 import { combineClassnames } from '@utils';
+import Modal from './modal';
 
 export interface EnhancedImageProps extends DetailedHTMLProps<
   ImgHTMLAttributes<HTMLImageElement>,
   HTMLImageElement
 > {
+  filename: string;
   aspectRatio?: number;
   dark?: boolean;
 }
 
 const EnhancedImage = ({
   src,
+  filename,
   aspectRatio,
   dark,
   className,
@@ -33,14 +37,29 @@ const EnhancedImage = ({
     if (onLoad) onLoad(e);
   };
 
+  const handleClick = () => {
+    if (!src) return;
+
+    Modal.open({
+      openModalType: MODAL_TYPES.IMAGE_MODAL,
+      classNames: {
+        container: 'py-5 px-10 items-start justify-start',
+        overlay: 'opacity-80',
+      },
+      childrenProps: { filename, src, aspectRatio },
+    });
+  };
+
   return (
-    <div
+    <button
+      disabled={!isLoaded}
       className={combineClassnames(
         className ?? '',
-        'relative overflow-hidden',
+        'relative h-40 w-40 overflow-hidden',
         !isLoaded ? (dark ? 'image-shimmer-dark' : 'image-shimmer') : '',
       )}
-      style={{ ...style, aspectRatio }}
+      style={style}
+      onClick={handleClick}
     >
       <img
         {...rest}
@@ -53,7 +72,7 @@ const EnhancedImage = ({
         onLoad={handleLoad}
         loading='lazy'
       />
-    </div>
+    </button>
   );
 };
 

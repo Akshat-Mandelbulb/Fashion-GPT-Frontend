@@ -1,8 +1,10 @@
 import CreateCollectionModal from '@components/modal/CreateCollectionModal';
+import ImageModal from '@components/modal/ImageModal';
 import type { ModalPropsMap } from '@ts/modal';
 
 export const MODAL_TYPES = {
   CREATE_COLLECTION: 'CREATE_COLLECTION',
+  IMAGE_MODAL: 'IMAGE_MODAL',
 } as const;
 
 export type ModalType = (typeof MODAL_TYPES)[keyof typeof MODAL_TYPES];
@@ -11,4 +13,5 @@ export const MODAL_COMPONENTS: {
   [key in keyof typeof MODAL_TYPES]: React.FC<ModalPropsMap[key]>;
 } = {
   CREATE_COLLECTION: CreateCollectionModal,
+  IMAGE_MODAL: ImageModal,
 } as const;

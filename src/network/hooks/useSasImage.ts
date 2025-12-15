@@ -8,7 +8,9 @@ import type { SasImage } from '@ts/api';
 import type { StorageSasImages } from '@ts/storage';
 
 const useSasImage = (imageId: string) => {
-  const [imageUrl, setImageUrl] = useState<string | undefined>();
+  const [image, setImage] = useState<
+    { filename: string; url: string } | undefined
+  >();
 
   const { data } = useQuery({
     queryKey: QUERY_KEYS.getSasImage(imageId),
@@ -48,13 +50,19 @@ const useSasImage = (imageId: string) => {
       )
         return;
 
-      setImageUrl(currentImage.url);
+      setImage({
+        url: currentImage.originalUrl,
+        filename: currentImage.filename,
+      });
     }
   }, [data]);
 
   const setSasDataInStorage = (imageData: SasImage) => {
     const { imageId, ...restImageData } = imageData;
-    setImageUrl(restImageData.url);
+    setImage({
+      url: restImageData.originalUrl,
+      filename: restImageData.filename,
+    });
 
     const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
     const sasImages = stringSasImages ? JSON.parse(stringSasImages) : {};
@@ -65,7 +73,7 @@ const useSasImage = (imageId: string) => {
     );
   };
 
-  return { imageUrl };
+  return { image };
 };
 
 export default useSasImage;

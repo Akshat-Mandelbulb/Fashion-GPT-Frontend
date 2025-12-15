@@ -56,10 +56,10 @@ export interface ResponseImage {
 }
 
 export interface SasImage {
-  aspectRatio: number;
+  filename: string;
   expiry: number;
   imageId: string;
-  url: string;
+  originalUrl: string;
 }
 
 export interface ResponseConversationImages {

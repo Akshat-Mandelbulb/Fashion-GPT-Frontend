@@ -46,10 +46,9 @@ const Modal = () => {
       >
         <div
           className={combineClassnames(
-            'fixed inset-0 z-0 bg-black/30 backdrop-blur-sm',
+            'fixed inset-0 z-0 bg-black opacity-30 backdrop-blur-sm',
             classNames?.overlay,
           )}
-          onClick={handleClose}
           aria-hidden='true'
         />
         <div
@@ -57,6 +56,7 @@ const Modal = () => {
             'animate-slide-up relative z-1 flex h-full w-full items-center justify-center p-10',
             classNames?.container,
           )}
+          onClick={handleClose}
         >
           {Component && <Component {...(childrenProps as any)} />}
         </div>

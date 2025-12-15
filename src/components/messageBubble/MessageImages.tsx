@@ -12,13 +12,14 @@ interface MessageImages {
 const MessageImages = ({ images, dark }: MessageImages) => {
   return (
     <div className='mt-2 flex flex-wrap gap-3'>
-      {images?.map(({ imageId, aspectRatio, thumbnailUrl }) => {
+      {images?.map(({ imageId, aspectRatio, thumbnailUrl, filename }) => {
         const url = new URL(thumbnailUrl);
 
         if (url.origin === window.origin) {
           return (
             <EnhancedImage
               key={imageId}
+              filename={filename}
               src={thumbnailUrl}
               aspectRatio={aspectRatio}
               className='h-48 w-fit overflow-hidden rounded-lg object-contain'
@@ -31,6 +32,7 @@ const MessageImages = ({ images, dark }: MessageImages) => {
         return (
           <SasImage
             key={imageId}
+            filename={filename}
             imageId={imageId}
             aspectRatio={aspectRatio}
             className='h-48 w-fit overflow-hidden rounded-lg object-contain'
