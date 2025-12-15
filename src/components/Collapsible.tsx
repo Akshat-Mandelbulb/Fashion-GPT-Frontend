@@ -7,6 +7,7 @@ interface CollapsibleProps {
   title: string;
   borderTop?: boolean;
   children?: ReactNode;
+  actionItems?: ReactNode[];
   classNames?: {
     root?: ClassValue;
     button?: ClassValue;
@@ -14,6 +15,7 @@ interface CollapsibleProps {
     title?: ClassValue;
     grid?: ClassValue;
     container?: ClassValue;
+    actionItemContainer?: ClassValue;
   };
 }
 
@@ -21,6 +23,7 @@ const Collapsible = ({
   title,
   children,
   classNames,
+  actionItems,
   borderTop = true,
 }: CollapsibleProps) => {
   const [open, setOpen] = useState(true);
@@ -49,12 +52,20 @@ const Collapsible = ({
         />
         <span
           className={combineClassnames(
-            'text-brand-dark font-semibold',
+            'text-brand-dark flex-1 text-left font-semibold',
             classNames?.title ?? '',
           )}
         >
           {title}
         </span>
+        <div
+          className={combineClassnames(
+            'flex flex-row items-center justify-center gap-1',
+            classNames?.actionItemContainer,
+          )}
+        >
+          {actionItems?.map((item) => item)}
+        </div>
       </button>
       <div
         className={combineClassnames(

@@ -1,1 +1,3 @@
-export interface ModalPropsMap {}
+export interface ModalPropsMap {
+  CREATE_COLLECTION: undefined;
+}

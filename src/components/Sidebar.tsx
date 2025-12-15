@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IoIosMenu, IoMdClose } from 'react-icons/io';
+import { IoIosMenu, IoMdAdd, IoMdClose } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
 import { combineClassnames } from '@utils';
@@ -8,6 +8,8 @@ import ChatHistoryList from './ChatHistoryList';
 import Collapsible from './Collapsible';
 import NewChatButton from './NewChatButton';
 import CollectionList from './CollectionList';
+import Modal from './modal';
+import { MODAL_TYPES } from '@constants/modals';
 
 const { APP_NAME } = LABELS;
 
@@ -100,7 +102,20 @@ const Sidebar = () => {
             >
               <ChatHistoryList />
             </Collapsible>
-            <Collapsible title='Collections'>
+            <Collapsible
+              title='Collections'
+              actionItems={[
+                <IoMdAdd
+                  className='text-brand-dark cursor-pointer transition-all duration-300 hover:scale-110 active:translate-y-0.5'
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    Modal.open({
+                      openModalType: MODAL_TYPES.CREATE_COLLECTION,
+                    });
+                  }}
+                />,
+              ]}
+            >
               <CollectionList />
             </Collapsible>
           </div>
