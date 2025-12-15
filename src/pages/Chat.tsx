@@ -19,11 +19,11 @@ import {
 import type { Message } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
-import ActiveConversation from './ActiveConversation';
-import EmptyChatWindow from './EmptyChatWindow';
-import InputArea from './InputArea';
+import ActiveConversation from '../components/ActiveConversation';
+import EmptyChatWindow from '../components/EmptyChatWindow';
+import InputArea from '../components/InputArea';
 
-const ChatWindow = () => {
+const Chat = () => {
   const navigate = useNavigate();
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
@@ -153,4 +153,4 @@ const ChatWindow = () => {
   );
 };
 
-export default memo(ChatWindow);
+export default memo(Chat);

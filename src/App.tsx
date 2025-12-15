@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import ChatWindow from '@components/ChatWindow';
+import Chat from '@pages/Chat';
 import RootModal from '@components/modal';
 import Sidebar from '@components/Sidebar';
 import { ROUTES } from '@constants/routes';
@@ -16,11 +16,11 @@ const App = () => {
         <Routes>
           <Route
             path={ROUTES.CHAT}
-            element={<ChatWindow />}
+            element={<Chat />}
           />
           <Route
             path={ROUTES.CHAT_CONVERSATION}
-            element={<ChatWindow />}
+            element={<Chat />}
           />
           <Route
             path='*'
