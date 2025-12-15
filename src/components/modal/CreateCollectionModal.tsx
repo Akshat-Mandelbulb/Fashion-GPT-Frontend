@@ -3,17 +3,30 @@ import { IoMdClose } from 'react-icons/io';
 
 import { useAppSelector } from '@store';
 import { modalManager } from '@store/reducers/modals';
+import useCreateCollection from '@network/hooks/useCreateCollection';
+
+import Modal from '.';
 
 const CreateCollectionModal = () => {
   const { modalProps } = useAppSelector(modalManager);
 
   const { onClose } = modalProps || {};
 
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
+  const [name, setName] = useState('Fav');
+  const [description, setDescription] = useState('Fav');
 
-  const handleSubmit = (e: FormEvent) => {
+  const { mutateAsync, isPending } = useCreateCollection();
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    await mutateAsync({ name, description, userId: 'abc' });
+    Modal.close();
+  };
+
+  const handleClose = () => {
+    onClose?.();
+    Modal.close();
   };
 
   return (
@@ -23,7 +36,7 @@ const CreateCollectionModal = () => {
           Create New Collection
         </h2>
         <button
-          onClick={onClose}
+          onClick={handleClose}
           className='cursor-pointer text-gray-900'
         >
           <IoMdClose size={20} />
@@ -46,6 +59,7 @@ const CreateCollectionModal = () => {
               id='collectionName'
               type='text'
               value={name}
+              maxLength={50}
               onChange={(e) => setName(e.target.value)}
               placeholder='e.g., Summer 2025, Bridal Collection'
               className='border-line focus:border-brand focus:ring-brand/50 w-full rounded-lg border px-4 py-2.5 text-gray-700 placeholder-gray-400 transition-all focus:ring-2 focus:outline-none'
@@ -64,6 +78,7 @@ const CreateCollectionModal = () => {
             <textarea
               id='description'
               rows={4}
+              maxLength={300}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder='Describe this collection...'
@@ -82,7 +97,8 @@ const CreateCollectionModal = () => {
           </button>
           <button
             type='submit'
-            className='bg-brand cursor-pointer rounded-lg px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors outline-none active:scale-95'
+            disabled={isPending}
+            className='bg-brand h-11 w-40 cursor-pointer rounded-lg px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors outline-none active:scale-95'
           >
             <span>Create Collection</span>
           </button>

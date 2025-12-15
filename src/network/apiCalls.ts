@@ -12,10 +12,11 @@ import type {
   SasImage,
   PaginatedRequest,
   ResponseListCollections,
+  RequestCreateCollection,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
-import type { Conversation } from '@ts/Chat';
+import type { Collection, Conversation } from '@ts/Chat';
 
 const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL } = API_URLS;
 
@@ -129,4 +130,11 @@ export const apiGetImageById = async (
   config?: AxiosRequestConfig,
 ) => {
   return await _get<SasImage>(IMAGES_URL.GET(imageId), config);
+};
+
+export const apiCreateCollection = async (
+  body: RequestCreateCollection,
+  config?: AxiosRequestConfig,
+) => {
+  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, config);
 };

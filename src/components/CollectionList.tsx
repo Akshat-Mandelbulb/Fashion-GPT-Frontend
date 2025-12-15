@@ -3,8 +3,9 @@ import { Virtuoso } from 'react-virtuoso';
 
 import { LABELS } from '@constants/labels';
 import useCollectionList from '@network/hooks/useCollectionList';
+import { useAppSelector } from '@store';
+import { collectionState } from '@store/reducers/collections';
 
-import ChatCardSkeleton from './skeletons/ChatCardSkeleton';
 import CollectionTile from './CollectionTile';
 import CollectionTileSkeleton from './skeletons/CollectionTileSkeleton';
 
@@ -39,9 +40,13 @@ const CollectionList = () => {
     isFetchingNextPage,
   } = useCollectionList();
 
+  const { newCollectionLoading } = useAppSelector(collectionState);
+
   const collectionsList = useMemo(() => {
-    return collections;
-  }, [collections]);
+    if (!newCollectionLoading) return collections;
+
+    return [newCollectionLoading, ...collections];
+  }, [collections, newCollectionLoading]);
 
   if (isLoading) {
     return (
@@ -61,7 +66,7 @@ const CollectionList = () => {
         totalCount={collections.length}
         itemSize={() => 64}
         itemContent={(_, data) => {
-          if (typeof data === 'boolean') return <ChatCardSkeleton />;
+          if (typeof data === 'boolean') return <CollectionTileSkeleton />;
 
           const { collectionId, name, images } = data;
 

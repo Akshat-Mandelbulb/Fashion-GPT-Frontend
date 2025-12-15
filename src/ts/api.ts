@@ -30,6 +30,12 @@ export interface RequestChatConversation {
   conversationId?: string;
 }
 
+export interface RequestCreateCollection {
+  userId: string;
+  name: string;
+  description?: string;
+}
+
 export type ResponseMessages = Message[];
 
 export type ResponseListConversations = PaginatedResponse<Conversation>;

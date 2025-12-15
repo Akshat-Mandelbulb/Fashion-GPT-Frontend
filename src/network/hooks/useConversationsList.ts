@@ -10,6 +10,7 @@ import { apiListConversations } from '@network/apiCalls';
 import { useAppSelector } from '@store';
 import { messageState } from '@store/reducers/messages';
 import type { ResponseListConversations } from '@ts/api';
+import type { Conversation } from '@ts/Chat';
 
 const useConversationsList = (enabled: boolean = true) => {
   const { newConversations } = useAppSelector(messageState);
@@ -35,14 +36,14 @@ const useConversationsList = (enabled: boolean = true) => {
     staleTime: 60 * 60 * 1000,
   });
 
-  const conversations = useMemo(
-    () =>
-      (data?.pages ?? []).flatMap(({ results }) => [
-        ...newConversations,
-        ...results,
-      ]),
-    [newConversations, data],
-  );
+  const conversations: Conversation[] = useMemo(() => {
+    const resultsConversations = (data?.pages ?? []).flatMap(({ results }) => [
+      ...newConversations,
+      ...results,
+    ]);
+
+    return [...newConversations, ...resultsConversations];
+  }, [newConversations, data]);
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
 
   return { ...rest, conversations, total };

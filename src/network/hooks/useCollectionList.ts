@@ -8,8 +8,13 @@ import {
 import { QUERY_KEYS } from '@constants/query';
 import { apiListCollections } from '@network/apiCalls';
 import type { ResponseListCollections } from '@ts/api';
+import { useAppSelector } from '@store';
+import { collectionState } from '@store/reducers/collections';
+import type { Collection } from '@ts/Chat';
 
 const useCollectionList = (enabled: boolean = true) => {
+  const { newCollections } = useAppSelector(collectionState);
+
   const { data, ...rest } = useInfiniteQuery<
     ResponseListCollections,
     Error,
@@ -31,10 +36,13 @@ const useCollectionList = (enabled: boolean = true) => {
     staleTime: 60 * 60 * 1000,
   });
 
-  const collections = useMemo(
-    () => (data?.pages ?? []).flatMap(({ results }) => [...results]),
-    [data],
-  );
+  const collections: Collection[] = useMemo(() => {
+    const resultsCollections = (data?.pages ?? []).flatMap(
+      ({ results }) => results,
+    );
+
+    return [...newCollections, ...resultsCollections];
+  }, [data, newCollections]);
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
 
   return { ...rest, collections, total };

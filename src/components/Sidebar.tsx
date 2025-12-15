@@ -106,7 +106,7 @@ const Sidebar = () => {
               title='Collections'
               actionItems={[
                 <IoMdAdd
-                  className='text-brand-dark cursor-pointer transition-all duration-300 hover:scale-110 active:translate-y-0.5'
+                  className='text-brand-dark cursor-pointer transition-all duration-300 hover:scale-125 active:translate-y-0.5'
                   onClick={(e) => {
                     e.stopPropagation();
                     Modal.open({

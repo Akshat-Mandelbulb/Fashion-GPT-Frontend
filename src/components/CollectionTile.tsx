@@ -2,6 +2,8 @@ import { memo } from 'react';
 
 import { combineClassnames } from '@utils';
 import { FaFolder, FaFolderOpen } from 'react-icons/fa6';
+import { useAppSelector } from '@store';
+import { collectionState } from '@store/reducers/collections';
 
 interface CollectionTileProps {
   collectionId: string;
@@ -10,8 +12,10 @@ interface CollectionTileProps {
   style?: React.CSSProperties;
 }
 
-const CollectionTile = ({ style, name }: CollectionTileProps) => {
-  const isActive = true;
+const CollectionTile = ({ style, name, collectionId }: CollectionTileProps) => {
+  const { currentCollectionId } = useAppSelector(collectionState);
+
+  const isActive = currentCollectionId === collectionId;
 
   const FolderIcon = isActive ? FaFolderOpen : FaFolder;
 

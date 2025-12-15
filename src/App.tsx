@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import ChatWindow from '@components/ChatWindow';
+import RootModal from '@components/modal';
 import Sidebar from '@components/Sidebar';
 import { ROUTES } from '@constants/routes';
 
@@ -32,6 +33,7 @@ const App = () => {
           />
         </Routes>
       </div>
+      <RootModal />
     </QueryClientProvider>
   );
 };
