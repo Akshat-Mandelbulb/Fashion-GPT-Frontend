@@ -5,7 +5,7 @@ import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
 import Modal from '@components/modal';
 import { MODAL_TYPES } from '@constants/modals';
 import useCollectionList from '@network/hooks/useCollectionList';
-import { useEffect, useMemo } from 'react';
+import { Activity, useEffect, useMemo } from 'react';
 import { collectionState } from '@store/reducers/collections';
 import { useAppSelector } from '@store';
 import CollectionCard from '@components/CollectionCard';
@@ -32,6 +32,7 @@ const Collections = () => {
 
   const {
     isLoading,
+    isSuccess,
     collections,
     fetchNextPage,
     hasNextPage,
@@ -42,10 +43,14 @@ const Collections = () => {
   const { newCollectionLoading } = useAppSelector(collectionState);
 
   const collectionsList = useMemo(() => {
+    if (isLoading) return Array.from({ length: 5 }).map(() => true);
+
     if (!newCollectionLoading) return collections;
 
     return [newCollectionLoading, ...collections];
-  }, [collections, newCollectionLoading]);
+  }, [collections, newCollectionLoading, isLoading]);
+
+  const isEmptyList = isSuccess && !collectionsList.length;
 
   useEffect(() => {
     refetch();
@@ -75,20 +80,25 @@ const Collections = () => {
         </button>
       </header>
       <main className='scrollbar flex w-full flex-1 flex-col overflow-y-auto'>
-        <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(256px,1fr))] content-start gap-5 px-6 pt-5 pb-6'>
-          {collectionsList.map((data) => {
-            if (typeof data === 'boolean') return <CollectionCardSkeleton />;
+        <Activity mode={!isEmptyList ? 'hidden' : 'visible'}>
+          <EmptyPlaceholder />
+        </Activity>
+        <Activity mode={isEmptyList ? 'hidden' : 'visible'}>
+          <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(256px,1fr))] content-start gap-5 px-6 pt-5 pb-6'>
+            {collectionsList.map((data) => {
+              if (typeof data === 'boolean') return <CollectionCardSkeleton />;
 
-            const { collectionId } = data;
+              const { collectionId } = data;
 
-            return (
-              <CollectionCard
-                key={collectionId}
-                {...data}
-              />
-            );
-          })}
-        </div>
+              return (
+                <CollectionCard
+                  key={collectionId}
+                  {...data}
+                />
+              );
+            })}
+          </div>
+        </Activity>
       </main>
     </div>
   );

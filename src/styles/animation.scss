@@ -94,12 +94,18 @@
 .image-shimmer-dark {
   background: linear-gradient(
     -45deg,
-    rgba(#d4a88c, 0.3) 30%,
+    rgba(#d4a88c, 0.3) 40%,
     rgba(#c49779, 0.5) 50%,
-    rgba(#d4a88c, 0.3) 70%
+    rgba(#d4a88c, 0.3) 60%
   );
   background-size: 300%;
   animation: shimmer 3s infinite linear;
+}
+
+.collection-shimmer {
+  background: linear-gradient(-45deg, #999999 30%, #bcbcbc 50%, #a3a3a3 70%);
+  background-size: 300%;
+  animation: shimmer 4s infinite linear;
 }
 
 /* Modal Content Animation */
