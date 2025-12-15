@@ -5,6 +5,7 @@ import Chat from '@pages/Chat';
 import RootModal from '@components/modal';
 import Sidebar from '@components/Sidebar';
 import { ROUTES } from '@constants/routes';
+import Collections from '@pages/Collections';
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -21,6 +22,10 @@ const App = () => {
           <Route
             path={ROUTES.CHAT_CONVERSATION}
             element={<Chat />}
+          />
+          <Route
+            path={ROUTES.COLLECTIONS}
+            element={<Collections />}
           />
           <Route
             path='*'

@@ -20,7 +20,7 @@ const Modal = () => {
     openModalType,
     childrenProps,
     classNames,
-    closeOnOutsideClick,
+    closeOnOutsideClick = true,
     onClose,
   } = modalProps || {};
 

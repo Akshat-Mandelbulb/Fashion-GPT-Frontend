@@ -8,8 +8,27 @@ import { collectionState } from '@store/reducers/collections';
 
 import CollectionTile from './CollectionTile';
 import CollectionTileSkeleton from './skeletons/CollectionTileSkeleton';
+import { HiCollection } from 'react-icons/hi';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@constants/routes';
 
 const { NO_COLLECTIONS_FOUND } = LABELS;
+
+const Header = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className='mb-2 w-full px-2'>
+      <button
+        className='border-line flex w-full cursor-pointer flex-row items-center justify-start gap-2 rounded-lg border p-2'
+        onClick={() => navigate(ROUTES.COLLECTIONS)}
+      >
+        <HiCollection size={18} />
+        <p className='text-ink'>View Collections</p>
+      </button>
+    </div>
+  );
+};
 
 const Footer = ({ loading }: { loading: boolean }) => {
   if (!loading) return null;
@@ -80,8 +99,9 @@ const CollectionList = () => {
           );
         }}
         components={{
-          Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
+          Header,
           EmptyPlaceholder,
+          Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
           List: (props) => (
             <div
               className='p-2'
