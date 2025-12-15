@@ -32,7 +32,7 @@ const CreateCollectionModal = () => {
   return (
     <div className='animate-in fade-in zoom-in bg-canvas w-full max-w-xl overflow-hidden rounded-xl shadow-2xl duration-200'>
       <div className='border-b-line/75 flex items-center justify-between border-b px-6 pt-6 pb-3'>
-        <h2 className='text-xl font-semibold text-gray-800'>
+        <h2 className='text-brand text-xl font-semibold'>
           Create New Collection
         </h2>
         <button

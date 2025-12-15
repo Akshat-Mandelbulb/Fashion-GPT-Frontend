@@ -39,18 +39,22 @@ const Modal = () => {
   return createPortal(
     <Activity mode={isOpen ? 'visible' : 'hidden'}>
       <div
-        className={combineClassnames('fixed inset-0 z-50', classNames?.modal)}
+        className={combineClassnames(
+          'animate-fade-in fixed inset-0 z-50 transition-opacity',
+          classNames?.modal,
+        )}
       >
-        <button
+        <div
           className={combineClassnames(
-            'fixed inset-0 z-0 bg-black/30 backdrop-blur-xs',
+            'fixed inset-0 z-0 bg-black/30 backdrop-blur-sm',
             classNames?.overlay,
           )}
           onClick={handleClose}
+          aria-hidden='true'
         />
         <div
           className={combineClassnames(
-            'relative z-1 flex h-full w-full items-center justify-center p-10',
+            'animate-slide-up relative z-1 flex h-full w-full items-center justify-center p-10',
             classNames?.container,
           )}
         >
