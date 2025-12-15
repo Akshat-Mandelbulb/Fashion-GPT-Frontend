@@ -30,7 +30,7 @@ const Collapsible = ({
   return (
     <div
       className={combineClassnames(
-        'flex flex-col',
+        'relative flex flex-col',
         open ? 'h-full' : '',
         classNames?.root ?? '',
       )}
@@ -69,14 +69,14 @@ const Collapsible = ({
       </button>
       <div
         className={combineClassnames(
-          'grid h-full transition-[grid-template-rows] duration-200 ease-out',
+          'relative grid h-full transition-[grid-template-rows] duration-200 ease-out',
           open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
           classNames?.grid ?? '',
         )}
       >
         <div
           className={combineClassnames(
-            'flex-1 overflow-hidden',
+            'relative flex-1 overflow-hidden',
             classNames?.container ?? '',
             open ? 'pt-3 pl-2' : '',
           )}

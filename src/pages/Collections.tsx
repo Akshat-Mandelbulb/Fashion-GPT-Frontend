@@ -1,10 +1,17 @@
 import { useNavigate } from 'react-router-dom';
 import { IoIosArrowBack, IoMdAdd } from 'react-icons/io';
+
+import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
 import Modal from '@components/modal';
 import { MODAL_TYPES } from '@constants/modals';
-import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
+import useCollectionList from '@network/hooks/useCollectionList';
+import { useEffect, useMemo } from 'react';
+import { collectionState } from '@store/reducers/collections';
+import { useAppSelector } from '@store';
+import CollectionCard from '@components/CollectionCard';
+import CollectionCardSkeleton from '@components/skeletons/CollectionCardSkeleton';
 
-const EmptyCollections = () => {
+const EmptyPlaceholder = () => {
   return (
     <div className='flex flex-1 flex-col items-center justify-center gap-4 pb-5'>
       <BoxWithLidIcon className='text-ink-muted h-40 w-40' />
@@ -23,9 +30,30 @@ const EmptyCollections = () => {
 const Collections = () => {
   const navigate = useNavigate();
 
+  const {
+    isLoading,
+    collections,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    refetch,
+  } = useCollectionList();
+
+  const { newCollectionLoading } = useAppSelector(collectionState);
+
+  const collectionsList = useMemo(() => {
+    if (!newCollectionLoading) return collections;
+
+    return [newCollectionLoading, ...collections];
+  }, [collections, newCollectionLoading]);
+
+  useEffect(() => {
+    refetch();
+  }, []);
+
   return (
-    <div className='bg-canvas relative flex h-full flex-1 flex-col p-6'>
-      <header className='border-b-line flex flex-row items-center justify-start gap-5 border-b pb-5'>
+    <div className='bg-canvas relative flex h-full flex-1 flex-col pt-6'>
+      <header className='border-b-line flex flex-row items-center justify-start gap-5 border-b px-6 pb-5'>
         <IoIosArrowBack
           size={24}
           className='text-brand-dark cursor-pointer'
@@ -46,8 +74,21 @@ const Collections = () => {
           <p className='text-white'>New Collection</p>
         </button>
       </header>
-      <main className='flex flex-1 pt-5'>
-        <EmptyCollections />
+      <main className='scrollbar flex w-full flex-1 flex-col overflow-y-auto'>
+        <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(256px,1fr))] content-start gap-5 px-6 pt-5 pb-6'>
+          {collectionsList.map((data) => {
+            if (typeof data === 'boolean') return <CollectionCardSkeleton />;
+
+            const { collectionId } = data;
+
+            return (
+              <CollectionCard
+                key={collectionId}
+                {...data}
+              />
+            );
+          })}
+        </div>
       </main>
     </div>
   );

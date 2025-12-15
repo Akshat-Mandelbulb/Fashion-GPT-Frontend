@@ -78,12 +78,11 @@ const CollectionList = () => {
   }
 
   return (
-    <div className='flex h-full w-full flex-1 flex-col overflow-y-auto'>
+    <div className='relative flex h-full w-full flex-1 flex-col'>
       <Virtuoso
         className='scrollbar relative flex h-full w-full flex-1 flex-col overflow-y-auto'
         data={collectionsList}
         totalCount={collections.length}
-        itemSize={() => 64}
         itemContent={(_, data) => {
           if (typeof data === 'boolean') return <CollectionTileSkeleton />;
 
@@ -104,8 +103,8 @@ const CollectionList = () => {
           Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
           List: (props) => (
             <div
-              className='p-2'
               {...props}
+              className='p-2'
             />
           ),
         }}

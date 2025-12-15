@@ -41,7 +41,7 @@ export interface Collection {
   isShared: string;
   createdAt: number;
   updatedAt: number;
-  cover_image_url?: string;
+  coverImageUrl?: string;
   description: string;
   images: string[];
 }
