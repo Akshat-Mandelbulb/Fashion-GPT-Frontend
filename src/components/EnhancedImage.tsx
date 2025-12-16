@@ -4,31 +4,38 @@ import React, {
   useState,
   type DetailedHTMLProps,
   type ImgHTMLAttributes,
+  type MouseEvent,
 } from 'react';
 
 import { MODAL_TYPES } from '@constants/modals';
+import { useAppDispatch } from '@store';
+import { showContextMenu } from '@store/reducers/collections';
+import type { ChatImage } from '@ts/Chat';
 import { combineClassnames } from '@utils';
+
 import Modal from './modal';
+import { MdOutlineAddToPhotos } from 'react-icons/md';
 
 export interface EnhancedImageProps extends DetailedHTMLProps<
   ImgHTMLAttributes<HTMLImageElement>,
   HTMLImageElement
 > {
-  filename: string;
+  image: ChatImage;
   aspectRatio?: number;
   dark?: boolean;
 }
 
 const EnhancedImage = ({
   src,
-  filename,
+  image,
   aspectRatio,
   dark,
   className,
-  style,
   onLoad,
   ...rest
 }: EnhancedImageProps) => {
+  const dispatch = useAppDispatch();
+
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -46,8 +53,15 @@ const EnhancedImage = ({
         container: 'py-5 px-10 items-start justify-start',
         overlay: 'opacity-80',
       },
-      childrenProps: { filename, src, aspectRatio },
+      childrenProps: { filename: image.filename, src, aspectRatio },
     });
+  };
+
+  const handleAddToCollection = (e: MouseEvent) => {
+    e.stopPropagation();
+    dispatch(
+      showContextMenu({ coordinates: { x: e.clientX, y: e.clientY }, image }),
+    );
   };
 
   return (
@@ -55,10 +69,9 @@ const EnhancedImage = ({
       disabled={!isLoaded}
       className={combineClassnames(
         className ?? '',
-        'relative h-40 w-40 overflow-hidden',
+        'group relative h-40 w-40 overflow-hidden',
         !isLoaded ? (dark ? 'image-shimmer-dark' : 'image-shimmer') : '',
       )}
-      style={style}
       onClick={handleClick}
     >
       <img
@@ -72,6 +85,12 @@ const EnhancedImage = ({
         onLoad={handleLoad}
         loading='lazy'
       />
+      <button
+        className='absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50'
+        onClick={handleAddToCollection}
+      >
+        <MdOutlineAddToPhotos className='h-5 w-5 text-white' />
+      </button>
     </button>
   );
 };

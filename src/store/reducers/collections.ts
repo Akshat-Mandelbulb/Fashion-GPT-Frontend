@@ -1,15 +1,24 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { Collection } from '@ts/Chat';
+import type { ChatImage, Collection } from '@ts/Chat';
 
 interface CollectionState {
   newCollections: Collection[];
   newCollectionLoading?: boolean;
   currentCollectionId?: string;
+  contextMenu: {
+    visible: boolean;
+    coordinates: { x: number; y: number };
+    image?: ChatImage;
+  };
 }
 
 const initialState: CollectionState = {
   newCollections: [],
+  contextMenu: {
+    visible: false,
+    coordinates: { x: 0, y: 0 },
+  },
 };
 
 const collectionSlice = createSlice({
@@ -34,6 +43,21 @@ const collectionSlice = createSlice({
     resetNewCollections: (state) => {
       state.newCollections = [];
     },
+    showContextMenu: (
+      state,
+      {
+        payload,
+      }: PayloadAction<{
+        coordinates: { x: number; y: number };
+        image: ChatImage;
+        isEmptySpace?: boolean;
+      }>,
+    ) => {
+      state.contextMenu = { ...payload, visible: true };
+    },
+    hideContextMenu: (state) => {
+      state.contextMenu = initialState.contextMenu;
+    },
   },
 });
 
@@ -42,6 +66,8 @@ export const {
   setAddNewCollection,
   setNewCollectionLoading,
   resetNewCollections,
+  showContextMenu,
+  hideContextMenu,
 } = collectionSlice.actions;
 
 export const collectionState = (state: { collections: CollectionState }) =>

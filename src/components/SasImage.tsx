@@ -3,19 +3,20 @@ import { memo } from 'react';
 import useSasImage from '@network/hooks/useSasImage';
 
 import EnhancedImage, { type EnhancedImageProps } from './EnhancedImage';
+import type { ChatImage } from '@ts/Chat';
 
 interface SasImageProps extends Omit<EnhancedImageProps, 'src'> {
-  imageId: string;
+  image: ChatImage;
 }
 
-const SasImage = ({ imageId, ...rest }: SasImageProps) => {
-  const { image } = useSasImage(imageId);
+const SasImage = ({ image, ...rest }: SasImageProps) => {
+  const { image: sasImage } = useSasImage(image.imageId);
 
   return (
     <EnhancedImage
       {...rest}
-      src={image?.url}
-      filename={image?.filename ?? ''}
+      src={sasImage?.url}
+      image={image}
     />
   );
 };
