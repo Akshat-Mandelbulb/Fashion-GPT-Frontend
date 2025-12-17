@@ -10,6 +10,7 @@ import type { AddToCollectionModalProps } from '@ts/modal';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
+import MemoisedImage from '@components/MemoisedImage';
 
 interface CollectionItemProps extends Collection {
   image: ChatImage;
@@ -43,7 +44,7 @@ const CollectionItem = ({
     >
       <div className='absolute inset-0 flex items-center justify-center'>
         {coverImageUrl ? (
-          <img
+          <MemoisedImage
             src={coverImageUrl}
             className='h-full w-full object-cover'
             alt={name}
@@ -139,7 +140,7 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
           Selected Image
         </h3>
         <div className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-gray-50'>
-          <img
+          <MemoisedImage
             src={image.originalUrl}
             className='max-h-full max-w-full object-contain shadow-sm'
             alt='Selected'

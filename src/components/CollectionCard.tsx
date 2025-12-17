@@ -1,6 +1,9 @@
+import { BsImage } from 'react-icons/bs';
+
 import type { Collection } from '@ts/Chat';
 import { combineClassnames } from '@utils';
-import { BsImage } from 'react-icons/bs';
+
+import MemoisedImage from './MemoisedImage';
 
 const CollectionCard = ({ name, coverImageUrl, imageCount }: Collection) => {
   return (
@@ -12,7 +15,7 @@ const CollectionCard = ({ name, coverImageUrl, imageCount }: Collection) => {
     >
       <div className='absolute inset-0 flex items-center justify-center'>
         {coverImageUrl ? (
-          <img
+          <MemoisedImage
             src={coverImageUrl}
             className='h-full w-full object-fill'
           />

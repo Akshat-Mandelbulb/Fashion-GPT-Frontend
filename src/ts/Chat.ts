@@ -40,7 +40,7 @@ export interface Message {
   messageId: string;
   role: MessageRole;
   text?: string;
-  images?: ChatImage[];
+  images?: Partial<ChatImage>[];
   isOptimistic?: boolean;
 }
 

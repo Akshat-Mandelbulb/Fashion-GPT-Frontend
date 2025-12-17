@@ -13,6 +13,7 @@ import { combineClassnames } from '@utils';
 
 import Modal from './modal';
 import { MdOutlineAddToPhotos } from 'react-icons/md';
+import MemoisedImage from './MemoisedImage';
 
 export interface EnhancedImageProps extends DetailedHTMLProps<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -71,7 +72,7 @@ const EnhancedImage = ({
       )}
       onClick={handleClick}
     >
-      <img
+      <MemoisedImage
         {...rest}
         src={src}
         className={combineClassnames(
@@ -80,7 +81,6 @@ const EnhancedImage = ({
         )}
         ref={ref}
         onLoad={handleLoad}
-        loading='lazy'
       />
       <div
         className='absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50'

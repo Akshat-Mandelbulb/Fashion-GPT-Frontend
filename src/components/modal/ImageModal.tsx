@@ -7,6 +7,7 @@ import type { ImageModalProps } from '@ts/modal';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
+import MemoisedImage from '@components/MemoisedImage';
 
 const ImageModal = ({ filename, src, aspectRatio }: ImageModalProps) => {
   const { modalProps } = useAppSelector(modalManager);
@@ -47,7 +48,7 @@ const ImageModal = ({ filename, src, aspectRatio }: ImageModalProps) => {
         style={{ aspectRatio }}
         onClick={(e) => e.stopPropagation()}
       >
-        <img
+        <MemoisedImage
           ref={ref}
           src={src}
           className={combineClassnames(
@@ -55,7 +56,6 @@ const ImageModal = ({ filename, src, aspectRatio }: ImageModalProps) => {
             isLoaded ? 'opacity-100' : 'opacity-0',
           )}
           onLoad={handleLoad}
-          loading='lazy'
         />
       </div>
     </div>
