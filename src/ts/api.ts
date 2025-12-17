@@ -36,6 +36,12 @@ export interface RequestCreateCollection {
   description?: string;
 }
 
+export interface RequestManageCollectionImage {
+  imageId: string;
+  collectionIdsToAdd: string[];
+  collectionIdsToRemove: string[];
+}
+
 export type ResponseMessages = Message[];
 
 export type ResponseListConversations = PaginatedResponse<Conversation>;

@@ -86,14 +86,14 @@ const CollectionList = () => {
         itemContent={(_, data) => {
           if (typeof data === 'boolean') return <CollectionTileSkeleton />;
 
-          const { collectionId, name, images } = data;
+          const { collectionId, name, imageCount } = data;
 
           return (
             <CollectionTile
               key={collectionId}
               collectionId={collectionId}
               name={name}
-              numberOfImages={images?.length}
+              numberOfImages={imageCount}
             />
           );
         }}

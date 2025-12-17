@@ -13,6 +13,7 @@ import type {
   PaginatedRequest,
   ResponseListCollections,
   RequestCreateCollection,
+  RequestManageCollectionImage,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
@@ -137,4 +138,18 @@ export const apiCreateCollection = async (
   config?: AxiosRequestConfig,
 ) => {
   return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, config);
+};
+
+export const apiManageImageInCollection = async (
+  body: RequestManageCollectionImage,
+  config?: AxiosRequestConfig,
+) => {
+  return await _post<string>(COLLECTION_URL.MANAGE_IMAGE, body, config);
+};
+
+export const apiCollectionImage = async (
+  imageId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<void>(COLLECTION_URL.IMAGE(imageId), config);
 };

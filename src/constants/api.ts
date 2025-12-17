@@ -18,6 +18,8 @@ export const API_URLS = {
   },
   COLLECTION_URL: {
     COLLECTIONS: '/api/collections',
+    MANAGE_IMAGE: '/api/collections/manage-image',
+    IMAGE: (id: string) => `/api/collections/image/${id}`,
   },
   FASHION_URL: {
     QUERY: '/api/fashion/query',

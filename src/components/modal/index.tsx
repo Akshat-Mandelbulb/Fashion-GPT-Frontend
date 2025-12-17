@@ -26,7 +26,8 @@ const Modal = () => {
 
   const handleClose = (e: MouseEvent) => {
     e.preventDefault();
-    if (closeOnOutsideClick) {
+    e.stopPropagation();
+    if (e.target === e.currentTarget && closeOnOutsideClick) {
       onClose?.();
       Modal.close();
     }

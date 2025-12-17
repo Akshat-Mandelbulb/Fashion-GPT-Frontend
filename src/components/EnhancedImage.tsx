@@ -8,8 +8,6 @@ import React, {
 } from 'react';
 
 import { MODAL_TYPES } from '@constants/modals';
-import { useAppDispatch } from '@store';
-import { showContextMenu } from '@store/reducers/collections';
 import type { ChatImage } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
@@ -34,8 +32,6 @@ const EnhancedImage = ({
   onLoad,
   ...rest
 }: EnhancedImageProps) => {
-  const dispatch = useAppDispatch();
-
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -59,9 +55,10 @@ const EnhancedImage = ({
 
   const handleAddToCollection = (e: MouseEvent) => {
     e.stopPropagation();
-    dispatch(
-      showContextMenu({ coordinates: { x: e.clientX, y: e.clientY }, image }),
-    );
+    Modal.open({
+      openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
+      childrenProps: { image },
+    });
   };
 
   return (
@@ -85,12 +82,12 @@ const EnhancedImage = ({
         onLoad={handleLoad}
         loading='lazy'
       />
-      <button
+      <div
         className='absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50'
         onClick={handleAddToCollection}
       >
         <MdOutlineAddToPhotos className='h-5 w-5 text-white' />
-      </button>
+      </div>
     </button>
   );
 };

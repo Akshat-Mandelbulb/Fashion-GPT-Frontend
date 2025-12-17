@@ -6,7 +6,6 @@ import RootModal from '@components/modal';
 import Sidebar from '@components/Sidebar';
 import { ROUTES } from '@constants/routes';
 import Collections from '@pages/Collections';
-import AddToCollectionContextMenu from '@components/AddToCollectionContextMenu';
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -40,7 +39,6 @@ const App = () => {
         </Routes>
       </div>
       <RootModal />
-      <AddToCollectionContextMenu />
     </QueryClientProvider>
   );
 };

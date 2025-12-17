@@ -14,4 +14,5 @@ export const QUERY_KEYS = {
   ],
   collectionsList: ['collections'],
   getSasImage: (imageId: string) => ['sas_image', imageId],
+  collectionImage: (imageId: string) => ['collection-image', imageId],
 };

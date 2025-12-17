@@ -2,7 +2,7 @@ import type { Collection } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 import { BsImage } from 'react-icons/bs';
 
-const CollectionCard = ({ name, images, coverImageUrl }: Collection) => {
+const CollectionCard = ({ name, coverImageUrl, imageCount }: Collection) => {
   return (
     <button
       className={combineClassnames(
@@ -25,7 +25,7 @@ const CollectionCard = ({ name, images, coverImageUrl }: Collection) => {
       </div>
       <div className='relative flex h-full w-full flex-1 flex-col items-start justify-end bg-black/5 bg-linear-to-b from-black/10 from-50% to-black/70 to-100% p-4'>
         <p className='text-2xl font-semibold text-white'>{name}</p>
-        <p className='text-gray-300'>{images.length} images</p>
+        <p className='text-gray-300'>{imageCount} images</p>
       </div>
     </button>
   );
