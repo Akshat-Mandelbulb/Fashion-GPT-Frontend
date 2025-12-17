@@ -56,7 +56,7 @@ export interface Collection {
   isShared: string;
   createdAt: number;
   updatedAt: number;
-  coverImageUrl?: string;
+  coverImageId?: string;
   description: string;
   imageCount: number;
 }

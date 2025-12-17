@@ -20,7 +20,7 @@ const Header = () => {
   return (
     <div className='mb-2 w-full px-2 pt-2'>
       <button
-        className='border-line flex w-full cursor-pointer flex-row items-center justify-start gap-2 rounded-lg border p-2'
+        className='border-line group hover:bg-line flex w-full cursor-pointer flex-row items-center justify-start gap-2 rounded-lg border p-2'
         onClick={() => navigate(ROUTES.COLLECTIONS)}
       >
         <HiCollection size={18} />

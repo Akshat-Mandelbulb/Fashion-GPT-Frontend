@@ -7,7 +7,7 @@ interface CollapsibleProps {
   title: string;
   borderTop?: boolean;
   children?: ReactNode;
-  actionItems?: ReactNode[];
+  actionItems?: ReactNode;
   classNames?: {
     root?: ClassValue;
     button?: ClassValue;
@@ -64,7 +64,7 @@ const Collapsible = ({
             classNames?.actionItemContainer,
           )}
         >
-          {actionItems?.map((item) => item)}
+          {actionItems}
         </div>
       </button>
       <div

@@ -93,7 +93,7 @@ const Collections = () => {
               return (
                 <CollectionCard
                   key={collectionId}
-                  {...data}
+                  collection={data}
                 />
               );
             })}

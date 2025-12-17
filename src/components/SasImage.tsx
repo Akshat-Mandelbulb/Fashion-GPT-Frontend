@@ -15,7 +15,7 @@ const SasImage = ({ image, ...rest }: SasImageProps) => {
   return (
     <EnhancedImage
       {...rest}
-      src={sasImage?.url}
+      src={sasImage?.originalUrl}
       image={image}
     />
   );

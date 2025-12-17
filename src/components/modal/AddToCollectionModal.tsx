@@ -1,71 +1,43 @@
 import { useEffect, useState } from 'react';
-import { BsCheckCircleFill, BsImage } from 'react-icons/bs';
+import { BsCheckCircleFill } from 'react-icons/bs';
 
 import { MODAL_TYPES } from '@constants/modals';
 import useCollectionImage from '@network/hooks/useCollectionImage';
 import useCollectionList from '@network/hooks/useCollectionList';
 import useManageCollectionImage from '@network/hooks/useManageCollectionImage';
-import type { ChatImage, Collection } from '@ts/Chat';
+import type { Collection } from '@ts/Chat';
 import type { AddToCollectionModalProps } from '@ts/modal';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
 import MemoisedImage from '@components/MemoisedImage';
+import CollectionCard from '@components/CollectionCard';
 
-interface CollectionItemProps extends Collection {
-  image: ChatImage;
+interface CollectionCardOverlayProps {
+  selectedIds: Set<string>;
+  collection: Collection;
   onClick: (collectionId: string) => void;
 }
 
-const CollectionItem = ({
-  collectionId,
-  name,
-  image,
+const CollectionCardOverlay = ({
+  collection,
+  selectedIds,
   onClick,
-  coverImageUrl,
-  imageCount,
-}: CollectionItemProps) => {
-  const [checked, setChecked] = useState(() =>
-    (image.collectionIds ?? []).includes(collectionId),
-  );
+}: CollectionCardOverlayProps) => {
+  const { collectionId } = collection;
+
+  const checked = selectedIds.has(collectionId);
 
   const handleAddImageToCollection = () => {
     onClick(collectionId);
-    setChecked((check) => !check);
   };
 
   return (
-    <button
-      className={combineClassnames(
-        'group relative isolate flex aspect-square w-full cursor-pointer flex-col items-center justify-end overflow-hidden rounded-xl mask-[radial-gradient(white,black)] transition-all duration-200 hover:-translate-y-1 hover:shadow-lg',
-        !coverImageUrl ? 'bg-gray-100' : 'bg-transparent',
-      )}
+    <CollectionCard
+      collection={collection}
       onClick={handleAddImageToCollection}
+      className='group isolate flex aspect-square h-full w-full mask-[radial-gradient(white,black)] transition-all duration-200 hover:-translate-y-1 hover:shadow-lg'
     >
-      <div className='absolute inset-0 flex items-center justify-center'>
-        {coverImageUrl ? (
-          <MemoisedImage
-            src={coverImageUrl}
-            className='h-full w-full object-cover'
-            alt={name}
-          />
-        ) : (
-          <BsImage
-            size={40}
-            className='-rotate-6 text-gray-300'
-          />
-        )}
-      </div>
-
-      <div className='absolute inset-0 bg-linear-to-b from-transparent via-black/20 to-black/80' />
-
-      <div className='relative z-10 flex w-full flex-col items-start justify-end p-3 text-left'>
-        <p className='w-full truncate text-sm font-semibold text-white'>
-          {name}
-        </p>
-        <p className='text-xs text-gray-300'>{imageCount} images</p>
-      </div>
-
       <div
         className={combineClassnames(
           'absolute inset-0 flex items-center justify-center transition-colors duration-200',
@@ -76,7 +48,7 @@ const CollectionItem = ({
           <BsCheckCircleFill className='animate-in fade-in zoom-in text-shadow text-3xl text-white' />
         )}
       </div>
-    </button>
+    </CollectionCard>
   );
 };
 
@@ -119,18 +91,13 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
       return;
     }
 
-    manageImage(
-      {
-        imageId: image.imageId,
-        collectionIdsToAdd,
-        collectionIdsToRemove,
-      },
-      {
-        onSuccess: () => {
-          Modal.close();
-        },
-      },
-    );
+    manageImage({
+      imageId: image.imageId,
+      collectionIdsToAdd,
+      collectionIdsToRemove,
+    });
+
+    Modal.close();
   };
 
   return (
@@ -169,10 +136,10 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
           ) : (
             <div className='grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] place-items-center gap-4 p-4'>
               {collections.map((collection) => (
-                <CollectionItem
+                <CollectionCardOverlay
                   key={collection.collectionId}
-                  {...collection}
-                  image={image}
+                  collection={collection}
+                  selectedIds={selectedIds}
                   onClick={toggleCollection}
                 />
               ))}

@@ -104,7 +104,7 @@ const Sidebar = () => {
             </Collapsible>
             <Collapsible
               title='Collections'
-              actionItems={[
+              actionItems={
                 <IoMdAdd
                   className='text-brand-dark cursor-pointer transition-all duration-300 hover:scale-125 active:translate-y-0.5'
                   onClick={(e) => {
@@ -113,8 +113,8 @@ const Sidebar = () => {
                       openModalType: MODAL_TYPES.CREATE_COLLECTION,
                     });
                   }}
-                />,
-              ]}
+                />
+              }
             >
               <CollectionList />
             </Collapsible>

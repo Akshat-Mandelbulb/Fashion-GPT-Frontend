@@ -2,8 +2,8 @@ import { memo } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 import { LABELS } from '@constants/labels';
-import { useAppSelector } from '@store';
-import { messageState } from '@store/reducers/messages';
+import { useAppDispatch, useAppSelector } from '@store';
+import { clearNewMessages, messageState } from '@store/reducers/messages';
 import { combineClassnames } from '@utils';
 
 const { MESSAGES, IMAGES } = LABELS;
@@ -23,12 +23,14 @@ const ChatHistoryCard = ({
   numberOfMessages,
   numberOfImages,
 }: ChatHistoryCardProps) => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { currentConversationId } = useAppSelector(messageState);
 
   const isActive = currentConversationId === conversationId;
 
   const handleClick = () => {
+    dispatch(clearNewMessages());
     navigate(`/chat/${conversationId}`);
   };
 

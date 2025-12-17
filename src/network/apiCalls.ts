@@ -17,7 +17,7 @@ import type {
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
-import type { Collection, Conversation } from '@ts/Chat';
+import type { ChatImage, Collection, Conversation } from '@ts/Chat';
 
 const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL } = API_URLS;
 
@@ -130,7 +130,7 @@ export const apiGetImageById = async (
   imageId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return await _get<SasImage>(IMAGES_URL.GET(imageId), config);
+  return await _get<ChatImage>(IMAGES_URL.GET(imageId), config);
 };
 
 export const apiCreateCollection = async (
