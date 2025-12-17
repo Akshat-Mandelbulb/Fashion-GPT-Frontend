@@ -78,7 +78,6 @@ const Collapsible = ({
           className={combineClassnames(
             'relative flex-1 overflow-hidden',
             classNames?.container ?? '',
-            open ? 'pt-3 pl-2' : '',
           )}
         >
           {children}

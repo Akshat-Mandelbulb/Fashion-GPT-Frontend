@@ -18,7 +18,7 @@ const Header = () => {
   const navigate = useNavigate();
 
   return (
-    <div className='mb-2 w-full px-2'>
+    <div className='mb-2 w-full px-2 pt-2'>
       <button
         className='border-line flex w-full cursor-pointer flex-row items-center justify-start gap-2 rounded-lg border p-2'
         onClick={() => navigate(ROUTES.COLLECTIONS)}

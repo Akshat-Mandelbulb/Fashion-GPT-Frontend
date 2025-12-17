@@ -38,10 +38,9 @@ const useConversationsList = (enabled: boolean = true) => {
   });
 
   const conversations: Conversation[] = useMemo(() => {
-    const resultsConversations = (data?.pages ?? []).flatMap(({ results }) => [
-      ...newConversations,
-      ...results,
-    ]);
+    const resultsConversations = (data?.pages ?? []).flatMap(
+      ({ results }) => results,
+    );
 
     return [...newConversations, ...resultsConversations];
   }, [newConversations, data]);
