@@ -9,6 +9,7 @@ import {
   setCurrentConversationId,
   setNewConversationLoading,
   setNewMessageLoading,
+  setRemoveLastMessage,
 } from '@store/reducers/messages';
 import type { RequestChatConversation, ResponseChat } from '@ts/api';
 
@@ -19,13 +20,14 @@ const useConversationChat = () => {
   const dispatch = useAppDispatch();
 
   const onSuccess = (
-    { assistant, newConversation }: ResponseChat,
+    { user, assistant, newConversation }: ResponseChat,
     { conversationId }: MutationVariables,
   ) => {
     if (newConversation) dispatch(setAddNewConversation(newConversation));
     dispatch(setNewConversationLoading(false));
 
-    dispatch(setAddNewMessage(assistant));
+    dispatch(setRemoveLastMessage());
+    dispatch(setAddNewMessage([user, assistant]));
     dispatch(setNewMessageLoading(false));
 
     dispatch(setCurrentConversationId(assistant.conversationId));

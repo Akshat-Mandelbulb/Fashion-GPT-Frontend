@@ -109,7 +109,7 @@ const InputArea = () => {
       isOptimistic: true,
     };
 
-    dispatch(setAddNewMessage(userMessage));
+    dispatch(setAddNewMessage([userMessage]));
     dispatch(setCurrentConversationId(currentConversationId));
     dispatch(setNewMessageLoading(true));
 

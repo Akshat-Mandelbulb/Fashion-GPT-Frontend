@@ -43,8 +43,14 @@ const messageSlice = createSlice({
     resetNewConversations: (state) => {
       state.newConversations = [];
     },
-    setAddNewMessage: (state, { payload }: PayloadAction<Message>) => {
-      state.newMessages = [...state.newMessages, payload];
+    setAddNewMessage: (state, { payload }: PayloadAction<Message[]>) => {
+      state.newMessages = [...state.newMessages, ...payload];
+    },
+    setRemoveLastMessage: (state) => {
+      state.newMessages = state.newMessages.slice(
+        0,
+        state.newMessages.length - 1,
+      );
     },
     clearNewMessages: (state) => {
       state.newMessages = [];
@@ -67,6 +73,7 @@ export const {
   setAddNewConversation,
   setNewConversationLoading,
   setAddNewMessage,
+  setRemoveLastMessage,
   setNewMessageLoading,
   clearNewMessages,
   clearMessageStates,
