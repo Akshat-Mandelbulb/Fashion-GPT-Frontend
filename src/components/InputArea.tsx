@@ -81,6 +81,7 @@ const InputArea = () => {
             originalUrl: objectUrl,
             imageId: index.toString(),
             aspectRatio: aspectRatio,
+            isLocal: true,
           });
         };
 
@@ -89,7 +90,6 @@ const InputArea = () => {
             filename: file.name,
             originalUrl: objectUrl,
             imageId: index.toString(),
-            aspectRatio: undefined,
           });
         };
 

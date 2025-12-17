@@ -22,6 +22,7 @@ export interface ChatImage {
   thumbnailMediumUrl: string;
   thumbnailSmallUrl: string;
   uploadedAt: number;
+  isLocal?: boolean;
 }
 
 export interface Conversation {

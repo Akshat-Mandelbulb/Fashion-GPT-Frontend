@@ -134,7 +134,7 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
   };
 
   return (
-    <div className='pointer-events-auto absolute flex max-h-[85vh] w-[900px] overflow-hidden rounded-xl bg-white shadow-2xl'>
+    <div className='pointer-events-auto absolute flex h-full max-h-[60vh] w-[900px] overflow-hidden rounded-xl bg-white shadow-2xl'>
       <div className='bg-surface relative flex w-1/3 flex-col border-r border-gray-100 p-6'>
         <h3 className='text-ink-muted mb-4 text-sm font-medium tracking-wider uppercase'>
           Selected Image
@@ -148,7 +148,7 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
         </div>
       </div>
 
-      <div className='flex flex-1 flex-col'>
+      <div className='flex h-full flex-1 flex-col'>
         <div className='flex items-center justify-between border-b border-gray-100 px-6 py-4'>
           <h2 className='text-brand text-xl font-bold'>Add To Collection</h2>
           <button
@@ -161,13 +161,13 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
           </button>
         </div>
 
-        <div className='scrollbar flex-1 overflow-y-auto p-6'>
+        <div className='scrollbar h-full flex-1 overflow-y-auto'>
           {isLoading ? (
             <div className='flex flex-1 items-center justify-center'>
               <div className='border-brand h-12 w-12 animate-spin rounded-full border-4 border-solid border-t-transparent' />
             </div>
           ) : (
-            <div className='grid min-h-80 grid-cols-[repeat(auto-fill,minmax(150px,1fr))] place-items-center gap-4'>
+            <div className='grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] place-items-center gap-4 p-4'>
               {collections.map((collection) => (
                 <CollectionItem
                   key={collection.collectionId}

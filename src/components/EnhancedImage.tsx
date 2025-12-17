@@ -36,6 +36,8 @@ const EnhancedImage = ({
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  const isLocalImage = image.isLocal;
+
   const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     setIsLoaded(true);
     if (onLoad) onLoad(e);
@@ -50,7 +52,7 @@ const EnhancedImage = ({
         container: 'py-5 px-10 items-start justify-start',
         overlay: 'opacity-80',
       },
-      childrenProps: { filename: image.filename, src, aspectRatio },
+      childrenProps: { image },
     });
   };
 
@@ -64,7 +66,7 @@ const EnhancedImage = ({
 
   return (
     <button
-      disabled={!isLoaded}
+      disabled={!isLoaded || isLocalImage}
       className={combineClassnames(
         className ?? '',
         'group relative h-40 w-40 overflow-hidden',
@@ -83,7 +85,10 @@ const EnhancedImage = ({
         onLoad={handleLoad}
       />
       <div
-        className='absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50'
+        className={combineClassnames(
+          'absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50',
+          isLoaded && !isLocalImage ? 'flex' : 'hidden',
+        )}
         onClick={handleAddToCollection}
       >
         <MdOutlineAddToPhotos className='h-5 w-5 text-white' />

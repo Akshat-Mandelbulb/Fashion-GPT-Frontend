@@ -67,14 +67,15 @@ const Modal = () => {
   );
 };
 
+Modal.close = () => {
+  store.dispatch(closeModal());
+};
+
 Modal.open = <T extends ModalType>(
   payload: ModalPropsType<ModalPropsMap[T]>,
 ) => {
+  Modal.close();
   return store.dispatch(openModal(payload));
-};
-
-Modal.close = () => {
-  store.dispatch(closeModal());
 };
 
 export default Modal;

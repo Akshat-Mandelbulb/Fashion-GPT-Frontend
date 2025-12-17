@@ -1,21 +1,23 @@
-import { memo, useRef, useState } from 'react';
+import { memo, useRef, useState, type MouseEvent } from 'react';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 
+import MemoisedImage from '@components/MemoisedImage';
+import { MODAL_TYPES } from '@constants/modals';
 import { useAppSelector } from '@store';
 import { modalManager } from '@store/reducers/modals';
-import type { ImageModalProps } from '@ts/modal';
+import type { ChatImage } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
-import MemoisedImage from '@components/MemoisedImage';
 
-const ImageModal = ({ filename, src, aspectRatio }: ImageModalProps) => {
+const ImageModal = ({ image }: { image: ChatImage }) => {
+  const { filename, originalUrl, aspectRatio } = image;
   const { modalProps } = useAppSelector(modalManager);
 
   const ref = useRef<HTMLImageElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+  const handleLoad = () => {
     setIsLoaded(true);
   };
 
@@ -26,19 +28,35 @@ const ImageModal = ({ filename, src, aspectRatio }: ImageModalProps) => {
     Modal.close();
   };
 
+  const handleAddToCollection = (e: MouseEvent) => {
+    e.stopPropagation();
+    Modal.open({
+      openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
+      childrenProps: { image },
+    });
+  };
+
   return (
     <div
       className='flex max-h-full w-full flex-1 flex-col items-center justify-start gap-5 overflow-hidden'
       onClick={handleClose}
     >
-      <div className='flex w-full shrink-0 flex-row items-center justify-start gap-4'>
-        <MdOutlineKeyboardBackspace
-          size={30}
-          className='cursor-pointer text-white'
-          role='button'
-          onClick={handleClose}
-        />
-        <p className='text-2xl font-bold text-white'>{filename}</p>
+      <div className='flex w-full shrink-0 flex-row items-center justify-between'>
+        <div className='flex flex-row items-center justify-start gap-2'>
+          <MdOutlineKeyboardBackspace
+            size={30}
+            className='cursor-pointer text-white'
+            role='button'
+            onClick={handleClose}
+          />
+          <p className='text-2xl font-bold text-white'>{filename}</p>
+        </div>
+        <button
+          className='cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-black'
+          onClick={handleAddToCollection}
+        >
+          Add to collection
+        </button>
       </div>
       <div
         className={combineClassnames(
@@ -50,7 +68,7 @@ const ImageModal = ({ filename, src, aspectRatio }: ImageModalProps) => {
       >
         <MemoisedImage
           ref={ref}
-          src={src}
+          src={originalUrl}
           className={combineClassnames(
             'h-full w-full rounded-xl object-contain',
             isLoaded ? 'opacity-100' : 'opacity-0',
