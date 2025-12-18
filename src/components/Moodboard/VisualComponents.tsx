@@ -145,11 +145,13 @@ export const SectionTitle = ({
 }) => (
   <div
     className={combineClassnames(
-      'mb-3 flex items-center gap-2 text-sm font-bold text-[#5A4E48]',
+      'mb-4 flex items-center gap-3 border-b border-[#E5DBCE/60] pb-2 text-sm font-bold tracking-wide text-[#5A4E48] uppercase',
       className,
     )}
   >
-    <span className='text-lg'>{icon}</span>
+    <span className='flex h-6 w-6 items-center justify-center rounded-full bg-[#E5DBCE]/30 text-base'>
+      {icon}
+    </span>
     {title}
   </div>
 );
@@ -160,4 +162,4 @@ export const MoodboardSection = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => <div className={combineClassnames('mb-6', className)}>{children}</div>;
+}) => <div className={combineClassnames('mb-8', className)}>{children}</div>;

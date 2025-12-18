@@ -29,26 +29,31 @@ const MoodboardModal = ({
   }, [conversationId, collectionId, mutate, init]);
 
   return (
-    <div className='flex h-full max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-xl'>
+    <div className='flex h-full max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#FDF8F3] shadow-2xl ring-1 ring-black/5'>
       {/* Header */}
-      <div className='flex items-center justify-between border-b border-[#E5DBCE] px-6 py-4'>
-        <h3 className='font-serif text-xl font-semibold text-[#5A4E48]'>
-          Moodboard
-        </h3>
+      <div className='flex items-center justify-between border-b border-[#E5DBCE] bg-white/50 px-8 py-5 backdrop-blur-sm'>
+        <div className='flex items-center gap-3'>
+          <span className='flex h-8 w-8 items-center justify-center rounded-full bg-[#D4A88C]/10 text-lg'>
+            ✨
+          </span>
+          <h3 className='font-serif text-2xl font-semibold tracking-wide text-[#5A4E48]'>
+            Moodboard
+          </h3>
+        </div>
         <button
           onClick={Modal.close}
-          className='text-2xl leading-none text-[#A39A95] hover:text-[#5A4E48]'
+          className='flex h-8 w-8 items-center justify-center rounded-full text-[#A39A95] transition-all hover:bg-[#E5DBCE]/30 hover:text-[#5A4E48]'
         >
-          &times;
+          <span className='text-xl leading-none'>&times;</span>
         </button>
       </div>
 
       {/* Body */}
-      <div className='flex-1 overflow-y-auto'>
+      <div className='scrollbar-hidden flex-1 overflow-y-auto bg-[#FDF8F3] p-1'>
         {status === 'pending' && (
-          <div className='flex h-64 flex-col items-center justify-center text-[#A39A95]'>
+          <div className='flex h-full flex-col items-center justify-center pb-10 text-[#A39A95]'>
             <FashionLoader />
-            <p className='mt-4'>Generating moodboard...</p>
+            <p className=''>Generating moodboard...</p>
           </div>
         )}
 
@@ -72,7 +77,7 @@ const MoodboardModal = ({
           </div>
         )}
 
-        {status === 'success' && data && <MoodboardDisplay moodboard={data} />}
+        {data && <MoodboardDisplay moodboard={data} />}
       </div>
     </div>
   );
