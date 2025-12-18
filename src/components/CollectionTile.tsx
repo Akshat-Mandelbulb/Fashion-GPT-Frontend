@@ -4,7 +4,10 @@ import { useDispatch } from 'react-redux';
 
 import FolderIcon from '@assets/svg/FolderIcon';
 import { useAppSelector } from '@store';
-import { collectionState } from '@store/reducers/collections';
+import {
+  collectionState,
+  setCurrentCollectionId,
+} from '@store/reducers/collections';
 import {
   setCurrentConversationId,
   clearNewMessages,
@@ -33,6 +36,7 @@ const CollectionTile = ({
   const handleClick = () => {
     dispatch(setCurrentConversationId());
     dispatch(clearNewMessages());
+    dispatch(setCurrentCollectionId(collectionId));
     navigate(`/collections/${collectionId}`);
   };
 

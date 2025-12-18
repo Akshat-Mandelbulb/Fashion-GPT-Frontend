@@ -5,20 +5,12 @@ import type { ChatImage, Collection } from '@ts/Chat';
 interface CollectionState {
   newCollections: Collection[];
   newCollectionLoading?: boolean;
+  isVewAllCollectionScreen?: boolean;
   currentCollectionId?: string;
-  contextMenu: {
-    visible: boolean;
-    coordinates: { x: number; y: number };
-    image?: ChatImage;
-  };
 }
 
 const initialState: CollectionState = {
   newCollections: [],
-  contextMenu: {
-    visible: false,
-    coordinates: { x: 0, y: 0 },
-  },
 };
 
 const collectionSlice = createSlice({
@@ -29,9 +21,6 @@ const collectionSlice = createSlice({
       state,
       { payload }: PayloadAction<string | undefined>,
     ) => {
-      if (state.currentCollectionId && state.currentCollectionId !== payload) {
-        // state.newImages = [];
-      }
       state.currentCollectionId = payload;
     },
     setNewCollectionLoading: (state, { payload }: PayloadAction<boolean>) => {
@@ -43,20 +32,11 @@ const collectionSlice = createSlice({
     resetNewCollections: (state) => {
       state.newCollections = [];
     },
-    showContextMenu: (
+    setIsViewAllCollectionScreen: (
       state,
-      {
-        payload,
-      }: PayloadAction<{
-        coordinates: { x: number; y: number };
-        image: ChatImage;
-        isEmptySpace?: boolean;
-      }>,
+      { payload }: PayloadAction<boolean>,
     ) => {
-      state.contextMenu = { ...payload, visible: true };
-    },
-    hideContextMenu: (state) => {
-      state.contextMenu = initialState.contextMenu;
+      state.isVewAllCollectionScreen = payload;
     },
   },
 });
@@ -66,8 +46,7 @@ export const {
   setAddNewCollection,
   setNewCollectionLoading,
   resetNewCollections,
-  showContextMenu,
-  hideContextMenu,
+  setIsViewAllCollectionScreen,
 } = collectionSlice.actions;
 
 export const collectionState = (state: { collections: CollectionState }) =>

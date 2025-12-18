@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 import SasImage from '@components/SasImage';
@@ -5,10 +6,13 @@ import ImageShimmer from '@components/skeletons/ImageShimmer';
 import useInfiniteScroll from '@hooks/useInfiniteScroll';
 import useCollection from '@network/hooks/useCollection';
 import useCollectionImages from '@network/hooks/useCollectionImages';
+import { setCurrentCollectionId } from '@store/reducers/collections';
+import { useAppDispatch } from '@store';
 
 import CollectionDetailsHeader from './CollectionDetailsHeader';
 
 const CollectionDetail = () => {
+  const dispatch = useAppDispatch();
   const { collectionId } = useParams();
 
   const { data: collection, isLoading: loadingCollection } = useCollection(
@@ -30,6 +34,14 @@ const CollectionDetail = () => {
   });
 
   const numLoadingImages = leftImages > 5 ? 5 : leftImages;
+
+  useEffect(() => {
+    dispatch(setCurrentCollectionId(collectionId));
+
+    return () => {
+      dispatch(setCurrentCollectionId());
+    };
+  }, []);
 
   return (
     <div className='bg-canvas scrollbar-hidden relative flex h-full w-full flex-col overflow-y-auto'>

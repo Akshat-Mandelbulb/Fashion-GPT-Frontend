@@ -63,6 +63,9 @@ const Chat = () => {
   const showEmptyChatWindow =
     !conversationId && !currentConversationId && messageList.length === 0;
 
+  const showMoodboardButton =
+    currentConversationId && (messages.length > 0 || newMessages.length > 1);
+
   useEffect(() => {
     if (conversationError && conversationError.status === 404) {
       navigate(ROUTES.CHAT, { replace: true });
@@ -131,7 +134,7 @@ const Chat = () => {
           ) : (
             <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
           )}
-          {currentConversationId && (
+          {showMoodboardButton && (
             <button
               onClick={() =>
                 Modal.open({
