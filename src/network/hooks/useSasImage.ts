@@ -4,16 +4,18 @@ import { useQuery } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@constants/query';
 import { STORAGE_KEYS } from '@constants/storage';
 import { apiGetImageById } from '@network/apiCalls';
-import type { SasImage } from '@ts/api';
 import type { StorageSasImages } from '@ts/storage';
+import type { ChatImage } from '@ts/Chat';
 
 const useSasImage = (imageId: string) => {
-  const [imageUrl, setImageUrl] = useState<string | undefined>();
+  const [image, setImage] = useState<ChatImage | undefined>();
 
   const { data } = useQuery({
     queryKey: QUERY_KEYS.getSasImage(imageId),
     queryFn: () => apiGetImageById(imageId),
     enabled: () => {
+      if (!imageId) return false;
+
       const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
       if (!stringSasImages) return true;
 
@@ -48,13 +50,13 @@ const useSasImage = (imageId: string) => {
       )
         return;
 
-      setImageUrl(currentImage.url);
+      setImage(currentImage);
     }
   }, [data]);
 
-  const setSasDataInStorage = (imageData: SasImage) => {
-    const { imageId, ...restImageData } = imageData;
-    setImageUrl(restImageData.url);
+  const setSasDataInStorage = (imageData: ChatImage) => {
+    const { imageId, originalUrl, ...restImageData } = imageData;
+    setImage(imageData);
 
     const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
     const sasImages = stringSasImages ? JSON.parse(stringSasImages) : {};
@@ -65,7 +67,7 @@ const useSasImage = (imageId: string) => {
     );
   };
 
-  return { imageUrl };
+  return { image };
 };
 
 export default useSasImage;

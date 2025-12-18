@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { FaUserTie } from 'react-icons/fa6';
 
 import { LABELS } from '@constants/labels';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 const { APP_NAME, YOU } = LABELS;
 
@@ -19,13 +19,13 @@ interface ShimmerMessageHeaderProps {
 const ShimmerMessageHeader = ({ user: isUser }: ShimmerMessageHeaderProps) => {
   return (
     <div
-      className={classNames(
+      className={combineClassnames(
         'transfrom flex items-center gap-2',
         isUser ? 'flex-row-reverse' : 'flex-row',
       )}
     >
       <div
-        className={classNames(
+        className={combineClassnames(
           'flex max-h-fit min-h-12 min-w-12 items-center justify-center rounded-full p-2',
           isUser
             ? 'bg-brand-dark text-surface text-lg'
@@ -35,7 +35,7 @@ const ShimmerMessageHeader = ({ user: isUser }: ShimmerMessageHeaderProps) => {
         {isUser ? <FaUserTie /> : 'F'}
       </div>
       <div
-        className={classNames(
+        className={combineClassnames(
           'flex flex-col',
           isUser ? 'items-end' : 'items-start',
         )}
@@ -60,14 +60,14 @@ const ShimmerBubble = ({
 }: ShimmerBubbleProps) => {
   return (
     <div
-      className={classNames(
+      className={combineClassnames(
         'flex w-full animate-[fadeIn_0.3s] flex-col gap-3 pb-4',
         isUser ? 'items-end' : 'items-start pb-4',
       )}
     >
       <ShimmerMessageHeader user={isUser} />
       <div
-        className={classNames(
+        className={combineClassnames(
           'flex w-full max-w-[90%] flex-col gap-2 rounded-xl p-4',
           'bg-surface-hover/50',
           className,
@@ -76,7 +76,7 @@ const ShimmerBubble = ({
         {messageLineClassNames.map((className, index) => (
           <div
             key={index}
-            className={classNames(
+            className={combineClassnames(
               'h-4.5 rounded-full',
               'skeleton-shimmer-dark',
               className,

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 const THUMB_HEIGHT = 48;
 const TRACK_PADDING = 4;
@@ -105,13 +105,13 @@ const Scrollbar = () => {
   return (
     <div
       ref={trackRef}
-      className={classNames(
+      className={combineClassnames(
         'absolute top-0 right-0 bottom-0 w-4 bg-transparent p-1 transition-opacity duration-300',
         isVisible ? 'opacity-100' : 'opacity-0',
       )}
     >
       <div
-        className={classNames(
+        className={combineClassnames(
           'bg-line w-full cursor-pointer rounded-full transition-colors duration-200',
           isDragging ? 'bg-ink' : 'hover:bg-brand',
         )}

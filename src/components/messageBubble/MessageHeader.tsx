@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { FaUserTie } from 'react-icons/fa6';
 
 import { LABELS } from '@constants/labels';
-import { classNames, convertEpochToHHMM } from '@utils';
+import { combineClassnames, convertEpochToHHMM } from '@utils';
 
 const { APP_NAME, YOU } = LABELS;
 
@@ -14,13 +14,13 @@ interface MessageHeaderProps {
 const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
   return (
     <div
-      className={classNames(
+      className={combineClassnames(
         'transfrom flex items-center gap-2',
         isAssistant ? 'flex-row' : 'flex-row-reverse',
       )}
     >
       <div
-        className={classNames(
+        className={combineClassnames(
           'flex max-h-fit min-h-12 min-w-12 items-center justify-center rounded-full p-2',
           isAssistant
             ? 'bg-surface-hover/75 text-brand text-2xl'
@@ -30,13 +30,13 @@ const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
         {isAssistant ? 'F' : <FaUserTie />}
       </div>
       <div
-        className={classNames(
+        className={combineClassnames(
           'flex flex-col',
           isAssistant ? 'items-start' : 'items-end',
         )}
       >
         <p
-          className={classNames(
+          className={combineClassnames(
             'text-brand text-sm font-semibold tracking-wider uppercase',
           )}
         >

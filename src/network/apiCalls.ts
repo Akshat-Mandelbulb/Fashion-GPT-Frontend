@@ -9,13 +9,17 @@ import type {
   ResponseConversationImages,
   ResponseListConversations,
   ResponseChat,
-  SasImage,
+  PaginatedRequest,
+  ResponseListCollections,
+  RequestCreateCollection,
+  RequestManageCollectionImage,
+  ResponseListImages,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
-import type { Conversation } from '@ts/Chat';
+import type { ChatImage, Collection, Conversation } from '@ts/Chat';
 
-const { CONVERSATIONS_URL, IMAGES_URL } = API_URLS;
+const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL } = API_URLS;
 
 export const apiCreateConversation = async (
   body: RequestCreateConversation,
@@ -41,6 +45,16 @@ export const apiListConversations = async (
   return response;
 };
 
+export const apiListCollections = async (
+  params?: PaginatedRequest,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<ResponseListCollections, PaginatedRequest | undefined>(
+    COLLECTION_URL.COLLECTIONS,
+    { ...config, params },
+  );
+};
+
 export const apiGetConversation = async (
   conversationId: string,
   config?: AxiosRequestConfig,
@@ -49,6 +63,13 @@ export const apiGetConversation = async (
     CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId),
     config,
   );
+};
+
+export const apiGetCollection = async (
+  collectionId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<Collection>(COLLECTION_URL.DETAILS(collectionId), config);
 };
 
 export const apiDeleteConversation = (
@@ -116,5 +137,37 @@ export const apiGetImageById = async (
   imageId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return await _get<SasImage>(IMAGES_URL.GET(imageId), config);
+  return await _get<ChatImage>(IMAGES_URL.GET(imageId), config);
+};
+
+export const apiCreateCollection = async (
+  body: RequestCreateCollection,
+  config?: AxiosRequestConfig,
+) => {
+  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, config);
+};
+
+export const apiManageImageInCollection = async (
+  body: RequestManageCollectionImage,
+  config?: AxiosRequestConfig,
+) => {
+  return await _post<string>(COLLECTION_URL.MANAGE_IMAGE, body, config);
+};
+
+export const apiImageCollectionIds = async (
+  imageId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<void>(COLLECTION_URL.IMAGE_COLLECTION_IDS(imageId), config);
+};
+
+export const apiCollectionImages = async (
+  collectionId: string,
+  params?: PaginatedRequest,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<ResponseListImages>(COLLECTION_URL.IMAGES(collectionId), {
+    ...config,
+    params,
+  });
 };

@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 
 import { PLACEHOLDERS } from '@constants/labels';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 const ANIMATED_PLACEHOLDERS = [
   PLACEHOLDERS.ASK_ABOUT_TRENDS_STYLES_COLORS,
@@ -32,7 +32,7 @@ const AnimatedPlaceholder = ({
 
   return (
     <span
-      className={classNames(
+      className={combineClassnames(
         'text-ink-muted pointer-events-none absolute top-1/2 left-0 h-fit w-full -translate-y-1/2 place-items-center truncate overflow-hidden p-2 text-sm leading-relaxed whitespace-nowrap',
         hidden ? 'hidden' : '',
         animate ? 'animate-slide-cycle' : '',

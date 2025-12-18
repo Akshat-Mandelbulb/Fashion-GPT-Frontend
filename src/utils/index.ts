@@ -2,7 +2,7 @@ import { MONTH_NAMES } from '@constants';
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-export const classNames = (...classes: ClassValue[]) => {
+export const combineClassnames = (...classes: ClassValue[]) => {
   return twMerge(clsx(classes));
 };
 

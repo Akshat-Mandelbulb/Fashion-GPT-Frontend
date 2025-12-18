@@ -6,6 +6,7 @@ export const LABELS = {
   IMAGES: 'Images',
   LOADING_CONVERSATIONS: 'Loading conversations...',
   NO_CONVERSATIONS_FOUND: 'No conversations found',
+  NO_COLLECTIONS_FOUND: 'No collections found',
   UPLOAD_IMAGES: 'Upload Images',
   UPLOAD_IMAGES_DESC:
     'Start by uploading fashion images to get personalized recommendations',

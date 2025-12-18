@@ -1,8 +1,8 @@
 import { memo } from 'react';
 
 import EnhancedImage from '@components/EnhancedImage';
-import type { ChatImage } from '@ts/Chat';
 import SasImage from '@components/SasImage';
+import type { ChatImage } from '@ts/Chat';
 
 interface MessageImages {
   images: ChatImage[];
@@ -12,14 +12,16 @@ interface MessageImages {
 const MessageImages = ({ images, dark }: MessageImages) => {
   return (
     <div className='mt-2 flex flex-wrap gap-3'>
-      {images?.map(({ imageId, aspectRatio, thumbnailUrl }) => {
-        const url = new URL(thumbnailUrl);
+      {images?.map((image) => {
+        const { imageId, aspectRatio, originalUrl } = image;
+        const url = new URL(originalUrl);
 
         if (url.origin === window.origin) {
           return (
             <EnhancedImage
               key={imageId}
-              src={thumbnailUrl}
+              image={image}
+              src={originalUrl}
               aspectRatio={aspectRatio}
               className='h-48 w-fit overflow-hidden rounded-lg object-contain'
               loading='lazy'
@@ -31,7 +33,7 @@ const MessageImages = ({ images, dark }: MessageImages) => {
         return (
           <SasImage
             key={imageId}
-            imageId={imageId}
+            image={image}
             aspectRatio={aspectRatio}
             className='h-48 w-fit overflow-hidden rounded-lg object-contain'
             loading='lazy'

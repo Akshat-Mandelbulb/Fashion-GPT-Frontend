@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IoIosMenu, IoMdClose } from 'react-icons/io';
+import { IoIosMenu, IoMdAdd, IoMdClose } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 import ChatHistoryList from './ChatHistoryList';
+import Collapsible from './Collapsible';
 import NewChatButton from './NewChatButton';
+import CollectionList from './CollectionList';
+import Modal from './modal';
+import { MODAL_TYPES } from '@constants/modals';
 
 const { APP_NAME } = LABELS;
 
@@ -60,7 +64,7 @@ const Sidebar = () => {
       </button>
       <button
         onClick={() => setShowSidebar(false)}
-        className={classNames(
+        className={combineClassnames(
           'bg-overlay fixed inset-0 z-20 h-full w-full transition-opacity duration-300 md:hidden',
           showSidebar
             ? 'pointer-events-auto opacity-100'
@@ -69,7 +73,7 @@ const Sidebar = () => {
       />
       <aside
         ref={sidebarRef}
-        className={classNames(
+        className={combineClassnames(
           'bg-sidebar fixed z-21 flex h-screen shrink-0 transform flex-row overflow-hidden border-0 transition-transform duration-300 md:relative md:w-72 md:translate-x-0 md:transform-none',
           showSidebar ? 'translate-x-0' : '-translate-x-full',
         )}
@@ -91,12 +95,37 @@ const Sidebar = () => {
             </div>
             <NewChatButton />
           </div>
-          <ChatHistoryList />
+          <div className='h-wull flex w-full flex-1 flex-col'>
+            <Collapsible
+              title='Conversations'
+              borderTop={false}
+            >
+              <ChatHistoryList />
+            </Collapsible>
+            <Collapsible
+              title='Collections'
+              actionItems={
+                <IoMdAdd
+                  className='text-brand-dark cursor-pointer transition-all duration-300 hover:scale-125 active:translate-y-0.5'
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    Modal.open({
+                      openModalType: MODAL_TYPES.CREATE_COLLECTION,
+                    });
+                  }}
+                />
+              }
+            >
+              <CollectionList />
+            </Collapsible>
+          </div>
         </div>
         <div
-          className='bg-line h-full w-0.5 cursor-col-resize opacity-70 hover:opacity-100'
+          className='group bg-line relative h-full w-0.5 cursor-col-resize'
           onMouseDown={startResizing}
-        />
+        >
+          <div className='bg-brand absolute top-0 right-0 bottom-0 z-10 hidden w-1 opacity-60 group-hover:block' />
+        </div>
       </aside>
     </>
   );

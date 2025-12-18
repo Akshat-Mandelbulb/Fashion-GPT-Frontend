@@ -4,10 +4,25 @@ export enum MessageRole {
 }
 
 export interface ChatImage {
+  aspectRatio: number;
+  collectionIds: string[];
+  colors: string[];
+  conversationId: string;
+  description: string;
+  expiry: number;
+  fabric: string;
   filename: string;
   imageId: string;
-  thumbnailUrl: string;
-  aspectRatio?: number;
+  originalUrl: string;
+  pattern: string;
+  primaryColor: string;
+  shade: string;
+  tags: string[];
+  thumbnailLargeUrl: string;
+  thumbnailMediumUrl: string;
+  thumbnailSmallUrl: string;
+  uploadedAt: number;
+  isLocal?: boolean;
 }
 
 export interface Conversation {
@@ -26,11 +41,22 @@ export interface Message {
   messageId: string;
   role: MessageRole;
   text?: string;
-  images?: ChatImage[];
+  images?: Partial<ChatImage>[];
   isOptimistic?: boolean;
 }
 
 export interface MessageSection {
   displayTime: string;
   messages: Message[];
+}
+
+export interface Collection {
+  collectionId: string;
+  name: string;
+  isShared: string;
+  createdAt: number;
+  updatedAt: number;
+  coverImageId?: string;
+  description: string;
+  imageCount: number;
 }

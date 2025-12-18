@@ -1,3 +1,10 @@
+#context-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  pointer-events: none;
+}
+
 .scrollbar {
   /* Firefox Support */
   scrollbar-width: thin;

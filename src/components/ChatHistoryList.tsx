@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { Virtuoso } from 'react-virtuoso';
+import { Virtuoso, type ContextProp } from 'react-virtuoso';
 
 import { LABELS } from '@constants/labels';
 import useConversationsList from '@network/hooks/useConversationsList';
@@ -11,8 +11,18 @@ import ChatCardSkeleton from './skeletons/ChatCardSkeleton';
 
 const { NO_CONVERSATIONS_FOUND } = LABELS;
 
-const Footer = ({ loading }: { loading: boolean }) => {
-  if (!loading) return null;
+interface FooterProps extends ContextProp<any> {
+  loading: boolean;
+}
+
+const Footer = ({ loading, ...props }: FooterProps) => {
+  if (!loading)
+    return (
+      <div
+        {...props}
+        className='h-2'
+      />
+    );
 
   return (
     <>
@@ -81,20 +91,23 @@ const ChatHistoryList = () => {
           );
         }}
         components={{
-          Footer: () => <Footer loading={hasNextPage && isFetchingNextPage} />,
+          Header: (props) => (
+            <div
+              {...props}
+              className='h-2'
+            />
+          ),
+          Footer: (props) => (
+            <Footer
+              {...props}
+              loading={hasNextPage && isFetchingNextPage}
+            />
+          ),
           EmptyPlaceholder,
           List: (props) => (
             <div
               className='p-2'
               {...props}
-              style={{
-                ...props.style,
-                paddingTop:
-                  (parseFloat(String(props.style?.paddingTop || 0)) || 0) + 10,
-                paddingBottom:
-                  (parseFloat(String(props.style?.paddingBottom || 0)) || 0) +
-                  10,
-              }}
             />
           ),
         }}

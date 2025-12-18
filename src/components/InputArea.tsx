@@ -23,6 +23,7 @@ import {
 import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
 import AnimatedPlaceholder from './AnimatedPlaceholder';
+import MemoisedImage from './MemoisedImage';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
@@ -68,7 +69,7 @@ const InputArea = () => {
     }
 
     const imagePromises = images.map((file, index) => {
-      return new Promise<ChatImage>((resolve) => {
+      return new Promise<Partial<ChatImage>>((resolve) => {
         const img = new Image();
         const objectUrl = URL.createObjectURL(file);
 
@@ -77,18 +78,18 @@ const InputArea = () => {
 
           resolve({
             filename: file.name,
-            thumbnailUrl: objectUrl,
+            originalUrl: objectUrl,
             imageId: index.toString(),
             aspectRatio: aspectRatio,
+            isLocal: true,
           });
         };
 
         img.onerror = () => {
           resolve({
             filename: file.name,
-            thumbnailUrl: objectUrl,
+            originalUrl: objectUrl,
             imageId: index.toString(),
-            aspectRatio: undefined,
           });
         };
 
@@ -108,7 +109,7 @@ const InputArea = () => {
       isOptimistic: true,
     };
 
-    dispatch(setAddNewMessage(userMessage));
+    dispatch(setAddNewMessage([userMessage]));
     dispatch(setCurrentConversationId(currentConversationId));
     dispatch(setNewMessageLoading(true));
 
@@ -173,7 +174,7 @@ const InputArea = () => {
                   key={i}
                   className='group border-surface-hover relative h-16 w-16 shrink-0 overflow-hidden rounded-md border'
                 >
-                  <img
+                  <MemoisedImage
                     src={URL.createObjectURL(file)}
                     alt='preview'
                     className='h-full w-full object-cover'

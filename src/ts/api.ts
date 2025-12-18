@@ -1,4 +1,10 @@
-import type { Conversation, Message, MessageRole } from './Chat';
+import type {
+  ChatImage,
+  Collection,
+  Conversation,
+  Message,
+  MessageRole,
+} from './Chat';
 
 export interface PaginatedResponse<T> {
   limit: number;
@@ -30,9 +36,23 @@ export interface RequestChatConversation {
   conversationId?: string;
 }
 
+export interface RequestCreateCollection {
+  userId: string;
+  name: string;
+  description?: string;
+}
+
+export interface RequestManageCollectionImage {
+  imageId: string;
+  collectionIdsToAdd: string[];
+  collectionIdsToRemove: string[];
+}
+
 export type ResponseMessages = Message[];
 
 export type ResponseListConversations = PaginatedResponse<Conversation>;
+export type ResponseListCollections = PaginatedResponse<Collection>;
+export type ResponseListImages = PaginatedResponse<ChatImage>;
 
 export interface ResponseChat {
   [MessageRole.USER]: Message;
@@ -46,13 +66,6 @@ export interface ResponseImage {
   status: string;
   message: string;
   thumbnailUrl: string;
-}
-
-export interface SasImage {
-  aspectRatio: number;
-  expiry: number;
-  imageId: string;
-  url: string;
 }
 
 export interface ResponseConversationImages {

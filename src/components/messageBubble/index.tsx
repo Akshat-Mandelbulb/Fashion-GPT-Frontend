@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef } from 'react';
 
 import type { Message } from '@ts/Chat';
-import { classNames } from '@utils';
+import { combineClassnames } from '@utils';
 
 import MessageImages from './MessageImages';
 import MessageContent from './MessageContent';
@@ -41,7 +41,7 @@ const MessageBubble = ({
       key={messageId}
       ref={ref}
       id={messageId}
-      className={classNames(
+      className={combineClassnames(
         `flex animate-[fadeIn_0.3s] flex-col gap-3`,
         isAssistant ? 'items-start pb-4' : 'items-end',
       )}
@@ -51,13 +51,13 @@ const MessageBubble = ({
         isAssistant={isAssistant}
       />
       <div
-        className={classNames(
+        className={combineClassnames(
           'max-w-[90%] rounded-xl p-4',
           'bg-surface-hover/50',
         )}
       >
         <div
-          className={classNames(
+          className={combineClassnames(
             'prose prose-slate max-w-none list-disc leading-relaxed',
             'text-ink',
           )}
