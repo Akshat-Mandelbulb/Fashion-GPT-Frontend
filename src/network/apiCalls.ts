@@ -14,6 +14,7 @@ import type {
   ResponseListCollections,
   RequestCreateCollection,
   RequestManageCollectionImage,
+  ResponseListImages,
 } from '@ts/api';
 
 import { _delete, _get, _post } from './instanceMethods';
@@ -63,6 +64,13 @@ export const apiGetConversation = async (
     CONVERSATIONS_URL.CONVERSATIONS_ID(conversationId),
     config,
   );
+};
+
+export const apiGetCollection = async (
+  collectionId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<Collection>(COLLECTION_URL.DETAILS(collectionId), config);
 };
 
 export const apiDeleteConversation = (
@@ -147,9 +155,20 @@ export const apiManageImageInCollection = async (
   return await _post<string>(COLLECTION_URL.MANAGE_IMAGE, body, config);
 };
 
-export const apiCollectionImage = async (
+export const apiImageCollectionIds = async (
   imageId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return await _get<void>(COLLECTION_URL.IMAGE(imageId), config);
+  return await _get<void>(COLLECTION_URL.IMAGE_COLLECTION_IDS(imageId), config);
+};
+
+export const apiCollectionImages = async (
+  collectionId: string,
+  params?: PaginatedRequest,
+  config?: AxiosRequestConfig,
+) => {
+  return await _get<ResponseListImages>(COLLECTION_URL.IMAGES(collectionId), {
+    ...config,
+    params,
+  });
 };

@@ -10,6 +10,7 @@ import { collectionState } from '@store/reducers/collections';
 import { useAppSelector } from '@store';
 import CollectionCard from '@components/CollectionCard';
 import CollectionCardSkeleton from '@components/skeletons/CollectionCardSkeleton';
+import { ROUTES } from '@constants/routes';
 
 const EmptyPlaceholder = () => {
   return (
@@ -84,7 +85,7 @@ const Collections = () => {
           <EmptyPlaceholder />
         </Activity>
         <Activity mode={isEmptyList ? 'hidden' : 'visible'}>
-          <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(256px,1fr))] place-items-center content-start gap-5 px-6 pt-5 pb-6'>
+          <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(220px,1fr))] place-items-center content-start gap-5 px-6 pt-5 pb-6'>
             {collectionsList.map((data) => {
               if (typeof data === 'boolean') return <CollectionCardSkeleton />;
 
@@ -94,6 +95,9 @@ const Collections = () => {
                 <CollectionCard
                   key={collectionId}
                   collection={data}
+                  onClick={() =>
+                    navigate(ROUTES.COLLECTIONS + `/${collectionId}`)
+                  }
                 />
               );
             })}

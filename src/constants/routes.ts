@@ -2,5 +2,5 @@ export const ROUTES = {
   CHAT: '/chat',
   CHAT_CONVERSATION: '/chat/:conversationId',
   COLLECTIONS: '/collections',
-  COLLECTIONS_IMAGES: '/collections/:collectionId',
+  COLLECTION_DETAILS: '/collections/:collectionId',
 } as const;

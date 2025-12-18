@@ -6,13 +6,13 @@ import React, {
   type ImgHTMLAttributes,
   type MouseEvent,
 } from 'react';
+import { MdOutlineAddToPhotos } from 'react-icons/md';
 
 import { MODAL_TYPES } from '@constants/modals';
 import type { ChatImage } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
 import Modal from './modal';
-import { MdOutlineAddToPhotos } from 'react-icons/md';
 import MemoisedImage from './MemoisedImage';
 
 export interface EnhancedImageProps extends DetailedHTMLProps<
@@ -20,6 +20,8 @@ export interface EnhancedImageProps extends DetailedHTMLProps<
   HTMLImageElement
 > {
   image: ChatImage;
+  buttonClassName?: string;
+  loadingButtonClassName?: (loading?: boolean) => string;
   aspectRatio?: number;
   dark?: boolean;
 }
@@ -29,7 +31,8 @@ const EnhancedImage = ({
   image,
   aspectRatio,
   dark,
-  className,
+  buttonClassName,
+  loadingButtonClassName,
   onLoad,
   ...rest
 }: EnhancedImageProps) => {
@@ -68,9 +71,10 @@ const EnhancedImage = ({
     <button
       disabled={!isLoaded || isLocalImage}
       className={combineClassnames(
-        className ?? '',
-        'group relative h-40 w-40 overflow-hidden',
-        !isLoaded ? (dark ? 'image-shimmer-dark' : 'image-shimmer') : '',
+        'group relative h-40 w-40 overflow-hidden rounded-lg',
+        buttonClassName ?? '',
+        loadingButtonClassName?.(!isLoaded) ??
+          (!isLoaded ? 'image-shimmer' : ''),
       )}
       onClick={handleClick}
     >

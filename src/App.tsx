@@ -6,6 +6,7 @@ import RootModal from '@components/modal';
 import Sidebar from '@components/Sidebar';
 import { ROUTES } from '@constants/routes';
 import Collections from '@pages/Collections';
+import CollectionDetail from '@pages/CollectionDetail';
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -26,6 +27,10 @@ const App = () => {
           <Route
             path={ROUTES.COLLECTIONS}
             element={<Collections />}
+          />
+          <Route
+            path={ROUTES.COLLECTION_DETAILS}
+            element={<CollectionDetail />}
           />
           <Route
             path='*'
