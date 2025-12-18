@@ -2,6 +2,9 @@ import { memo } from 'react';
 
 import type { Collection } from '@ts/Chat';
 
+import Modal from '@components/modal';
+import { MODAL_TYPES } from '@constants/modals';
+
 import CollectionCoverImage from './CollectionCoverImage';
 
 interface CollectionDetailsHeaderProps {
@@ -13,7 +16,8 @@ const CollectionDetailsHeader = ({
   isLoading,
   collection,
 }: CollectionDetailsHeaderProps) => {
-  const { coverImageId, imageCount, name, description } = collection ?? {};
+  const { coverImageId, imageCount, name, description, collectionId } =
+    collection ?? {};
   return (
     <header
       className={
@@ -38,6 +42,17 @@ const CollectionDetailsHeader = ({
         <p className='text-gray-300'>{imageCount} images</p>
         <h2 className='text-4xl font-bold text-white'>{name}</h2>
         <p className='w-full wrap-break-word text-gray-300'>{description}</p>
+        <button
+          onClick={() =>
+            Modal.open({
+              openModalType: MODAL_TYPES.MOODBOARD_MODAL,
+              childrenProps: { collectionId },
+            })
+          }
+          className='mt-4 rounded-lg bg-gradient-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+        >
+          Generate Moodboard
+        </button>
       </div>
     </header>
   );

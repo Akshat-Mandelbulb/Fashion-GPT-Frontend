@@ -11,15 +11,24 @@ import type {
   ResponseChat,
   PaginatedRequest,
   ResponseListCollections,
-  RequestCreateCollection,
   RequestManageCollectionImage,
   ResponseListImages,
+  RequestCreateCollection,
 } from '@ts/api';
+import type { Moodboard, MoodboardRequest } from '@ts/Moodboard';
 
 import { _delete, _get, _post } from './instanceMethods';
 import type { ChatImage, Collection, Conversation } from '@ts/Chat';
 
-const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL } = API_URLS;
+const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL, MOODBOARD_URL } =
+  API_URLS;
+
+export const apiGenerateMoodboard = async (
+  body: MoodboardRequest,
+  config?: AxiosRequestConfig,
+) => {
+  return await _post<Moodboard>(MOODBOARD_URL.GENERATE, body, config);
+};
 
 export const apiCreateConversation = async (
   body: RequestCreateConversation,

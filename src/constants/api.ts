@@ -23,6 +23,9 @@ export const API_URLS = {
     IMAGES: (id: string) => `/api/collections/${id}/images`,
     IMAGE_COLLECTION_IDS: (id: string) => `/api/collections/image/${id}`,
   },
+  MOODBOARD_URL: {
+    GENERATE: '/api/moodboards/generate',
+  },
   FASHION_URL: {
     QUERY: '/api/fashion/query',
   },
