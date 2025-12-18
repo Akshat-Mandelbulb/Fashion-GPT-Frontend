@@ -52,15 +52,13 @@ const useSasImage = (imageId: string) => {
 
       setImage(currentImage);
     }
-  }, [data]);
+  }, [data, imageId]);
 
   const setSasDataInStorage = (imageData: ChatImage) => {
-    const { imageId, originalUrl, ...restImageData } = imageData;
     setImage(imageData);
-
     const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
     const sasImages = stringSasImages ? JSON.parse(stringSasImages) : {};
-    sasImages[imageId] = restImageData;
+    sasImages[imageId] = imageData;
     localStorage.setItem(
       STORAGE_KEYS.IMAGE_SAS_URLS,
       JSON.stringify(sasImages),

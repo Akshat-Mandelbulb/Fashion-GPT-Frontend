@@ -134,10 +134,12 @@ const InputArea = () => {
 
     const fileArray = Array.from(files);
     setSelectedFiles((prev) => [...prev, ...fileArray]);
+    inputRef.current?.focus();
   };
 
   const removeFile = (index: number) => {
     setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
+    inputRef.current?.focus();
   };
 
   const renderTextArea = useCallback(() => {

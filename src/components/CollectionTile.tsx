@@ -1,9 +1,14 @@
 import { memo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 import FolderIcon from '@assets/svg/FolderIcon';
 import { useAppSelector } from '@store';
 import { collectionState } from '@store/reducers/collections';
+import {
+  setCurrentConversationId,
+  clearNewMessages,
+} from '@store/reducers/messages';
 import { combineClassnames } from '@utils';
 
 interface CollectionTileProps {
@@ -19,12 +24,15 @@ const CollectionTile = ({
   collectionId,
   numberOfImages,
 }: CollectionTileProps) => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { currentCollectionId } = useAppSelector(collectionState);
 
   const isActive = currentCollectionId === collectionId;
 
   const handleClick = () => {
+    dispatch(setCurrentConversationId());
+    dispatch(clearNewMessages());
     navigate(`/collections/${collectionId}`);
   };
 

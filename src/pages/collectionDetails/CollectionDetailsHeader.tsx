@@ -49,7 +49,7 @@ const CollectionDetailsHeader = ({
               childrenProps: { collectionId },
             })
           }
-          className='mt-4 rounded-lg bg-gradient-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+          className='mt-4 rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
         >
           Generate Moodboard
         </button>

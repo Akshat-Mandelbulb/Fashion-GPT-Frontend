@@ -3,6 +3,7 @@ import { useGenerateMoodboard } from '@network/hooks/useGenerateMoodboard';
 import { useEffect, useState } from 'react';
 
 import MoodboardDisplay from './MoodboardDisplay';
+import Modal from '@components/modal';
 
 interface MoodboardModalProps {
   conversationId?: string;
@@ -13,7 +14,6 @@ interface MoodboardModalProps {
 const MoodboardModal = ({
   conversationId,
   collectionId,
-  onClose,
 }: MoodboardModalProps) => {
   const { mutate, data, status, error } = useGenerateMoodboard();
   const [init, setInit] = useState(false);
@@ -36,7 +36,7 @@ const MoodboardModal = ({
           Collection Moodboard
         </h3>
         <button
-          onClick={onClose}
+          onClick={Modal.close}
           className='text-2xl leading-none text-[#A39A95] hover:text-[#5A4E48]'
         >
           &times;

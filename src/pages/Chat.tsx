@@ -131,12 +131,12 @@ const Chat = () => {
           ) : (
             <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
           )}
-          {conversationId && (
+          {currentConversationId && (
             <button
               onClick={() =>
                 Modal.open({
                   openModalType: MODAL_TYPES.MOODBOARD_MODAL,
-                  childrenProps: { conversationId },
+                  childrenProps: { conversationId: currentConversationId },
                 })
               }
               className='rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
