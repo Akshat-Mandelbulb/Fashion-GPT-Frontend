@@ -20,7 +20,7 @@ const useCollectionImages = (collectionId: string, enabled: boolean = true) => {
   >({
     queryKey: QUERY_KEYS.collectionImage(collectionId),
     queryFn: ({ pageParam }) =>
-      apiCollectionImages(collectionId, { offset: pageParam }),
+      apiCollectionImages(collectionId, { offset: pageParam, limit: 5 }),
     initialPageParam: 0,
     getNextPageParam: ({ limit, offset, total }) => {
       if (total < offset + limit) return undefined;
@@ -39,8 +39,9 @@ const useCollectionImages = (collectionId: string, enabled: boolean = true) => {
     return resultsImages;
   }, [data]);
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
+  const leftImages = useMemo(() => total - images.length, [images, total]);
 
-  return { ...rest, images, total };
+  return { ...rest, images, total, leftImages };
 };
 
 export default useCollectionImages;

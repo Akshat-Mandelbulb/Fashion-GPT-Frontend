@@ -48,6 +48,10 @@ const useCollectionList = (enabled: boolean = true) => {
     return [...newCollections, ...resultsCollections];
   }, [data, newCollections]);
   const total = useMemo(() => data?.pages?.[0]?.total ?? 0, [data]);
+  const leftCollections = useMemo(
+    () => total - collections.length,
+    [collections, total],
+  );
 
   useEffect(() => {
     if (!isRefetching && !isRefetchError && data) {
@@ -55,7 +59,7 @@ const useCollectionList = (enabled: boolean = true) => {
     }
   }, [isRefetching, data, isRefetchError]);
 
-  return { ...rest, collections, total };
+  return { ...rest, collections, total, leftCollections };
 };
 
 export default useCollectionList;

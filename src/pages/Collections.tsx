@@ -1,16 +1,17 @@
+import { Activity, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { IoIosArrowBack, IoMdAdd } from 'react-icons/io';
 
 import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
 import Modal from '@components/modal';
+import CollectionCardSkeleton from '@components/skeletons/CollectionCardSkeleton';
+import CollectionCard from '@components/CollectionCard';
 import { MODAL_TYPES } from '@constants/modals';
+import { ROUTES } from '@constants/routes';
+import useInfiniteScroll from '@hooks/useInfiniteScroll';
 import useCollectionList from '@network/hooks/useCollectionList';
-import { Activity, useEffect, useMemo } from 'react';
 import { collectionState } from '@store/reducers/collections';
 import { useAppSelector } from '@store';
-import CollectionCard from '@components/CollectionCard';
-import CollectionCardSkeleton from '@components/skeletons/CollectionCardSkeleton';
-import { ROUTES } from '@constants/routes';
 
 const EmptyPlaceholder = () => {
   return (
@@ -39,7 +40,14 @@ const Collections = () => {
     hasNextPage,
     isFetchingNextPage,
     refetch,
+    leftCollections,
   } = useCollectionList();
+
+  const { lastElementRef } = useInfiniteScroll({
+    hasMore: hasNextPage,
+    isLoading: isFetchingNextPage,
+    onLoadMore: fetchNextPage,
+  });
 
   const { newCollectionLoading } = useAppSelector(collectionState);
 
@@ -52,6 +60,7 @@ const Collections = () => {
   }, [collections, newCollectionLoading, isLoading]);
 
   const isEmptyList = isSuccess && !collectionsList.length;
+  const numLoadingCollections = leftCollections > 5 ? 5 : leftCollections;
 
   useEffect(() => {
     refetch();
@@ -101,6 +110,10 @@ const Collections = () => {
                 />
               );
             })}
+            {Array.from({ length: numLoadingCollections }).map((_, index) => {
+              return <CollectionCardSkeleton key={index} />;
+            })}
+            {hasNextPage && <div ref={lastElementRef} />}
           </div>
         </Activity>
       </main>
