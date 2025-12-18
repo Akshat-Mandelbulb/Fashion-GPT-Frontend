@@ -1,5 +1,5 @@
-import type { SasImage } from './api';
+import type { ChatImage } from './Chat';
 
 export interface StorageSasImages {
-  [key: string]: SasImage;
+  [key: string]: ChatImage;
 }

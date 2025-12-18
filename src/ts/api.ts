@@ -68,13 +68,6 @@ export interface ResponseImage {
   thumbnailUrl: string;
 }
 
-export interface SasImage {
-  filename: string;
-  expiry: number;
-  imageId: string;
-  originalUrl: string;
-}
-
 export interface ResponseConversationImages {
   conversationId: string;
   total: number;

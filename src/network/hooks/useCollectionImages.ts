@@ -10,7 +10,10 @@ import { apiCollectionImages } from '@network/apiCalls';
 import type { ResponseListImages } from '@ts/api';
 import type { ChatImage } from '@ts/Chat';
 
-const useCollectionImages = (collectionId: string, enabled: boolean = true) => {
+const useCollectionImages = (
+  collectionId?: string,
+  enabled: boolean = true,
+) => {
   const { data, isRefetching, isRefetchError, ...rest } = useInfiniteQuery<
     ResponseListImages,
     Error,
@@ -20,13 +23,13 @@ const useCollectionImages = (collectionId: string, enabled: boolean = true) => {
   >({
     queryKey: QUERY_KEYS.collectionImage(collectionId),
     queryFn: ({ pageParam }) =>
-      apiCollectionImages(collectionId, { offset: pageParam, limit: 5 }),
+      apiCollectionImages(collectionId!, { offset: pageParam }),
     initialPageParam: 0,
     getNextPageParam: ({ limit, offset, total }) => {
       if (total < offset + limit) return undefined;
       return limit + offset;
     },
-    enabled,
+    enabled: enabled && !!collectionId,
     refetchOnMount: true,
     refetchOnReconnect: true,
     refetchOnWindowFocus: false,

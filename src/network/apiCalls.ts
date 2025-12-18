@@ -9,7 +9,6 @@ import type {
   ResponseConversationImages,
   ResponseListConversations,
   ResponseChat,
-  SasImage,
   PaginatedRequest,
   ResponseListCollections,
   RequestCreateCollection,
