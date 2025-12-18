@@ -6,7 +6,7 @@ import RootModal from '@components/modal';
 import Sidebar from '@components/Sidebar';
 import { ROUTES } from '@constants/routes';
 import Collections from '@pages/Collections';
-import CollectionDetail from '@pages/CollectionDetail';
+import CollectionDetail from '@pages/collectionDetails';
 
 const App = () => {
   const queryClient = new QueryClient();

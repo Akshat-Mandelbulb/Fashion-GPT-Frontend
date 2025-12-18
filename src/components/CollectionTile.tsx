@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import FolderIcon from '@assets/svg/FolderIcon';
 import { useAppSelector } from '@store';
@@ -18,12 +19,18 @@ const CollectionTile = ({
   collectionId,
   numberOfImages,
 }: CollectionTileProps) => {
+  const navigate = useNavigate();
   const { currentCollectionId } = useAppSelector(collectionState);
 
   const isActive = currentCollectionId === collectionId;
 
+  const handleClick = () => {
+    navigate(`/collections/${collectionId}`);
+  };
+
   return (
     <button
+      onClick={handleClick}
       className={combineClassnames(
         'hover:bg-surface-hover relative mb-1 flex w-full cursor-pointer flex-row items-center justify-start gap-2 overflow-hidden rounded-md px-3 py-1.5 transition-colors duration-200',
         isActive ? 'bg-brand-dark/30 pointer-events-none' : 'bg-transparent',
