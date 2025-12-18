@@ -33,7 +33,7 @@ const MoodboardModal = ({
       {/* Header */}
       <div className='flex items-center justify-between border-b border-[#E5DBCE] px-6 py-4'>
         <h3 className='font-serif text-xl font-semibold text-[#5A4E48]'>
-          Collection Moodboard
+          Moodboard
         </h3>
         <button
           onClick={Modal.close}

@@ -3,6 +3,7 @@ import React from 'react';
 
 // --- Color Components ---
 
+// Keep ColorSwatch for backward compatibility if needed, or we can just add ColorChip here.
 export const ColorSwatch = ({
   color,
   size = 'md',
@@ -32,6 +33,32 @@ export const ColorSwatch = ({
   );
 };
 
+export const ColorChip = ({
+  color,
+  label,
+  onClick,
+}: {
+  color: string;
+  label?: string;
+  onClick?: () => void;
+}) => {
+  return (
+    <div
+      className='group flex cursor-pointer items-center gap-2 rounded-full border border-[#E5DBCE] bg-white py-1.5 pr-3 pl-1.5 shadow-sm transition-all hover:border-[#D4A88C] hover:shadow-md'
+      onClick={onClick}
+      title={color}
+    >
+      <div
+        className='h-6 w-6 rounded-full shadow-inner ring-1 ring-black/5'
+        style={{ backgroundColor: color }}
+      />
+      <span className='font-mono text-xs font-medium text-[#5A4E48] capitalize group-hover:text-[#7D6B60]'>
+        {label || color}
+      </span>
+    </div>
+  );
+};
+
 // --- Tag Components ---
 
 const Tag = ({
@@ -43,7 +70,7 @@ const Tag = ({
 }) => (
   <span
     className={combineClassnames(
-      'rounded-full border border-[#E5DBCE] px-3 py-1 text-xs',
+      'rounded-full border border-[#E5DBCE] px-3 py-1 text-xs capitalize',
       className,
     )}
   >
@@ -61,7 +88,7 @@ export const StyleTag = ({
   <Tag
     className={
       large
-        ? 'bg-gradient-to-br from-[#FDF8F3] to-[#F5F0E8] px-4 py-2 text-sm text-[#5A4E48]'
+        ? 'bg-linear-to-br from-[#FDF8F3] to-[#F5F0E8] px-4 py-2 text-sm text-[#5A4E48]'
         : 'bg-white text-[#5A4E48]'
     }
   >

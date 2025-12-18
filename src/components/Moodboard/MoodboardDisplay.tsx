@@ -1,7 +1,7 @@
 import type { Moodboard } from '@ts/Moodboard';
 
 import {
-  ColorSwatch,
+  ColorChip,
   DemoTag,
   FabricTag,
   MoodboardSection,
@@ -30,8 +30,8 @@ const MoodboardDisplay = ({ moodboard }: MoodboardDisplayProps) => {
   // Colors
   const allColors = [
     ...new Set([
-      ...(colorPalette?.dominantColors || []),
       ...(colorPalette?.primaryColors || []),
+      ...(colorPalette?.dominantColors || []),
     ]),
   ];
 
@@ -62,10 +62,9 @@ const MoodboardDisplay = ({ moodboard }: MoodboardDisplayProps) => {
           />
           <div className='flex flex-wrap gap-3'>
             {allColors.slice(0, 8).map((color) => (
-              <ColorSwatch
+              <ColorChip
                 key={color}
                 color={color}
-                size='lg'
               />
             ))}
           </div>
