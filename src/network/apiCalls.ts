@@ -153,7 +153,10 @@ export const apiCreateCollection = async (
   body: RequestCreateCollection,
   config?: AxiosRequestConfig,
 ) => {
-  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, config);
+  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, {
+    ...config,
+    headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
+  });
 };
 
 export const apiManageImageInCollection = async (
@@ -167,7 +170,10 @@ export const apiImageCollectionIds = async (
   imageId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return await _get<void>(COLLECTION_URL.IMAGE_COLLECTION_IDS(imageId), config);
+  return await _get<string[]>(
+    COLLECTION_URL.IMAGE_COLLECTION_IDS(imageId),
+    config,
+  );
 };
 
 export const apiCollectionImages = async (
