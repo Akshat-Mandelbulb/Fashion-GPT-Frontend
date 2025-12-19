@@ -99,8 +99,10 @@ const InputArea = () => {
 
     const previewImages = await Promise.all(imagePromises);
 
+    const optimisticId = Date.now().toString();
+
     const userMessage: Message = {
-      messageId: 'optimisticId',
+      messageId: optimisticId,
       role: MessageRole.USER,
       text: query,
       images: previewImages,

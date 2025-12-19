@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef } from 'react';
 
-import type { Message } from '@ts/Chat';
+import type { ChatImage, Message } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
 import MessageImages from './MessageImages';
@@ -15,6 +15,7 @@ const MessageBubble = ({
   images,
   createdAt,
   isOptimistic,
+  error,
 }: Message) => {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -27,6 +28,18 @@ const MessageBubble = ({
       ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [isOptimistic]);
+
+  if (error) {
+    return (
+      <div
+        className={
+          'w-fit max-w-[90%] rounded-xl border border-red-500 bg-red-50 p-4'
+        }
+      >
+        <div className='text-xs font-bold text-red-600'>Failed to send.</div>
+      </div>
+    );
+  }
 
   if (!messageId)
     return (
@@ -50,25 +63,21 @@ const MessageBubble = ({
         createdAt={createdAt}
         isAssistant={isAssistant}
       />
-      <div
-        className={combineClassnames(
-          'max-w-[90%] rounded-xl p-4',
-          'bg-surface-hover/50',
-        )}
-      >
+      <div className={'bg-surface-hover/50 max-w-[90%] rounded-xl p-4'}>
         <div
-          className={combineClassnames(
-            'prose prose-slate max-w-none list-disc leading-relaxed',
-            'text-ink',
-          )}
+          className={
+            'prose prose-slate text-ink max-w-none list-disc leading-relaxed'
+          }
         >
           <MessageContent text={text} />
         </div>
-        {showImages && isAssistant && <MessageImages images={images} />}
+        {showImages && isAssistant && (
+          <MessageImages images={images as ChatImage[]} />
+        )}
       </div>
       {showImages && !isAssistant && (
         <MessageImages
-          images={images}
+          images={images as ChatImage[]}
           dark
         />
       )}
