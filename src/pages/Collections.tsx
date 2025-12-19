@@ -79,7 +79,7 @@ const Collections = () => {
       <header className='border-b-line flex flex-row items-center justify-start gap-5 border-b px-6 pb-5'>
         <IoIosArrowBack
           size={24}
-          className='text-brand-dark cursor-pointer'
+          className='text-brand-dark hidden cursor-pointer'
           role='button'
           onClick={() => navigate(-1)}
         />

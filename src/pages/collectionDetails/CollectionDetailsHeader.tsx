@@ -1,9 +1,9 @@
 import { memo } from 'react';
 
-import type { Collection } from '@ts/Chat';
-
 import Modal from '@components/modal';
 import { MODAL_TYPES } from '@constants/modals';
+import type { Collection } from '@ts/Chat';
+import { combineClassnames } from '@utils';
 
 import CollectionCoverImage from './CollectionCoverImage';
 
@@ -18,6 +18,9 @@ const CollectionDetailsHeader = ({
 }: CollectionDetailsHeaderProps) => {
   const { coverImageId, imageCount, name, description, collectionId } =
     collection ?? {};
+
+  const showMoodboardButton = imageCount && imageCount > 0;
+
   return (
     <header
       className={
@@ -49,7 +52,10 @@ const CollectionDetailsHeader = ({
               childrenProps: { collectionId },
             })
           }
-          className='mt-4 rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+          className={combineClassnames(
+            'mt-4 rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md',
+            showMoodboardButton ? 'flex' : 'hidden',
+          )}
         >
           Generate Moodboard
         </button>

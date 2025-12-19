@@ -19,7 +19,7 @@ const CollectionCoverImage = ({
 }: CollectionCoverImage) => {
   const { image } = useSasImage(coverImageId ?? '');
 
-  if (!image) {
+  if (!image || !coverImageId) {
     return (
       <div
         className={combineClassnames(
