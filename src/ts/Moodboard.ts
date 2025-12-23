@@ -68,7 +68,6 @@ export interface Moodboard {
 }
 
 export interface MoodboardRequest {
-  conversationId?: string;
-  collectionId?: string;
-  name?: string;
+  referenceId: string;
+  referenceType: 'CONVERSATION' | 'COLLECTION';
 }

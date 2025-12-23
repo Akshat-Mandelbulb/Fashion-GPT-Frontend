@@ -139,7 +139,10 @@ const Chat = () => {
               onClick={() =>
                 Modal.open({
                   openModalType: MODAL_TYPES.MOODBOARD_MODAL,
-                  childrenProps: { conversationId: currentConversationId },
+                  childrenProps: {
+                    referenceId: currentConversationId,
+                    referenceType: 'CONVERSATION',
+                  },
                 })
               }
               className='rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'

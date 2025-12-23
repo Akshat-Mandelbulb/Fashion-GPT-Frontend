@@ -4,29 +4,28 @@ import { useEffect, useState } from 'react';
 
 import MoodboardDisplay from './MoodboardDisplay';
 import Modal from '@components/modal';
+import { type MoodboardRequest } from '@ts/Moodboard';
 
-interface MoodboardModalProps {
-  conversationId?: string;
-  collectionId?: string;
+interface MoodboardModalProps extends MoodboardRequest {
   onClose?: () => void;
 }
 
 const MoodboardModal = ({
-  conversationId,
-  collectionId,
+  referenceId,
+  referenceType,
 }: MoodboardModalProps) => {
   const { mutate, data, status, error } = useGenerateMoodboard();
   const [init, setInit] = useState(false);
 
   useEffect(() => {
-    if (!init && (conversationId || collectionId)) {
+    if (!init && (referenceId || referenceType)) {
       setInit(true);
       mutate({
-        conversationId,
-        collectionId,
+        referenceId,
+        referenceType,
       });
     }
-  }, [conversationId, collectionId, mutate, init]);
+  }, [referenceId, referenceType, mutate, init]);
 
   return (
     <div className='flex h-full max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-[#FDF8F3] shadow-2xl ring-1 ring-black/5'>
@@ -66,8 +65,8 @@ const MoodboardModal = ({
             <button
               onClick={() =>
                 mutate({
-                  conversationId: conversationId,
-                  collectionId: collectionId,
+                  referenceId,
+                  referenceType,
                 })
               }
               className='mt-4 rounded bg-[#D4A88C] px-4 py-2 text-white hover:bg-[#C49779]'

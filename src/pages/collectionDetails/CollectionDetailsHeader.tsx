@@ -46,12 +46,16 @@ const CollectionDetailsHeader = ({
         <h2 className='text-4xl font-bold text-white'>{name}</h2>
         <p className='w-full wrap-break-word text-gray-300'>{description}</p>
         <button
-          onClick={() =>
+          onClick={() => {
+            if (!collectionId) return;
             Modal.open({
               openModalType: MODAL_TYPES.MOODBOARD_MODAL,
-              childrenProps: { collectionId },
-            })
-          }
+              childrenProps: {
+                referenceId: collectionId,
+                referenceType: 'COLLECTION',
+              },
+            });
+          }}
           className={combineClassnames(
             'mt-4 rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md',
             showMoodboardButton ? 'flex' : 'hidden',

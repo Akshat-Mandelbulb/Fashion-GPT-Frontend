@@ -5,8 +5,8 @@ export interface AddToCollectionModalProps {
 }
 
 export interface MoodboardModalProps {
-  conversationId?: string;
-  collectionId?: string;
+  referenceId: string;
+  referenceType: 'CONVERSATION' | 'COLLECTION';
 }
 
 export interface ModalPropsMap {
