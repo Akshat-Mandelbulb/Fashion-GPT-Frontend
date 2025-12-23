@@ -15,7 +15,7 @@ import type {
   ResponseListImages,
   RequestCreateCollection,
 } from '@ts/api';
-import type { Moodboard, MoodboardRequest } from '@ts/Moodboard';
+import type { MoodboardRequest, MoodboardResponse } from '@ts/Moodboard';
 
 import { _delete, _get, _post } from './instanceMethods';
 import type { ChatImage, Collection, Conversation } from '@ts/Chat';
@@ -27,7 +27,7 @@ export const apiGenerateMoodboard = async (
   body: MoodboardRequest,
   config?: AxiosRequestConfig,
 ) => {
-  return await _post<Moodboard>(MOODBOARD_URL.GENERATE, body, config);
+  return await _post<MoodboardResponse>(MOODBOARD_URL.GENERATE, body, config);
 };
 
 export const apiCreateConversation = async (

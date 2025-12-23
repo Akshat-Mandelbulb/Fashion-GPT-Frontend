@@ -1,12 +1,12 @@
 import { useMutation, type UseMutationOptions } from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 
+import type { MoodboardRequest, MoodboardResponse } from '@ts/Moodboard';
+
 import { apiGenerateMoodboard } from '../apiCalls';
 
-import type { Moodboard, MoodboardRequest } from '@ts/Moodboard';
-
 export const useGenerateMoodboard = (
-  options?: UseMutationOptions<Moodboard, AxiosError, MoodboardRequest>,
+  options?: UseMutationOptions<MoodboardResponse, AxiosError, MoodboardRequest>,
 ) => {
   return useMutation({
     mutationFn: (body: MoodboardRequest) => apiGenerateMoodboard(body),

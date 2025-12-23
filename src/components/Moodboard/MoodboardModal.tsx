@@ -76,7 +76,12 @@ const MoodboardModal = ({
           </div>
         )}
 
-        {data && <MoodboardDisplay moodboard={data} />}
+        {data && (
+          <MoodboardDisplay
+            moodboard={data.moodboard}
+            images={data.images}
+          />
+        )}
       </div>
     </div>
   );
