@@ -1,27 +1,39 @@
 import { memo, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import { Virtuoso } from 'react-virtuoso';
+import { HiCollection } from 'react-icons/hi';
 
 import { LABELS } from '@constants/labels';
+import { ROUTES } from '@constants/routes';
 import useCollectionList from '@network/hooks/useCollectionList';
 import { useAppSelector } from '@store';
 import { collectionState } from '@store/reducers/collections';
+import {
+  clearNewMessages,
+  setCurrentConversationId,
+} from '@store/reducers/messages';
 
 import CollectionTile from './CollectionTile';
 import CollectionTileSkeleton from './skeletons/CollectionTileSkeleton';
-import { HiCollection } from 'react-icons/hi';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@constants/routes';
 
 const { NO_COLLECTIONS_FOUND } = LABELS;
 
 const Header = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const handleClick = () => {
+    dispatch(setCurrentConversationId());
+    dispatch(clearNewMessages());
+    navigate(ROUTES.COLLECTIONS);
+  };
 
   return (
     <div className='mb-2 w-full px-2 pt-2'>
       <button
         className='border-line group hover:bg-line flex w-full cursor-pointer flex-row items-center justify-start gap-2 rounded-lg border p-2'
-        onClick={() => navigate(ROUTES.COLLECTIONS)}
+        onClick={handleClick}
       >
         <HiCollection size={18} />
         <p className='text-ink'>View Collections</p>

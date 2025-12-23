@@ -12,15 +12,15 @@ const CreateCollectionModal = () => {
 
   const { onClose } = modalProps || {};
 
-  const [name, setName] = useState('Fav');
-  const [description, setDescription] = useState('Fav');
+  const [name, setName] = useState('Favorites');
+  const [description, setDescription] = useState('Favorites');
 
   const { mutateAsync, isPending } = useCreateCollection();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    await mutateAsync({ name, description, userId: 'abc' });
+    await mutateAsync({ name, description, userId: '' });
     Modal.close();
   };
 
@@ -30,7 +30,10 @@ const CreateCollectionModal = () => {
   };
 
   return (
-    <div className='animate-in fade-in zoom-in bg-canvas w-full max-w-xl overflow-hidden rounded-xl shadow-2xl duration-200'>
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className='animate-in fade-in zoom-in bg-canvas pointer-events-auto w-full max-w-xl overflow-hidden rounded-xl shadow-2xl duration-200'
+    >
       <div className='border-b-line/75 flex items-center justify-between border-b px-6 pt-6 pb-3'>
         <h2 className='text-brand text-xl font-semibold'>
           Create New Collection

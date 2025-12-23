@@ -8,6 +8,8 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
+import Modal from '@components/modal';
+import { MODAL_TYPES } from '@constants/modals';
 import { ROUTES } from '@constants/routes';
 import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
@@ -60,6 +62,9 @@ const Chat = () => {
 
   const showEmptyChatWindow =
     !conversationId && !currentConversationId && messageList.length === 0;
+
+  const showMoodboardButton =
+    currentConversationId && (messages.length > 0 || newMessages.length > 1);
 
   useEffect(() => {
     if (conversationError && conversationError.status === 404) {
@@ -121,13 +126,29 @@ const Chat = () => {
   return (
     <div className='bg-canvas relative flex h-full flex-1 flex-col'>
       {!showEmptyChatWindow && (
-        <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-col items-start px-6 py-5 shadow'>
+        <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-row items-center justify-between px-6 py-5 shadow'>
           {conversation?.title ? (
             <h3 className='text-ink text-2xl font-bold'>
               {conversation?.title}
             </h3>
           ) : (
             <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
+          )}
+          {showMoodboardButton && (
+            <button
+              onClick={() =>
+                Modal.open({
+                  openModalType: MODAL_TYPES.MOODBOARD_MODAL,
+                  childrenProps: {
+                    referenceId: currentConversationId,
+                    referenceType: 'CONVERSATION',
+                  },
+                })
+              }
+              className='rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+            >
+              View Moodboard
+            </button>
           )}
         </header>
       )}

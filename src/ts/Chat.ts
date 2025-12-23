@@ -43,6 +43,8 @@ export interface Message {
   text?: string;
   images?: Partial<ChatImage>[];
   isOptimistic?: boolean;
+  error?: boolean;
+  loading?: boolean;
 }
 
 export interface MessageSection {

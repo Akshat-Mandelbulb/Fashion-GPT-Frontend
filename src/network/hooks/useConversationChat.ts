@@ -12,6 +12,7 @@ import {
   setRemoveLastMessage,
 } from '@store/reducers/messages';
 import type { RequestChatConversation, ResponseChat } from '@ts/api';
+import { MessageRole } from '@ts/Chat';
 
 type MutationVariables = RequestChatConversation;
 
@@ -47,9 +48,26 @@ const useConversationChat = () => {
     }
   };
 
+  const onError = () => {
+    dispatch(setNewConversationLoading(false));
+    dispatch(setNewMessageLoading(false));
+    dispatch(
+      setAddNewMessage([
+        {
+          conversationId: '',
+          createdAt: Date.now(),
+          messageId: '',
+          role: MessageRole.ASSISTANT,
+          error: true,
+        },
+      ]),
+    );
+  };
+
   return useMutation({
     mutationFn: (body: MutationVariables) => apiChatConversation(body),
     onSuccess,
+    onError,
   });
 };
 
