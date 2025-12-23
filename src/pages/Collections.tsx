@@ -10,8 +10,11 @@ import { MODAL_TYPES } from '@constants/modals';
 import { ROUTES } from '@constants/routes';
 import useInfiniteScroll from '@hooks/useInfiniteScroll';
 import useCollectionList from '@network/hooks/useCollectionList';
-import { collectionState } from '@store/reducers/collections';
-import { useAppSelector } from '@store';
+import {
+  collectionState,
+  setIsViewAllCollectionScreen,
+} from '@store/reducers/collections';
+import { useAppDispatch, useAppSelector } from '@store';
 
 const EmptyPlaceholder = () => {
   return (
@@ -30,6 +33,7 @@ const EmptyPlaceholder = () => {
 };
 
 const Collections = () => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const {
@@ -64,6 +68,10 @@ const Collections = () => {
 
   useEffect(() => {
     refetch();
+    dispatch(setIsViewAllCollectionScreen(true));
+    return () => {
+      dispatch(setIsViewAllCollectionScreen(false));
+    };
   }, []);
 
   return (
@@ -71,7 +79,7 @@ const Collections = () => {
       <header className='border-b-line flex flex-row items-center justify-start gap-5 border-b px-6 pb-5'>
         <IoIosArrowBack
           size={24}
-          className='text-brand-dark cursor-pointer'
+          className='text-brand-dark hidden cursor-pointer'
           role='button'
           onClick={() => navigate(-1)}
         />

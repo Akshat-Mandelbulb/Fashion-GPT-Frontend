@@ -1,4 +1,4 @@
-import { memo, useRef, useState, type MouseEvent } from 'react';
+import { memo, useRef, useState, type FC, type MouseEvent } from 'react';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 
 import MemoisedImage from '@components/MemoisedImage';
@@ -10,7 +10,7 @@ import { combineClassnames } from '@utils';
 
 import Modal from '.';
 
-const ImageModal = ({ image }: { image: ChatImage }) => {
+const ImageModal: FC<ChatImage> = (image) => {
   const { filename, originalUrl, aspectRatio } = image;
   const { modalProps } = useAppSelector(modalManager);
 
@@ -80,4 +80,4 @@ const ImageModal = ({ image }: { image: ChatImage }) => {
   );
 };
 
-export default memo(ImageModal);
+export default ImageModal;

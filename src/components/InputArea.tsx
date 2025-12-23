@@ -99,8 +99,10 @@ const InputArea = () => {
 
     const previewImages = await Promise.all(imagePromises);
 
+    const optimisticId = Date.now().toString();
+
     const userMessage: Message = {
-      messageId: 'optimisticId',
+      messageId: optimisticId,
       role: MessageRole.USER,
       text: query,
       images: previewImages,
@@ -134,10 +136,12 @@ const InputArea = () => {
 
     const fileArray = Array.from(files);
     setSelectedFiles((prev) => [...prev, ...fileArray]);
+    inputRef.current?.focus();
   };
 
   const removeFile = (index: number) => {
     setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
+    inputRef.current?.focus();
   };
 
   const renderTextArea = useCallback(() => {

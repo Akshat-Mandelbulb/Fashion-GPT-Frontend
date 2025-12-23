@@ -11,15 +11,24 @@ import type {
   ResponseChat,
   PaginatedRequest,
   ResponseListCollections,
-  RequestCreateCollection,
   RequestManageCollectionImage,
   ResponseListImages,
+  RequestCreateCollection,
 } from '@ts/api';
+import type { MoodboardRequest, MoodboardResponse } from '@ts/Moodboard';
 
 import { _delete, _get, _post } from './instanceMethods';
 import type { ChatImage, Collection, Conversation } from '@ts/Chat';
 
-const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL } = API_URLS;
+const { CONVERSATIONS_URL, IMAGES_URL, COLLECTION_URL, MOODBOARD_URL } =
+  API_URLS;
+
+export const apiGenerateMoodboard = async (
+  body: MoodboardRequest,
+  config?: AxiosRequestConfig,
+) => {
+  return await _post<MoodboardResponse>(MOODBOARD_URL.GENERATE, body, config);
+};
 
 export const apiCreateConversation = async (
   body: RequestCreateConversation,
@@ -144,7 +153,10 @@ export const apiCreateCollection = async (
   body: RequestCreateCollection,
   config?: AxiosRequestConfig,
 ) => {
-  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, config);
+  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, {
+    ...config,
+    headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
+  });
 };
 
 export const apiManageImageInCollection = async (
@@ -158,7 +170,10 @@ export const apiImageCollectionIds = async (
   imageId: string,
   config?: AxiosRequestConfig,
 ) => {
-  return await _get<void>(COLLECTION_URL.IMAGE_COLLECTION_IDS(imageId), config);
+  return await _get<string[]>(
+    COLLECTION_URL.IMAGE_COLLECTION_IDS(imageId),
+    config,
+  );
 };
 
 export const apiCollectionImages = async (

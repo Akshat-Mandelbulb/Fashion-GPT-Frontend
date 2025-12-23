@@ -17,7 +17,6 @@ const FashionLoader = ({
   return (
     <div
       {...props}
-      style={{ height: 100 }}
       className={combineClassnames('fashion-loader', className)}
     >
       {icon}
