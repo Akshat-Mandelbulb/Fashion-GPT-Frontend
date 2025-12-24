@@ -3,13 +3,13 @@ import { FaUserTie } from 'react-icons/fa6';
 
 import { LABELS } from '@constants/labels';
 import { combineClassnames } from '@utils';
+import FashionAnalysisLoader from '@components/FashionAnalysisLoader';
 
 const { APP_NAME, YOU } = LABELS;
 
 interface ShimmerBubbleProps {
   user?: boolean;
   className?: string;
-  messageLineClassNames?: string[];
 }
 
 interface ShimmerMessageHeaderProps {
@@ -56,7 +56,6 @@ const ShimmerMessageHeader = ({ user: isUser }: ShimmerMessageHeaderProps) => {
 const ShimmerBubble = ({
   user: isUser,
   className = '',
-  messageLineClassNames = ['w-[95%]', 'w-[95%]', 'w-[60%]'],
 }: ShimmerBubbleProps) => {
   return (
     <div
@@ -73,16 +72,7 @@ const ShimmerBubble = ({
           className,
         )}
       >
-        {messageLineClassNames.map((className, index) => (
-          <div
-            key={index}
-            className={combineClassnames(
-              'h-4.5 rounded-full',
-              'skeleton-shimmer-dark',
-              className,
-            )}
-          />
-        ))}
+        <FashionAnalysisLoader />
       </div>
     </div>
   );
