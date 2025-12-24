@@ -7,16 +7,19 @@ export const combineClassnames = (...classes: ClassValue[]) => {
 };
 
 export const convertEpochToHHMM = (epochSeconds: number) => {
-  const epochMilliseconds = epochSeconds * 1000;
-  const dateObject = new Date(epochMilliseconds);
+  const dateObject = new Date(epochSeconds);
 
-  const hours = dateObject.getHours();
+  let hours = dateObject.getHours();
   const minutes = dateObject.getMinutes();
+
+  const period = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  hours = hours ? hours : 12;
 
   const formattedHours = hours < 10 ? '0' + hours : hours;
   const formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
 
-  return `${formattedHours}:${formattedMinutes}`;
+  return `${formattedHours}:${formattedMinutes} ${period}`;
 };
 
 export const getDisplayDate = (time: number) => {
