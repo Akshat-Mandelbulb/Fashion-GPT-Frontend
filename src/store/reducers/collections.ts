@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { ChatImage, Collection } from '@ts/Chat';
+import type { Collection } from '@ts/Chat';
 
 interface CollectionState {
   newCollections: Collection[];

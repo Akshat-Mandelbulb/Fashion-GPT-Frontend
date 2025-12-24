@@ -1,4 +1,4 @@
-import { memo, useRef, useState, type FC, type MouseEvent } from 'react';
+import { useRef, useState, type FC, type MouseEvent } from 'react';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
 
 import MemoisedImage from '@components/MemoisedImage';
