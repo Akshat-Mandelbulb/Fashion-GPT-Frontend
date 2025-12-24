@@ -150,6 +150,11 @@ const Chat = () => {
               View Moodboard
             </button>
           )}
+          {messageList.length === 0 && (
+            <div className='bg-sidebar absolute right-0 -bottom-1 left-0 h-1 w-full overflow-hidden'>
+              <div className='animate-indeterminate bg-brand origin-left-right h-full w-full' />
+            </div>
+          )}
         </header>
       )}
       <div

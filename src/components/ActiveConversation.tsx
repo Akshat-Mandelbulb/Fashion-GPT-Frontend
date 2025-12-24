@@ -3,7 +3,6 @@ import { memo, useMemo, type RefObject, type UIEventHandler } from 'react';
 import type { Message, MessageSection } from '@ts/Chat';
 import { getDisplayDate } from '@utils';
 
-import LoadingChatWindow from './skeletons/LoadingChatWindow';
 import MessageSections from './MessageSections';
 import Scrollbar from './Scrollbar';
 
@@ -20,8 +19,6 @@ const ActiveConversation = ({
   messages = [],
   onScroll,
 }: ActiveConversationProps) => {
-  const hasMessages = messages.length !== 0;
-
   const messageSections = useMemo(() => {
     return Object.entries(
       messages.reduce<Record<string, Message[]>>((sections, message) => {
@@ -48,11 +45,7 @@ const ActiveConversation = ({
         style={{ paddingBottom: bottomPadding }}
         onScroll={onScroll}
       >
-        {hasMessages ? (
-          <MessageSections messageSections={messageSections} />
-        ) : (
-          <LoadingChatWindow />
-        )}
+        <MessageSections messageSections={messageSections} />
         <Scrollbar />
       </ul>
     </>
