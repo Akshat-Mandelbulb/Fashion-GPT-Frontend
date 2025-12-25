@@ -11,8 +11,6 @@ import CollectionDetail from '@pages/collectionDetails';
 const App = () => {
   const queryClient = new QueryClient();
 
-  console.log('Backend URL:', import.meta.env.VITE_BACKEND_URL);
-
   return (
     <QueryClientProvider client={queryClient}>
       <div className='flex h-screen w-screen flex-row'>
