@@ -73,6 +73,7 @@ const InputArea = () => {
       return new Promise<Partial<ChatImage>>((resolve) => {
         const img = new Image();
         const objectUrl = URL.createObjectURL(file);
+        const imageId = file.name + index.toString() + Date.now().toString();
 
         img.onload = () => {
           const aspectRatio = img.width / img.height;
@@ -80,7 +81,7 @@ const InputArea = () => {
           resolve({
             filename: file.name,
             originalUrl: objectUrl,
-            imageId: index.toString(),
+            imageId: imageId,
             aspectRatio: aspectRatio,
             isLocal: true,
           });
@@ -90,7 +91,7 @@ const InputArea = () => {
           resolve({
             filename: file.name,
             originalUrl: objectUrl,
-            imageId: index.toString(),
+            imageId: imageId,
           });
         };
 

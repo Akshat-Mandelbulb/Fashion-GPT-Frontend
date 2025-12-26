@@ -6,17 +6,16 @@ import type { ChatImage } from '@ts/Chat';
 
 interface MessageImages {
   images: ChatImage[];
-  dark?: boolean;
 }
 
-const MessageImages = ({ images, dark }: MessageImages) => {
+const MessageImages = ({ images }: MessageImages) => {
   return (
     <div className='mt-2 flex flex-wrap gap-3'>
       {images?.map((image) => {
         const { imageId, aspectRatio, originalUrl } = image;
         const url = new URL(originalUrl);
 
-        if (url.origin === window.origin) {
+        if (url.origin.startsWith('blob:')) {
           return (
             <EnhancedImage
               key={imageId}
@@ -24,8 +23,6 @@ const MessageImages = ({ images, dark }: MessageImages) => {
               src={originalUrl}
               aspectRatio={aspectRatio}
               className='h-48 w-fit overflow-hidden rounded-lg object-contain'
-              loading='lazy'
-              dark={dark}
             />
           );
         }
@@ -36,8 +33,6 @@ const MessageImages = ({ images, dark }: MessageImages) => {
             image={image}
             aspectRatio={aspectRatio}
             className='h-48 w-fit overflow-hidden rounded-lg object-contain'
-            loading='lazy'
-            dark={dark}
           />
         );
       })}
