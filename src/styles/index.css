@@ -25,8 +25,44 @@
 
   /* Overlay Color */
   --color-overlay: #00000050;
+
+  /* 📱 Breakpoints - Starting with xs as default */
+  --breakpoint-xs: 30rem; /* 480px - Extra small devices */
+  --breakpoint-sm: 40rem; /* 640px - Small devices */
+  --breakpoint-md: 48rem; /* 768px - Medium devices */
+  --breakpoint-lg: 64rem; /* 1024px - Large devices */
+  --breakpoint-xl: 80rem; /* 1280px - Extra large devices */
+  --breakpoint-2xl: 96rem; /* 1536px - 2X large devices */
 }
 
 body {
   @apply bg-canvas min-h-screen min-w-screen;
+}
+
+h1 {
+  font-size: clamp(2rem, 0.58rem + 3.77vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 0.69rem + 2.83vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 0.79rem + 1.89vw, 2rem);
+}
+
+h4 {
+  font-size: clamp(1.25rem, 0.54rem + 1.89vw, 1.75rem);
+}
+
+h5 {
+  font-size: clamp(1.13rem, 0.59rem + 1.42vw, 1.5rem);
+}
+
+h6 {
+  font-size: clamp(1rem, 0.65rem + 0.94vw, 1.25rem);
+}
+
+p {
+  font-size: clamp(0.69rem, 0.55rem + 0.71vw, 1rem);
 }
