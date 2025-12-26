@@ -23,7 +23,7 @@ import { combineClassnames } from '@utils';
 
 import ActiveConversation from '../components/ActiveConversation';
 import EmptyChatWindow from '../components/EmptyChatWindow';
-import InputArea from '../components/InputArea';
+import InputArea from '../components/inputArea';
 
 const Chat = () => {
   const navigate = useNavigate();
