@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { IoMdAdd } from 'react-icons/io';
 
 import { LABELS } from '@constants/labels';
@@ -11,11 +11,16 @@ import { QUERY_KEYS } from '@constants/query';
 const { NEW_CHAT } = LABELS;
 
 const NewChatButton = () => {
-  const queryClient = useQueryClient();
-  const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const queryClient = useQueryClient();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const disabledButton = pathname === ROUTES.CHAT;
 
   const handleClick = () => {
+    if (disabledButton) return;
+
     navigate(ROUTES.CHAT);
     queryClient.invalidateQueries({
       queryKey: QUERY_KEYS.conversationsList,
@@ -29,6 +34,7 @@ const NewChatButton = () => {
     <button
       className='border-brand text-ink hover:bg-brand flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border p-3 text-sm transition-all duration-300 hover:text-white'
       onClick={handleClick}
+      disabled={disabledButton}
     >
       <IoMdAdd className='h-4 w-4' />
       <span>{NEW_CHAT}</span>

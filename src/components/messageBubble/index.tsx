@@ -70,10 +70,7 @@ const MessageBubble = ({
         )}
       </div>
       {showImages && !isAssistant && (
-        <MessageImages
-          images={images as ChatImage[]}
-          dark
-        />
+        <MessageImages images={images as ChatImage[]} />
       )}
     </div>
   );

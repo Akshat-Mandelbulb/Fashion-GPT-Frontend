@@ -17,13 +17,14 @@ import { useAppDispatch, useAppSelector } from '@store';
 import {
   messageState,
   setCurrentConversationId,
+  setNewMessageLoading,
 } from '@store/reducers/messages';
 import type { Message } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
 import ActiveConversation from '../components/ActiveConversation';
 import EmptyChatWindow from '../components/EmptyChatWindow';
-import InputArea from '../components/InputArea';
+import InputArea from '../components/inputArea';
 
 const Chat = () => {
   const navigate = useNavigate();
@@ -74,6 +75,9 @@ const Chat = () => {
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
+    return () => {
+      dispatch(setNewMessageLoading(false));
+    };
   }, [conversationId]);
 
   useEffect(() => {
