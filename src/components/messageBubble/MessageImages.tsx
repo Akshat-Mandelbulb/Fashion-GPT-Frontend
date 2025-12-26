@@ -12,10 +12,9 @@ const MessageImages = ({ images }: MessageImages) => {
   return (
     <div className='mt-2 flex flex-wrap gap-3'>
       {images?.map((image) => {
-        const { imageId, aspectRatio, originalUrl } = image;
-        const url = new URL(originalUrl);
+        const { imageId, aspectRatio, originalUrl, isLocal } = image;
 
-        if (url.origin.startsWith('blob:')) {
+        if (isLocal) {
           return (
             <EnhancedImage
               key={imageId}

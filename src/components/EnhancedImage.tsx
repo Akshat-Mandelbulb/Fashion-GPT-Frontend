@@ -48,8 +48,6 @@ const EnhancedImage = ({
   );
 
   const handleClick = useCallback(() => {
-    if (!src) return;
-
     Modal.open({
       openModalType: MODAL_TYPES.IMAGE_MODAL,
       classNames: {

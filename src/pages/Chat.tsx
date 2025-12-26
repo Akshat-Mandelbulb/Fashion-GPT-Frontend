@@ -17,6 +17,7 @@ import { useAppDispatch, useAppSelector } from '@store';
 import {
   messageState,
   setCurrentConversationId,
+  setNewMessageLoading,
 } from '@store/reducers/messages';
 import type { Message } from '@ts/Chat';
 import { combineClassnames } from '@utils';
@@ -74,6 +75,9 @@ const Chat = () => {
 
   useEffect(() => {
     dispatch(setCurrentConversationId(conversationId));
+    return () => {
+      dispatch(setNewMessageLoading(false));
+    };
   }, [conversationId]);
 
   useEffect(() => {
