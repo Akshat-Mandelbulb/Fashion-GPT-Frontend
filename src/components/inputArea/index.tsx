@@ -22,8 +22,9 @@ import {
 } from '@store/reducers/messages';
 import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
-import AnimatedPlaceholder from './AnimatedPlaceholder';
-import MemoisedImage from './MemoisedImage';
+import AnimatedPlaceholder from '../AnimatedPlaceholder';
+import MemoisedImage from '../MemoisedImage';
+import InputImages from './InputImages';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
 
@@ -72,6 +73,7 @@ const InputArea = () => {
       return new Promise<Partial<ChatImage>>((resolve) => {
         const img = new Image();
         const objectUrl = URL.createObjectURL(file);
+        const imageId = file.name + index.toString() + Date.now().toString();
 
         img.onload = () => {
           const aspectRatio = img.width / img.height;
@@ -79,7 +81,7 @@ const InputArea = () => {
           resolve({
             filename: file.name,
             originalUrl: objectUrl,
-            imageId: index.toString(),
+            imageId: imageId,
             aspectRatio: aspectRatio,
             isLocal: true,
           });
@@ -89,7 +91,7 @@ const InputArea = () => {
           resolve({
             filename: file.name,
             originalUrl: objectUrl,
-            imageId: index.toString(),
+            imageId: imageId,
           });
         };
 
@@ -139,10 +141,10 @@ const InputArea = () => {
     inputRef.current?.focus();
   };
 
-  const removeFile = (index: number) => {
+  const removeFile = useCallback((index: number) => {
     setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
     inputRef.current?.focus();
-  };
+  }, []);
 
   const renderTextArea = useCallback(() => {
     return (
@@ -169,30 +171,11 @@ const InputArea = () => {
   return (
     <div className='border-surface-hover bg-canvas border-t p-6'>
       <div className='border-surface-hover mx-auto flex max-w-[1000px] flex-col gap-2 rounded-xl border bg-white px-3 py-2.5 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
-        {/* File Previews inside Input */}
         {hasFiles && (
-          <>
-            <div className='flex gap-2 overflow-x-auto px-1 py-1'>
-              {selectedFiles.map((file, i) => (
-                <div
-                  key={i}
-                  className='group border-surface-hover relative h-16 w-16 shrink-0 overflow-hidden rounded-md border'
-                >
-                  <MemoisedImage
-                    src={URL.createObjectURL(file)}
-                    alt='preview'
-                    className='h-full w-full object-cover'
-                  />
-                  <button
-                    onClick={() => removeFile(i)}
-                    className='bg-ink/80 hover:bg-ink absolute top-1 right-1 rounded-full p-0.5 text-white'
-                  >
-                    <IoMdClose />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </>
+          <InputImages
+            removeFile={removeFile}
+            selectedFiles={selectedFiles}
+          />
         )}
         {inputSeparated && (
           <div className='relative flex flex-1'>{renderTextArea()}</div>

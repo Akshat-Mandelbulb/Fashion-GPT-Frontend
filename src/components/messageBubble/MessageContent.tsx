@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Markdown from 'react-markdown';
 
 interface MessageContentProps {
@@ -31,4 +32,4 @@ const MessageContent = ({ text = '' }: MessageContentProps) => (
   </Markdown>
 );
 
-export default MessageContent;
+export default memo(MessageContent);

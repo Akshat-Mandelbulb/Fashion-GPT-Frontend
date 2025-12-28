@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { FaUserTie } from 'react-icons/fa6';
 
 import { LABELS } from '@constants/labels';
@@ -12,10 +12,11 @@ interface MessageHeaderProps {
 }
 
 const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
+  const time = useMemo(() => convertEpochToHHMM(createdAt), [createdAt]);
   return (
     <div
       className={combineClassnames(
-        'transfrom flex items-center gap-2',
+        'flex items-center gap-2',
         isAssistant ? 'flex-row' : 'flex-row-reverse',
       )}
     >
@@ -47,7 +48,7 @@ const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
             'text-[10px] font-medium tracking-wider text-gray-500 uppercase'
           }
         >
-          {convertEpochToHHMM(createdAt)}
+          {time}
         </p>
       </div>
     </div>

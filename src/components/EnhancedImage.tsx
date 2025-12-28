@@ -1,10 +1,10 @@
 import React, {
   memo,
+  useCallback,
   useRef,
   useState,
-  type DetailedHTMLProps,
-  type ImgHTMLAttributes,
   type MouseEvent,
+  type SyntheticEvent,
 } from 'react';
 import { MdOutlineAddToPhotos } from 'react-icons/md';
 
@@ -15,22 +15,20 @@ import { combineClassnames } from '@utils';
 import Modal from './modal';
 import MemoisedImage from './MemoisedImage';
 
-export interface EnhancedImageProps extends DetailedHTMLProps<
-  ImgHTMLAttributes<HTMLImageElement>,
-  HTMLImageElement
-> {
+export interface EnhancedImageProps {
   image: ChatImage;
+  src?: string;
+  className?: string;
+  onLoad?: (e: SyntheticEvent<HTMLImageElement, Event>) => void;
   buttonClassName?: string;
   loadingButtonClassName?: (loading?: boolean) => string;
   aspectRatio?: number;
-  dark?: boolean;
 }
 
 const EnhancedImage = ({
   src,
   image,
   aspectRatio,
-  dark,
   buttonClassName,
   loadingButtonClassName,
   onLoad,
@@ -41,14 +39,15 @@ const EnhancedImage = ({
 
   const isLocalImage = image.isLocal;
 
-  const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    setIsLoaded(true);
-    if (onLoad) onLoad(e);
-  };
+  const handleLoad = useCallback(
+    (e: SyntheticEvent<HTMLImageElement, Event>) => {
+      setIsLoaded(true);
+      if (onLoad) onLoad(e);
+    },
+    [onLoad],
+  );
 
-  const handleClick = () => {
-    if (!src) return;
-
+  const handleClick = useCallback(() => {
     Modal.open({
       openModalType: MODAL_TYPES.IMAGE_MODAL,
       classNames: {
@@ -57,15 +56,18 @@ const EnhancedImage = ({
       },
       childrenProps: image,
     });
-  };
+  }, [image]);
 
-  const handleAddToCollection = (e: MouseEvent) => {
-    e.stopPropagation();
-    Modal.open({
-      openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
-      childrenProps: { image },
-    });
-  };
+  const handleAddToCollection = useCallback(
+    (e: MouseEvent) => {
+      e.stopPropagation();
+      Modal.open({
+        openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
+        childrenProps: { image },
+      });
+    },
+    [image],
+  );
 
   return (
     <button

@@ -49,7 +49,7 @@ export interface Message {
 
 export interface MessageSection {
   displayTime: string;
-  messages: Message[];
+  messages: (Message | ErrorMessage)[];
 }
 
 export interface Collection {
@@ -61,4 +61,14 @@ export interface Collection {
   coverImageId?: string;
   description: string;
   imageCount: number;
+}
+
+export interface ErrorMessage {
+  message: string;
+  isNetworkError?: boolean;
+  retryPayload?: any;
+  code?: string;
+  role?: MessageRole;
+  messageId?: string;
+  createdAt?: number;
 }
