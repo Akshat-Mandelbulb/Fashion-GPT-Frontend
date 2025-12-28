@@ -1,10 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { Conversation, Message } from '@ts/Chat';
+import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
 
 interface MessageState {
   newConversations: Conversation[];
-  newMessages: Message[];
+  newMessages: (Message | ErrorMessage)[];
   newConversationLoading?: boolean;
   newMessageLoading?: Partial<Message>;
   currentConversationId?: string;
@@ -43,7 +43,10 @@ const messageSlice = createSlice({
     resetNewConversations: (state) => {
       state.newConversations = [];
     },
-    setAddNewMessage: (state, { payload }: PayloadAction<Message[]>) => {
+    setAddNewMessage: (
+      state,
+      { payload }: PayloadAction<(Message | ErrorMessage)[]>,
+    ) => {
       state.newMessages = [...state.newMessages, ...payload];
     },
     setRemoveLastMessage: (state) => {

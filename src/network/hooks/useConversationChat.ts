@@ -49,17 +49,22 @@ const useConversationChat = () => {
     }
   };
 
-  const onError = () => {
+  const onError = (error: any, variables: MutationVariables) => {
     dispatch(setNewConversationLoading(false));
     dispatch(setNewMessageLoading(false));
+
+    const isNetworkError = error.code === 'ERR_NETWORK' || !navigator.onLine;
+
     dispatch(
       setAddNewMessage([
         {
-          conversationId: '',
+          message: isNetworkError ? 'Network Error' : 'Something went wrong',
+          isNetworkError,
+          retryPayload: variables,
           createdAt: Date.now(),
-          messageId: '',
           role: MessageRole.ASSISTANT,
-          error: true,
+          code: error.code,
+          messageId: `error-${Date.now()}`,
         },
       ]),
     );
