@@ -1,7 +1,12 @@
 import { memo } from 'react';
+import { AiOutlineDelete } from 'react-icons/ai';
+import { useNavigate } from 'react-router-dom';
 
 import Modal from '@components/modal';
+import Dialog from '@components/modal/Dialog';
 import { MODAL_TYPES } from '@constants/modals';
+import { ROUTES } from '@constants/routes';
+import useDeleteCollection from '@network/hooks/useDeleteCollection';
 import type { Collection } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
@@ -19,50 +24,110 @@ const CollectionDetailsHeader = ({
   const { coverImageId, imageCount, name, description, collectionId } =
     collection ?? {};
 
+  const navigate = useNavigate();
+  const { mutateAsync } = useDeleteCollection();
+
+  const handleDelete = async () => {
+    if (!collectionId) return;
+
+    try {
+      await mutateAsync(collectionId);
+      navigate(ROUTES.COLLECTIONS, { replace: true });
+    } catch (error) {
+      console.error(`Error deleting collection: ${error}`);
+    } finally {
+      Dialog.close();
+    }
+  };
+
+  const handleDeleteCollection = () => {
+    Dialog.open({
+      title: 'Delete Collection',
+      label: 'Are you sure you want to delete this collection?',
+      cancelLabel: 'Cancel',
+      confirmLabel: 'Delete',
+      onCancel: () => Dialog.close(),
+      onConfirm: () => handleDelete(),
+      classNames: {
+        confirm: 'bg-red-600 text-white hover:bg-red-700 hover:shadow-lg',
+      },
+    });
+  };
+
   const showMoodboardButton = imageCount && imageCount > 0;
 
   return (
     <header
       className={
-        'relative flex h-72 w-full flex-row items-end justify-start gap-5 p-12 pr-40 shadow-xs'
+        'relative flex h-80 w-full flex-row items-end justify-start gap-8 overflow-hidden p-10 shadow-md'
       }
     >
-      <div className='absolute inset-0 z-0 blur-xs'>
+      <div className='absolute inset-0 z-0'>
+        <div className='absolute inset-0 scale-105 transform blur-xl'>
+          <CollectionCoverImage
+            loading={isLoading}
+            coverImageId={coverImageId}
+            buttonClassName={(loading) => (loading ? 'bg-ink' : '')}
+          />
+        </div>
+        <div className='absolute inset-0 bg-black/50 backdrop-blur-sm' />
+        <div className='absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent' />
+      </div>
+
+      <div className='relative h-56 w-56 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-transform hover:scale-[1.02]'>
         <CollectionCoverImage
           loading={isLoading}
           coverImageId={coverImageId}
-          buttonClassName={(loading) => (loading ? 'bg-ink' : '')}
-        />
-        <div className='absolute inset-0 z-0 bg-black/60' />
-      </div>
-      <div className='relative h-48 w-48 overflow-hidden rounded-lg border border-gray-200'>
-        <CollectionCoverImage
-          loading={isLoading}
-          coverImageId={coverImageId}
         />
       </div>
-      <div className='relative flex h-full min-w-0 flex-1 flex-col items-start justify-end'>
-        <p className='text-gray-300'>{imageCount} images</p>
-        <h2 className='text-4xl font-bold text-white'>{name}</h2>
-        <p className='w-full wrap-break-word text-gray-300'>{description}</p>
-        <button
-          onClick={() => {
-            if (!collectionId) return;
-            Modal.open({
-              openModalType: MODAL_TYPES.MOODBOARD_MODAL,
-              childrenProps: {
-                referenceId: collectionId,
-                referenceType: 'COLLECTION',
-              },
-            });
-          }}
-          className={combineClassnames(
-            'mt-4 rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md',
-            showMoodboardButton ? 'flex' : 'hidden',
-          )}
-        >
-          Generate Moodboard
-        </button>
+
+      <div className='relative flex h-full min-w-0 flex-1 flex-col justify-between py-2'>
+        <div className='flex w-full flex-row justify-end'>
+          <button
+            onClick={handleDeleteCollection}
+            className='group flex items-center justify-center rounded-full bg-white/10 p-3 text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-red-500/90 hover:shadow-lg active:scale-95'
+            aria-label='Delete Collection'
+          >
+            <AiOutlineDelete className='text-xl' />
+          </button>
+        </div>
+
+        <div className='flex w-full flex-col items-start gap-2'>
+          <span className='text-brand text-xs font-bold tracking-widest uppercase'>
+            {imageCount} {imageCount === 1 ? 'Image' : 'Images'}
+          </span>
+
+          <div className='flex w-full flex-row items-end justify-between gap-6'>
+            <div className='flex flex-1 flex-col gap-2'>
+              <h2 className='font-playfair text-5xl font-bold tracking-wide text-white shadow-black/50 drop-shadow-lg'>
+                {name}
+              </h2>
+              <p className='line-clamp-2 max-w-2xl text-lg leading-relaxed font-light text-white/90'>
+                {description}
+              </p>
+            </div>
+
+            <button
+              onClick={() => {
+                if (!collectionId) return;
+                Modal.open({
+                  openModalType: MODAL_TYPES.MOODBOARD_MODAL,
+                  childrenProps: {
+                    referenceId: collectionId,
+                    referenceType: 'COLLECTION',
+                  },
+                });
+              }}
+              className={combineClassnames(
+                'group hover:shadow-brand/30 relative mb-1 shrink-0 overflow-hidden rounded-full bg-linear-to-r from-[#D4A88C] to-[#C49779] px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5',
+                showMoodboardButton ? 'flex' : 'hidden',
+              )}
+            >
+              <span className='relative z-10'>Generate Moodboard</span>
+              <div className='absolute inset-0 z-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0' />
+            </button>
+          </div>
+        </div>
       </div>
     </header>
   );

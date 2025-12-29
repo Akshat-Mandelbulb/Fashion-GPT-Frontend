@@ -186,3 +186,9 @@ export const apiCollectionImages = async (
     params,
   });
 };
+export const apiDeleteCollection = (
+  collectionId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return _delete(COLLECTION_URL.DETAILS(collectionId), config);
+};
