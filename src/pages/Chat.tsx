@@ -57,7 +57,10 @@ const Chat = () => {
   }, [messages, newMessages, newMessageLoading]);
 
   const optimisticMessageIndex = useMemo(
-    () => messageList.findIndex(({ isOptimistic }) => !!isOptimistic),
+    () =>
+      (messageList as Message[]).findIndex(
+        ({ isOptimistic }) => !!isOptimistic,
+      ),
     [messageList],
   );
 
