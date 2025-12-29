@@ -7,6 +7,7 @@ import {
   messageState,
   setAddNewConversation,
   setAddNewMessage,
+  setCurrentConversationId,
   setNewConversationLoading,
   setNewMessageLoading,
   setRemoveLastMessage,
@@ -28,7 +29,11 @@ const useConversationChat = () => {
     if (newConversation) dispatch(setAddNewConversation(newConversation));
     dispatch(setNewConversationLoading(false));
 
-    if (currentConversationId === user.conversationId) {
+    if (
+      !currentConversationId ||
+      currentConversationId === user.conversationId
+    ) {
+      dispatch(setCurrentConversationId(user.conversationId));
       dispatch(setRemoveLastMessage());
       dispatch(setAddNewMessage([user, assistant]));
       dispatch(setNewMessageLoading(false));

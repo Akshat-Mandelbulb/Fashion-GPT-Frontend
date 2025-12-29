@@ -56,7 +56,7 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const { data: collectionIds, isLoading } = useCollectionImage(image.imageId);
-  const { collections } = useCollectionList(false);
+  const { collections } = useCollectionList();
   const { mutate: manageImage } = useManageCollectionImage();
 
   useEffect(() => {
