@@ -66,7 +66,7 @@ const Chat = () => {
   const showEmptyChatWindow =
     !conversationId && !currentConversationId && messageList.length === 0;
 
-  const showMoodboardButton =
+  const showActionButtons =
     !!currentConversationId && (messages.length > 0 || newMessages.length > 1);
 
   useEffect(() => {
@@ -136,7 +136,7 @@ const Chat = () => {
           currentConversationId={currentConversationId}
           messageList={messageList}
           conversation={conversation}
-          showMoodboardButton={showMoodboardButton}
+          showActionButtons={showActionButtons}
         />
       )}
       <div
