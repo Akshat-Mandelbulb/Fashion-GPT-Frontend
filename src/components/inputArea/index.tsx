@@ -6,7 +6,6 @@ import {
   useState,
   type ChangeEvent,
 } from 'react';
-import { IoMdClose } from 'react-icons/io';
 import { VscSend } from 'react-icons/vsc';
 
 import UploadImageIcon from '@assets/svg/UploadImageIcon';
@@ -23,7 +22,6 @@ import {
 import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
 import AnimatedPlaceholder from '../AnimatedPlaceholder';
-import MemoisedImage from '../MemoisedImage';
 import InputImages from './InputImages';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
