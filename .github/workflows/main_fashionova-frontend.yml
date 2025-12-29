@@ -54,4 +54,6 @@ jobs:
           app-name: 'fashionova-frontend'
           slot-name: 'Production'
           package: .
+
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_B70E8D7F42184BCDAB5322440F85A629 }}
+
