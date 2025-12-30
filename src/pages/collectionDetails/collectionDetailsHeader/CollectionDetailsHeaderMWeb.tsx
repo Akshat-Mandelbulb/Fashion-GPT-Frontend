@@ -25,7 +25,7 @@ const CollectionDetailsHeaderMWeb = ({
     collection ?? {};
 
   return (
-    <div className='flex w-full flex-col items-center justify-start gap-3 lg:hidden'>
+    <div className='flex h-fit w-full flex-col items-center justify-start gap-3 lg:hidden'>
       <div className='absolute inset-0 z-0'>
         <div className='absolute inset-0 scale-105 transform blur-xl'>
           <CollectionCoverImage

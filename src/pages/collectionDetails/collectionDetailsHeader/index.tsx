@@ -54,7 +54,9 @@ const CollectionDetailsHeader = ({
 
   return (
     <header
-      className={'relative flex w-full overflow-hidden p-6 shadow-md lg:p-10'}
+      className={
+        'relative flex h-fit w-full overflow-hidden p-6 shadow-md lg:p-10'
+      }
     >
       <CollectionDetailsHeaderWeb
         isLoading={isLoading}

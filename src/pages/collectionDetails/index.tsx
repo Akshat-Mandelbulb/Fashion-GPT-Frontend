@@ -44,7 +44,7 @@ const CollectionDetail = () => {
   }, []);
 
   return (
-    <div className='bg-canvas scrollbar-hidden relative flex h-full w-full flex-col overflow-y-auto'>
+    <div className='bg-canvas scrollbar-hidden relative flex h-fit min-h-dvh w-full flex-col'>
       <CollectionDetailsHeader
         isLoading={loadingCollection}
         collection={collection}
