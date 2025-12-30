@@ -21,7 +21,7 @@ const CollectionDetailsHeader = ({
   isLoading,
   collection,
 }: CollectionDetailsHeaderProps) => {
-  const { coverImageId, imageCount, name, description, collectionId } =
+  const { coverImage, imageCount, name, description, collectionId } =
     collection ?? {};
 
   const navigate = useNavigate();
@@ -59,14 +59,14 @@ const CollectionDetailsHeader = ({
   return (
     <header
       className={
-        'relative flex h-80 w-full flex-row items-end justify-start gap-8 overflow-hidden p-10 shadow-md'
+        'relative flex w-full flex-row items-end justify-start gap-8 overflow-hidden p-10 shadow-md'
       }
     >
       <div className='absolute inset-0 z-0'>
         <div className='absolute inset-0 scale-105 transform blur-xl'>
           <CollectionCoverImage
             loading={isLoading}
-            coverImageId={coverImageId}
+            coverImageId={coverImage?.imageId}
             buttonClassName={(loading) => (loading ? 'bg-ink' : '')}
           />
         </div>
@@ -77,11 +77,11 @@ const CollectionDetailsHeader = ({
       <div className='relative h-56 w-56 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-transform hover:scale-[1.02]'>
         <CollectionCoverImage
           loading={isLoading}
-          coverImageId={coverImageId}
+          coverImageId={coverImage?.imageId}
         />
       </div>
 
-      <div className='relative flex h-full min-w-0 flex-1 flex-col justify-between py-2'>
+      <div className='relative flex h-full min-w-0 flex-1 flex-col justify-between pb-2'>
         <div className='flex w-full flex-row justify-end'>
           <button
             onClick={handleDeleteCollection}

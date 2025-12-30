@@ -20,20 +20,20 @@ const CollectionCard = ({
   className,
   onClick,
 }: CollectionCardProps) => {
-  const { coverImageId, name, imageCount } = collection;
+  const { coverImage, name, imageCount } = collection;
 
-  const { image: sasImage } = useSasImage(coverImageId ?? '');
+  const { image: sasImage } = useSasImage(coverImage?.imageId ?? '');
   return (
     <button
       className={combineClassnames(
         'relative h-64 w-64 cursor-pointer overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl',
         className,
-        !coverImageId ? 'bg-gray-200' : 'bg-transparent',
+        !coverImage ? 'bg-gray-200' : 'bg-transparent',
       )}
       onClick={onClick}
     >
       <div className='absolute inset-0 flex items-center justify-center'>
-        {coverImageId ? (
+        {coverImage ? (
           <MemoisedImage
             src={sasImage?.originalUrl}
             className='h-full w-full object-cover'

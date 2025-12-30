@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { IoMdClose } from 'react-icons/io';
+import { useState, useRef, type FormEvent, type ChangeEvent } from 'react';
+import { IoMdClose, IoMdImage } from 'react-icons/io';
 
 import { useAppSelector } from '@store';
 import { modalManager } from '@store/reducers/modals';
@@ -14,13 +14,22 @@ const CreateCollectionModal = () => {
 
   const [name, setName] = useState('Favorites');
   const [description, setDescription] = useState('Favorites');
+  const [coverImage, setCoverImage] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { mutateAsync, isPending } = useCreateCollection();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    await mutateAsync({ name, description, userId: '' });
+    await mutateAsync({
+      name,
+      description,
+      userId: '',
+      coverImage: coverImage || undefined,
+    });
     Modal.close();
   };
 
@@ -68,6 +77,65 @@ const CreateCollectionModal = () => {
               className='border-line focus:border-brand focus:ring-brand/50 w-full rounded-lg border px-4 py-2.5 text-gray-700 placeholder-gray-400 transition-all focus:ring-2 focus:outline-none'
               required
             />
+          </div>
+
+          <div className='space-y-1.5'>
+            <span className='block text-sm font-medium text-gray-700'>
+              Cover Image
+            </span>
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              className='border-line hover:border-brand/50 group flex h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-2 transition-all'
+            >
+              {previewUrl ? (
+                <div className='relative h-32 w-full overflow-hidden rounded-md px-4'>
+                  <img
+                    src={previewUrl}
+                    alt='Preview'
+                    className='h-full w-full object-contain'
+                  />
+                  <button
+                    type='button'
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCoverImage(null);
+                      setPreviewUrl(null);
+                      if (fileInputRef.current) fileInputRef.current.value = '';
+                    }}
+                    className='bg-canvas/80 text-brand absolute top-0 right-0 cursor-pointer rounded-full p-1 shadow-sm backdrop-blur-sm transition-colors hover:bg-white hover:text-red-500'
+                  >
+                    <IoMdClose size={16} />
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className='bg-brand/10 text-brand rounded-full p-3 transition-transform group-hover:scale-110'>
+                    <IoMdImage size={24} />
+                  </div>
+                  <div className='text-center'>
+                    <p className='text-sm font-medium text-gray-700 group-hover:text-gray-900'>
+                      Click to upload cover image
+                    </p>
+                    <p className='text-xs text-gray-500'>
+                      SVG, PNG, JPG or GIF (max. 2MB)
+                    </p>
+                  </div>
+                </>
+              )}
+              <input
+                ref={fileInputRef}
+                type='file'
+                accept='image/*'
+                className='hidden'
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    setCoverImage(file);
+                    setPreviewUrl(URL.createObjectURL(file));
+                  }
+                }}
+              />
+            </div>
           </div>
 
           <div className='space-y-1.5'>
