@@ -103,8 +103,9 @@ const Collections = () => {
         </Activity>
         <Activity mode={isEmptyList ? 'hidden' : 'visible'}>
           <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(256px,1fr))] place-items-center content-start gap-5 px-6 pt-5 pb-6'>
-            {collectionsList.map((data) => {
-              if (typeof data === 'boolean') return <CollectionCardSkeleton />;
+            {collectionsList.map((data, index) => {
+              if (typeof data === 'boolean')
+                return <CollectionCardSkeleton key={index} />;
 
               const { collectionId } = data;
 

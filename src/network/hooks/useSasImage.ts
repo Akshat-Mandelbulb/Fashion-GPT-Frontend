@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import { QUERY_KEYS } from '@constants/query';
@@ -7,63 +7,61 @@ import { apiGetImageById } from '@network/apiCalls';
 import type { StorageSasImages } from '@ts/storage';
 import type { ChatImage } from '@ts/Chat';
 
-const useSasImage = (imageId: string) => {
-  const [image, setImage] = useState<ChatImage | undefined>();
+const getStoredSasImage = (imageId?: string): ChatImage | undefined => {
+  if (!imageId) return undefined;
+  try {
+    const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
+    if (!stringSasImages) return undefined;
+    const sasImages: StorageSasImages = JSON.parse(stringSasImages);
+    const stored = sasImages[imageId];
+    if (
+      stored &&
+      typeof stored.expiry === 'number' &&
+      stored.expiry > Date.now()
+    ) {
+      return stored;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+};
 
-  const { data } = useQuery({
-    queryKey: QUERY_KEYS.getSasImage(imageId),
-    queryFn: () => apiGetImageById(imageId),
-    enabled: () => {
-      if (!imageId) return false;
-
-      const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
-      if (!stringSasImages) return true;
-
-      const sasImages: StorageSasImages = JSON.parse(stringSasImages);
-      const currentImage = sasImages[imageId];
-
-      if (!currentImage) return true;
-      if (
-        typeof currentImage.expiry === 'number' &&
-        currentImage.expiry < Date.now()
-      )
-        return true;
-
-      return false;
+const useSasImage = (chatImage?: ChatImage) => {
+  const { data: image } = useQuery({
+    queryKey: QUERY_KEYS.getSasImage(chatImage?.imageId),
+    queryFn: () => apiGetImageById(chatImage?.imageId || ''),
+    enabled: !!chatImage?.imageId,
+    initialData: () => getStoredSasImage(chatImage?.imageId),
+    staleTime: (query) => {
+      const data = query.state.data;
+      if (!data?.expiry) return 0;
+      return Math.max(0, data.expiry - Date.now());
     },
   });
 
   useEffect(() => {
-    if (data) {
-      setSasDataInStorage(data);
-    } else {
-      const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
-      if (!stringSasImages) return;
+    if (image?.imageId && image.expiry && image.expiry > Date.now()) {
+      const stored = getStoredSasImage(image.imageId);
+      if (stored?.expiry === image.expiry) return;
 
-      const sasImages: StorageSasImages = JSON.parse(stringSasImages);
-      const currentImage = sasImages[imageId];
-
-      if (!currentImage) return;
-      if (
-        typeof currentImage.expiry === 'number' &&
-        currentImage.expiry < Date.now()
-      )
-        return;
-
-      setImage(currentImage);
+      try {
+        const stringSasImages = localStorage.getItem(
+          STORAGE_KEYS.IMAGE_SAS_URLS,
+        );
+        const sasImages: StorageSasImages = stringSasImages
+          ? JSON.parse(stringSasImages)
+          : {};
+        sasImages[image.imageId] = image;
+        localStorage.setItem(
+          STORAGE_KEYS.IMAGE_SAS_URLS,
+          JSON.stringify(sasImages),
+        );
+      } catch (error) {
+        console.error('Failed to save SAS image:', error);
+      }
     }
-  }, [data, imageId]);
-
-  const setSasDataInStorage = (imageData: ChatImage) => {
-    setImage(imageData);
-    const stringSasImages = localStorage.getItem(STORAGE_KEYS.IMAGE_SAS_URLS);
-    const sasImages = stringSasImages ? JSON.parse(stringSasImages) : {};
-    sasImages[imageId] = imageData;
-    localStorage.setItem(
-      STORAGE_KEYS.IMAGE_SAS_URLS,
-      JSON.stringify(sasImages),
-    );
-  };
+  }, [image]);
 
   return { image };
 };

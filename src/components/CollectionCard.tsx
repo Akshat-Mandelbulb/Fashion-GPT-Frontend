@@ -22,7 +22,7 @@ const CollectionCard = ({
 }: CollectionCardProps) => {
   const { coverImage, name, imageCount } = collection;
 
-  const { image: sasImage } = useSasImage(coverImage?.imageId ?? '');
+  const { image: sasImage } = useSasImage(coverImage);
   return (
     <button
       className={combineClassnames(

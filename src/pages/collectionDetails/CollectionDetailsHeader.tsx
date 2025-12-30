@@ -66,7 +66,7 @@ const CollectionDetailsHeader = ({
         <div className='absolute inset-0 scale-105 transform blur-xl'>
           <CollectionCoverImage
             loading={isLoading}
-            coverImageId={coverImage?.imageId}
+            coverImage={coverImage}
             buttonClassName={(loading) => (loading ? 'bg-ink' : '')}
           />
         </div>
@@ -77,7 +77,7 @@ const CollectionDetailsHeader = ({
       <div className='relative h-56 w-56 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-transform hover:scale-[1.02]'>
         <CollectionCoverImage
           loading={isLoading}
-          coverImageId={coverImage?.imageId}
+          coverImage={coverImage}
         />
       </div>
 
