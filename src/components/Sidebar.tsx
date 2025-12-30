@@ -74,7 +74,7 @@ const Sidebar = () => {
       <aside
         ref={sidebarRef}
         className={combineClassnames(
-          'bg-sidebar fixed z-21 flex h-screen shrink-0 transform flex-row overflow-hidden border-0 transition-transform duration-300 md:relative md:w-72 md:translate-x-0 md:transform-none',
+          'bg-sidebar fixed z-21 flex h-dvh shrink-0 transform flex-row overflow-hidden border-0 transition-transform duration-300 md:relative md:w-72 md:translate-x-0 md:transform-none',
           showSidebar ? 'translate-x-0' : '-translate-x-full',
         )}
         style={{ width: sidebarWidth }}

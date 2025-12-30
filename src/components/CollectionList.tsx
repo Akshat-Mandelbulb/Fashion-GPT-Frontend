@@ -36,7 +36,7 @@ const Header = () => {
         onClick={handleClick}
       >
         <HiCollection size={18} />
-        <p className='text-ink'>View Collections</p>
+        <p className='text-ink text-sm sm:text-base'>View Collections</p>
       </button>
     </div>
   );

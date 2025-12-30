@@ -53,10 +53,12 @@ const CollectionTile = ({
         open={isActive}
         className={'h-5 w-5'}
       />
-      <p className={'text-ink flex-1 truncate text-left text-sm'}>{name}</p>
-      <span className='bg- text-ink bg-sidebar aspect-square w-5 rounded-full text-center text-sm'>
+      <p className={'text-ink flex-1 truncate text-left text-sm sm:text-base'}>
+        {name}
+      </p>
+      <p className='bg- text-ink bg-sidebar aspect-square w-5 rounded-full text-center text-xs sm:text-sm'>
         {numberOfImages}
-      </span>
+      </p>
     </button>
   );
 };

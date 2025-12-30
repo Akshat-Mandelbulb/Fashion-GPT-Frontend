@@ -22,10 +22,10 @@ const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
     >
       <div
         className={combineClassnames(
-          'flex max-h-fit min-h-12 min-w-12 items-center justify-center rounded-full p-2',
+          'flex h-9 max-h-fit w-9 items-center justify-center rounded-full p-2 sm:h-12 sm:w-12',
           isAssistant
-            ? 'bg-surface-hover/75 text-brand text-2xl'
-            : 'bg-brand-dark text-surface text-lg',
+            ? 'bg-surface-hover/75 text-brand text-lg sm:text-2xl'
+            : 'bg-brand-dark text-surface text-base sm:text-xl',
         )}
       >
         {isAssistant ? 'F' : <FaUserTie />}
@@ -38,14 +38,14 @@ const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
       >
         <p
           className={combineClassnames(
-            'text-brand text-sm font-semibold tracking-wider uppercase',
+            'text-brand text-xs font-semibold tracking-wider uppercase sm:text-sm',
           )}
         >
           {isAssistant ? APP_NAME : YOU}
         </p>
         <p
           className={
-            'text-[10px] font-medium tracking-wider text-gray-500 uppercase'
+            'text-[8px] font-medium tracking-wider text-gray-500 uppercase sm:text-[10px]'
           }
         >
           {time}

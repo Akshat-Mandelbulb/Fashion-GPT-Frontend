@@ -45,25 +45,21 @@ const ChatHistoryCard = ({
     >
       <p
         className={combineClassnames(
-          'mb-1 w-full truncate text-left text-sm',
+          'mb-1 w-full truncate text-left text-sm sm:text-base',
           isActive ? 'text-white' : 'text-ink',
         )}
       >
         {title}
       </p>
-      <div
+      <p
         className={combineClassnames(
-          'flex gap-2 text-xs lowercase',
+          'flex gap-2 text-xs lowercase sm:text-sm',
           isActive ? 'text-white' : 'text-ink-muted',
         )}
       >
-        <span>
-          {numberOfMessages} {MESSAGES}
-        </span>
-        <span>
-          {numberOfImages} {IMAGES}
-        </span>
-      </div>
+        {numberOfMessages} {MESSAGES}&nbsp;&nbsp;
+        {numberOfImages} {IMAGES}
+      </p>
     </button>
   );
 };

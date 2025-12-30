@@ -44,7 +44,7 @@ const ActiveConversation = ({
     <>
       <ul
         ref={ref}
-        className='scrollbar-hidden flex w-full max-w-[1000px] flex-col gap-4 overflow-y-auto py-6'
+        className='scrollbar-hidden flex h-full w-full max-w-[1000px] flex-col gap-4 overflow-y-auto py-6'
         style={{ paddingBottom: bottomPadding }}
         onScroll={onScroll}
       >

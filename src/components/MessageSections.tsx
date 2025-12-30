@@ -15,7 +15,7 @@ const MessageSections = ({ messageSections }: MessageSectionProps) => {
           key={displayTime}
           className='relative flex w-full flex-col gap-2'
         >
-          <p className='bg-line text-ink sticky top-0 z-50 w-fit self-center rounded-lg px-2 py-1 text-base font-bold'>
+          <p className='bg-line text-ink sticky top-0 z-50 w-fit self-center rounded-lg px-2 py-1 text-xs font-bold sm:text-base'>
             {displayTime}
           </p>
           <div className='flex w-full flex-col gap-2'>

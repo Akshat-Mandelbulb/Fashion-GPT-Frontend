@@ -130,7 +130,7 @@ const Chat = () => {
   };
 
   return (
-    <div className='bg-canvas relative flex h-full flex-1 flex-col'>
+    <div className='bg-canvas relative flex h-dvh w-full flex-col overflow-hidden'>
       {!showEmptyChatWindow && (
         <ChatHeader
           currentConversationId={currentConversationId}
@@ -141,8 +141,8 @@ const Chat = () => {
       )}
       <div
         className={combineClassnames(
-          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden px-6',
-          showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
+          'relative flex h-full min-h-0 w-full flex-1 flex-col items-center overflow-hidden px-6',
+          showEmptyChatWindow ? 'justify-center' : 'justify-start',
         )}
       >
         {showEmptyChatWindow ? (

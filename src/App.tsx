@@ -13,7 +13,7 @@ const App = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className='flex h-screen w-screen flex-row'>
+      <div className='flex h-dvh w-dvw flex-row'>
         <Sidebar />
         <Routes>
           <Route

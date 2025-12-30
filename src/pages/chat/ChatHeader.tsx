@@ -1,13 +1,14 @@
 import { memo } from 'react';
 import { AiOutlineDelete } from 'react-icons/ai';
+import { GiLargeDress } from 'react-icons/gi';
 import { useNavigate } from 'react-router-dom';
 
 import Modal from '@components/modal';
-import { MODAL_TYPES } from '@constants/modals';
 import Dialog from '@components/modal/Dialog';
+import { MODAL_TYPES } from '@constants/modals';
+import { ROUTES } from '@constants/routes';
 import useDeleteConversation from '@network/hooks/useDeleteConversation';
 import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
-import { ROUTES } from '@constants/routes';
 
 interface ChatHeaderProps {
   messageList: (Message | ErrorMessage)[];
@@ -55,7 +56,9 @@ const ChatHeader = ({
   return (
     <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-row items-center justify-between px-6 py-5 shadow'>
       {conversation?.title ? (
-        <h3 className='text-ink text-2xl font-bold'>{conversation?.title}</h3>
+        <p className='text-ink text-base font-bold sm:text-2xl'>
+          {conversation?.title}
+        </p>
       ) : (
         <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
       )}
@@ -71,9 +74,10 @@ const ChatHeader = ({
                 },
               })
             }
-            className='bg-brand rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+            className='rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
           >
-            View Moodboard
+            <p className='hidden flex-1 md:flex'>{'View Moodboard'}</p>
+            <GiLargeDress className='flex-1 text-lg md:hidden' />
           </button>
           <button
             onClick={handleDeleteConversation}
