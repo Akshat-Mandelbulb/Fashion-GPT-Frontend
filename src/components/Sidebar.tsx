@@ -105,6 +105,7 @@ const Sidebar = () => {
                   className='text-brand-dark cursor-pointer transition-all duration-300 hover:scale-125 active:translate-y-0.5'
                   onClick={(e) => {
                     e.stopPropagation();
+                    setShowSidebar(false);
                     Modal.open({
                       openModalType: MODAL_TYPES.CREATE_COLLECTION,
                     });

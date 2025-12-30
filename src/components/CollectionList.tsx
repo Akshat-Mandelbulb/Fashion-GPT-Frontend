@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Virtuoso } from 'react-virtuoso';
 import { HiCollection } from 'react-icons/hi';
+import { useSetAtom } from 'jotai';
 
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { LABELS } from '@constants/labels';
 import { ROUTES } from '@constants/routes';
 import useCollectionList from '@network/hooks/useCollectionList';
@@ -22,11 +24,13 @@ const { NO_COLLECTIONS_FOUND } = LABELS;
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const setSidebar = useSetAtom(sidebarAtom);
 
   const handleClick = () => {
     dispatch(setCurrentConversationId());
     dispatch(clearNewMessages());
     navigate(ROUTES.COLLECTIONS);
+    setSidebar(false);
   };
 
   return (

@@ -1,8 +1,10 @@
 import { memo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import { useSetAtom } from 'jotai';
 
 import FolderIcon from '@assets/svg/FolderIcon';
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { useAppSelector } from '@store';
 import {
   collectionState,
@@ -29,6 +31,7 @@ const CollectionTile = ({
 }: CollectionTileProps) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const setSidebar = useSetAtom(sidebarAtom);
   const { currentCollectionId } = useAppSelector(collectionState);
 
   const isActive = currentCollectionId === collectionId;
@@ -38,6 +41,7 @@ const CollectionTile = ({
     dispatch(clearNewMessages());
     dispatch(setCurrentCollectionId(collectionId));
     navigate(`/collections/${collectionId}`);
+    setSidebar(false);
   };
 
   return (

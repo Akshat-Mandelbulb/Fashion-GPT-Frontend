@@ -1,6 +1,8 @@
 import { memo } from 'react';
-
 import { useNavigate } from 'react-router-dom';
+import { useSetAtom } from 'jotai';
+
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { LABELS } from '@constants/labels';
 import { useAppDispatch, useAppSelector } from '@store';
 import { clearNewMessages, messageState } from '@store/reducers/messages';
@@ -25,6 +27,7 @@ const ChatHistoryCard = ({
 }: ChatHistoryCardProps) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const setSidebar = useSetAtom(sidebarAtom);
   const { currentConversationId } = useAppSelector(messageState);
 
   const isActive = currentConversationId === conversationId;
@@ -32,6 +35,7 @@ const ChatHistoryCard = ({
   const handleClick = () => {
     dispatch(clearNewMessages());
     navigate(`/chat/${conversationId}`);
+    setSidebar(false);
   };
 
   return (

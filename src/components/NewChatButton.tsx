@@ -1,6 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { IoMdAdd } from 'react-icons/io';
+import { useSetAtom } from 'jotai';
 
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { LABELS } from '@constants/labels';
 import { ROUTES } from '@constants/routes';
 import { clearMessageStates } from '@store/reducers/messages';
@@ -15,6 +17,7 @@ const NewChatButton = () => {
   const queryClient = useQueryClient();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const setSidebar = useSetAtom(sidebarAtom);
 
   const disabledButton = pathname === ROUTES.CHAT;
 
@@ -28,6 +31,7 @@ const NewChatButton = () => {
       refetchType: 'all',
     });
     dispatch(clearMessageStates());
+    setSidebar(false);
   };
 
   return (
