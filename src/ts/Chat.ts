@@ -58,9 +58,9 @@ export interface Collection {
   isShared: string;
   createdAt: number;
   updatedAt: number;
-  coverImageId?: string;
   description: string;
   imageCount: number;
+  coverImage?: ChatImage;
 }
 
 export interface ErrorMessage {

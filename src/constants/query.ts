@@ -13,7 +13,7 @@ export const QUERY_KEYS = {
     'chat',
   ],
   collectionsList: ['collections'],
-  getSasImage: (imageId: string) => ['sas_image', imageId],
+  getSasImage: (imageId?: string) => ['sas_image', imageId],
   getCollection: (collectionId: string) => ['collection', collectionId],
   collectionImage: (imageId?: string) => ['collection-image', imageId],
 };

@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { AiOutlineDelete } from 'react-icons/ai';
+import { IoMdArrowBack } from 'react-icons/io';
 import { useNavigate } from 'react-router-dom';
 
 import Modal from '@components/modal';
@@ -21,7 +22,7 @@ const CollectionDetailsHeader = ({
   isLoading,
   collection,
 }: CollectionDetailsHeaderProps) => {
-  const { coverImageId, imageCount, name, description, collectionId } =
+  const { coverImage, imageCount, name, description, collectionId } =
     collection ?? {};
 
   const navigate = useNavigate();
@@ -59,14 +60,14 @@ const CollectionDetailsHeader = ({
   return (
     <header
       className={
-        'relative flex h-80 w-full flex-row items-end justify-start gap-8 overflow-hidden p-10 shadow-md'
+        'relative flex w-full flex-row items-end justify-start gap-8 overflow-hidden p-10 shadow-md'
       }
     >
       <div className='absolute inset-0 z-0'>
         <div className='absolute inset-0 scale-105 transform blur-xl'>
           <CollectionCoverImage
             loading={isLoading}
-            coverImageId={coverImageId}
+            coverImage={coverImage}
             buttonClassName={(loading) => (loading ? 'bg-ink' : '')}
           />
         </div>
@@ -74,14 +75,22 @@ const CollectionDetailsHeader = ({
         <div className='absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent' />
       </div>
 
-      <div className='relative h-56 w-56 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-transform hover:scale-[1.02]'>
+      <button
+        onClick={() => navigate(ROUTES.COLLECTIONS, { replace: true })}
+        className='absolute top-0 left-0 z-10 cursor-pointer items-center justify-center rounded-ee-md bg-white/10 p-2 text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95'
+        aria-label='Back to Collections'
+      >
+        <IoMdArrowBack className='text-xl' />
+      </button>
+
+      <div className='pointer-events-none relative h-56 w-56 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl'>
         <CollectionCoverImage
           loading={isLoading}
-          coverImageId={coverImageId}
+          coverImage={coverImage}
         />
       </div>
 
-      <div className='relative flex h-full min-w-0 flex-1 flex-col justify-between py-2'>
+      <div className='relative flex h-full min-w-0 flex-1 flex-col justify-between pb-2'>
         <div className='flex w-full flex-row justify-end'>
           <button
             onClick={handleDeleteCollection}

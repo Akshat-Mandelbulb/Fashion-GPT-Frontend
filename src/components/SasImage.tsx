@@ -12,7 +12,7 @@ interface SasImageProps {
 }
 
 const SasImage = ({ image, ...rest }: SasImageProps) => {
-  const { image: sasImage } = useSasImage(image.imageId);
+  const { image: sasImage } = useSasImage(image);
 
   return (
     <EnhancedImage
