@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { IoIosMenu, IoMdAdd, IoMdClose } from 'react-icons/io';
+import { useAtom } from 'jotai';
 
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { LABELS } from '@constants/labels';
+import { MODAL_TYPES } from '@constants/modals';
 import { combineClassnames } from '@utils';
 
 import ChatHistoryList from './ChatHistoryList';
 import Collapsible from './Collapsible';
-import NewChatButton from './NewChatButton';
 import CollectionList from './CollectionList';
 import Modal from './modal';
-import { MODAL_TYPES } from '@constants/modals';
+import NewChatButton from './NewChatButton';
 
 const { APP_NAME } = LABELS;
 
@@ -17,7 +19,7 @@ const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 500;
 
 const Sidebar = () => {
-  const [showSidebar, setShowSidebar] = useState(false);
+  const [showSidebar, setShowSidebar] = useAtom(sidebarAtom);
   const [isResizing, setIsResizing] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(300);
 
@@ -56,12 +58,6 @@ const Sidebar = () => {
 
   return (
     <>
-      <button
-        onClick={() => setShowSidebar(true)}
-        className='absolute top-2 left-2 z-1 flex h-9 w-9 items-center justify-center rounded-md outline-0 focus:ring-2 focus:ring-white focus:outline-hidden focus:ring-inset active:opacity-50 md:hidden'
-      >
-        <IoIosMenu className='text-brand text-xl' />
-      </button>
       <button
         onClick={() => setShowSidebar(false)}
         className={combineClassnames(
@@ -121,7 +117,7 @@ const Sidebar = () => {
           </div>
         </div>
         <div
-          className='group bg-line relative h-full w-0.5 cursor-col-resize'
+          className='group bg-line relative hidden h-full w-0.5 cursor-col-resize md:flex'
           onMouseDown={startResizing}
         >
           <div className='bg-brand absolute top-0 right-0 bottom-0 z-10 hidden w-1 opacity-60 group-hover:block' />

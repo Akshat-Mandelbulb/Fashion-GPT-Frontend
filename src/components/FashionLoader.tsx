@@ -17,7 +17,10 @@ const FashionLoader = ({
   return (
     <div
       {...props}
-      className={combineClassnames('fashion-loader', className)}
+      className={combineClassnames(
+        'fashion-loader inline-block text-lg sm:text-2xl',
+        className,
+      )}
     >
       {icon}
     </div>
