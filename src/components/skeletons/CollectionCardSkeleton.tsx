@@ -4,7 +4,7 @@ const CollectionCardSkeleton = () => {
   return (
     <div
       className={
-        'collection-shimmer pointer-events-none relative flex h-64 w-64 cursor-pointer items-center justify-center overflow-hidden rounded-xl'
+        'collection-shimmer pointer-events-none relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl'
       }
     >
       <BsImage

@@ -26,7 +26,7 @@ const CollectionCard = ({
   return (
     <button
       className={combineClassnames(
-        'relative h-64 w-64 cursor-pointer overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl',
+        'relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl',
         className,
         !coverImage ? 'bg-gray-200' : 'bg-transparent',
       )}
@@ -45,10 +45,14 @@ const CollectionCard = ({
           />
         )}
       </div>
-      <div className='relative flex h-full w-full flex-1 flex-col items-start justify-end bg-black/5 bg-linear-to-b from-black/10 from-50% to-black/70 to-100% p-4'>
+      <div className='relative flex h-full w-full flex-1 flex-col items-start justify-end bg-black/5 bg-linear-to-b from-black/10 from-50% to-black/70 to-100% p-3 md:p-4'>
         {children}
-        <p className='relative text-2xl font-semibold text-white'>{name}</p>
-        <p className='relative text-gray-300'>{imageCount} images</p>
+        <p className='relative text-base font-semibold text-white md:text-2xl'>
+          {name}
+        </p>
+        <p className='relative text-xs text-gray-300 md:text-base'>
+          {imageCount} images
+        </p>
       </div>
     </button>
   );

@@ -9,7 +9,7 @@ import useCollectionImages from '@network/hooks/useCollectionImages';
 import { setCurrentCollectionId } from '@store/reducers/collections';
 import { useAppDispatch } from '@store';
 
-import CollectionDetailsHeader from './CollectionDetailsHeader';
+import CollectionDetailsHeader from './collectionDetailsHeader';
 
 const CollectionDetail = () => {
   const dispatch = useAppDispatch();

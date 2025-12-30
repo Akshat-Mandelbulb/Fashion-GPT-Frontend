@@ -4,65 +4,33 @@ import { IoMdArrowBack } from 'react-icons/io';
 import { useNavigate } from 'react-router-dom';
 
 import Modal from '@components/modal';
-import Dialog from '@components/modal/Dialog';
 import { MODAL_TYPES } from '@constants/modals';
 import { ROUTES } from '@constants/routes';
-import useDeleteCollection from '@network/hooks/useDeleteCollection';
-import type { Collection } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
-import CollectionCoverImage from './CollectionCoverImage';
+import CollectionCoverImage from '../CollectionCoverImage';
+import type { Collection } from '@ts/Chat';
 
-interface CollectionDetailsHeaderProps {
+interface CollectionDetailsHeaderWebProps {
   isLoading: boolean;
   collection?: Collection;
+  onDeleteCollection: () => void;
+  showMoodboardButton: boolean;
 }
 
-const CollectionDetailsHeader = ({
+const CollectionDetailsHeaderWeb = ({
   isLoading,
   collection,
-}: CollectionDetailsHeaderProps) => {
+  onDeleteCollection,
+  showMoodboardButton,
+}: CollectionDetailsHeaderWebProps) => {
+  const navigate = useNavigate();
+
   const { coverImage, imageCount, name, description, collectionId } =
     collection ?? {};
 
-  const navigate = useNavigate();
-  const { mutateAsync } = useDeleteCollection();
-
-  const handleDelete = async () => {
-    if (!collectionId) return;
-
-    try {
-      await mutateAsync(collectionId);
-      navigate(ROUTES.COLLECTIONS, { replace: true });
-    } catch (error) {
-      console.error(`Error deleting collection: ${error}`);
-    } finally {
-      Dialog.close();
-    }
-  };
-
-  const handleDeleteCollection = () => {
-    Dialog.open({
-      title: 'Delete Collection',
-      label: 'Are you sure you want to delete this collection?',
-      cancelLabel: 'Cancel',
-      confirmLabel: 'Delete',
-      onCancel: () => Dialog.close(),
-      onConfirm: () => handleDelete(),
-      classNames: {
-        confirm: 'bg-red-600 text-white hover:bg-red-700 hover:shadow-lg',
-      },
-    });
-  };
-
-  const showMoodboardButton = imageCount && imageCount > 0;
-
   return (
-    <header
-      className={
-        'relative flex w-full flex-row items-end justify-start gap-8 overflow-hidden p-10 shadow-md'
-      }
-    >
+    <div className='hidden w-full flex-row items-end justify-start gap-8 lg:flex'>
       <div className='absolute inset-0 z-0'>
         <div className='absolute inset-0 scale-105 transform blur-xl'>
           <CollectionCoverImage
@@ -83,7 +51,7 @@ const CollectionDetailsHeader = ({
         <IoMdArrowBack className='text-xl' />
       </button>
 
-      <div className='pointer-events-none relative h-56 w-56 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl'>
+      <div className='pointer-events-none relative h-36 w-36 shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-2xl xl:h-48 xl:w-48'>
         <CollectionCoverImage
           loading={isLoading}
           coverImage={coverImage}
@@ -93,24 +61,24 @@ const CollectionDetailsHeader = ({
       <div className='relative flex h-full min-w-0 flex-1 flex-col justify-between pb-2'>
         <div className='flex w-full flex-row justify-end'>
           <button
-            onClick={handleDeleteCollection}
+            onClick={onDeleteCollection}
             className='group flex items-center justify-center rounded-full bg-white/10 p-3 text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-red-500/90 hover:shadow-lg active:scale-95'
             aria-label='Delete Collection'
           >
-            <AiOutlineDelete className='text-xl' />
+            <AiOutlineDelete className='text-lg xl:text-xl' />
           </button>
         </div>
 
-        <div className='flex w-full flex-col items-start gap-2'>
-          <span className='text-brand text-xs font-bold tracking-widest uppercase'>
+        <div className='flex w-full max-w-full flex-col items-start gap-2'>
+          <span className='text-brand text-xss font-bold tracking-widest uppercase xl:text-xs'>
             {imageCount} {imageCount === 1 ? 'Image' : 'Images'}
           </span>
 
           <div className='flex w-full flex-row items-end justify-between gap-6'>
             <div className='flex flex-1 flex-col gap-2'>
-              <h2 className='font-playfair text-5xl font-bold tracking-wide text-white shadow-black/50 drop-shadow-lg'>
+              <p className='font-playfair text-3xl font-bold tracking-wide text-white shadow-black/50 drop-shadow-lg xl:text-5xl'>
                 {name}
-              </h2>
+              </p>
               <p className='line-clamp-2 max-w-2xl text-lg leading-relaxed font-light text-white/90'>
                 {description}
               </p>
@@ -138,8 +106,8 @@ const CollectionDetailsHeader = ({
           </div>
         </div>
       </div>
-    </header>
+    </div>
   );
 };
 
-export default memo(CollectionDetailsHeader);
+export default memo(CollectionDetailsHeaderWeb);
