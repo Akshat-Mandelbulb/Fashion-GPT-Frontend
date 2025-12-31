@@ -9,13 +9,21 @@ export interface MoodboardModalProps {
   referenceType: 'CONVERSATION' | 'COLLECTION';
 }
 
+export interface DeleteConversationModalProps {
+  conversationId: string;
+}
+
+export interface DeleteCollectionModalProps {
+  collectionId: string;
+}
+
 export interface DialogProps {
   title: string;
   label: string;
   cancelLabel: string;
   confirmLabel: string;
-  onCancel: () => void;
-  onConfirm: () => void;
+  onCancel?: () => void;
+  onConfirm?: () => void;
   classNames?: {
     container?: string;
     header?: string;
@@ -33,5 +41,6 @@ export interface ModalPropsMap {
   IMAGE_MODAL: ChatImage;
   ADD_TO_COLLECTION: AddToCollectionModalProps;
   MOODBOARD_MODAL: MoodboardModalProps;
-  DIALOG: DialogProps;
+  DELETE_CONVERSATION: DeleteConversationModalProps;
+  DELETE_COLLECTION: DeleteCollectionModalProps;
 }

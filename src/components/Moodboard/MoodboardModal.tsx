@@ -1,6 +1,7 @@
+import { useEffect, useState, type FC } from 'react';
+
 import FashionLoader from '@components/FashionLoader';
 import { useGenerateMoodboard } from '@network/hooks/useGenerateMoodboard';
-import { useEffect, useState } from 'react';
 
 import MoodboardDisplay from './MoodboardDisplay';
 import Modal from '@components/modal';
@@ -10,10 +11,10 @@ interface MoodboardModalProps extends MoodboardRequest {
   onClose?: () => void;
 }
 
-const MoodboardModal = ({
+const MoodboardModal: FC<MoodboardModalProps> = ({
   referenceId,
   referenceType,
-}: MoodboardModalProps) => {
+}) => {
   const { mutate, data, status, error } = useGenerateMoodboard();
   const [init, setInit] = useState(false);
 

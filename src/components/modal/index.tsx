@@ -1,12 +1,13 @@
-import { Activity, type MouseEvent } from 'react';
+import { Activity, useEffect, useState, type FC, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 
 import { MODAL_COMPONENTS, type ModalType } from '@constants/modals';
-import store, { useAppSelector } from '@store';
+import store, { useAppDispatch, useAppSelector } from '@store';
 import {
   closeModal,
   modalManager,
   openModal,
+  resetModal,
   type ModalPropsType,
 } from '@store/reducers/modals';
 import type { ModalPropsMap } from '@ts/modal';
@@ -15,6 +16,7 @@ import { combineClassnames } from '@utils';
 const modalRoot = document.querySelector('#modal-root') as Element;
 
 const Modal = () => {
+  const dispatch = useAppDispatch();
   const { isOpen, modalProps } = useAppSelector(modalManager);
   const {
     openModalType,
@@ -23,6 +25,13 @@ const Modal = () => {
     closeOnOutsideClick = true,
     onClose,
   } = modalProps || {};
+
+  const [visible, setVisible] = useState(false);
+  const [Component, setComponent] = useState<FC<any> | null>(null);
+
+  useEffect(() => {
+    if (isOpen) setVisible(isOpen);
+  }, [isOpen]);
 
   const handleClose = (e: MouseEvent) => {
     e.preventDefault();
@@ -33,17 +42,27 @@ const Modal = () => {
     }
   };
 
-  const Component = openModalType
-    ? (MODAL_COMPONENTS[openModalType] as any)
-    : null;
+  useEffect(() => {
+    if (openModalType) {
+      setComponent(() => MODAL_COMPONENTS[openModalType]);
+    }
+  }, [openModalType]);
 
   return createPortal(
-    <Activity mode={isOpen ? 'visible' : 'hidden'}>
+    <Activity mode={visible ? 'visible' : 'hidden'}>
       <div
         className={combineClassnames(
-          'animate-fade-in fixed inset-0 z-50 transition-opacity',
+          'fixed inset-0 z-50',
           classNames?.modal,
+          isOpen ? 'animate-fade-in' : 'animate-fade-out',
         )}
+        onAnimationEnd={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (!isOpen) {
+            setVisible(false);
+            dispatch(resetModal());
+          }
+        }}
       >
         <div
           className={combineClassnames(
@@ -54,12 +73,13 @@ const Modal = () => {
         />
         <div
           className={combineClassnames(
-            'animate-slide-up relative z-1 flex h-full w-full items-center justify-center p-10',
+            'relative z-1 flex h-full w-full items-center justify-center p-10',
             classNames?.container,
+            isOpen ? 'animate-slide-up' : 'animate-slide-down',
           )}
           onClick={handleClose}
         >
-          {Component && <Component {...(childrenProps as any)} />}
+          {Component && modalProps && <Component {...(childrenProps as any)} />}
         </div>
       </div>
     </Activity>,

@@ -12,7 +12,7 @@ import { combineClassnames } from '@utils';
 import Modal from '.';
 
 const ImageModal: FC<ChatImage> = (image) => {
-  const { filename, originalUrl, aspectRatio } = image;
+  const { filename, originalUrl } = image;
   const { modalProps } = useAppSelector(modalManager);
 
   const ref = useRef<HTMLImageElement>(null);
@@ -66,7 +66,6 @@ const ImageModal: FC<ChatImage> = (image) => {
           'min-h-0 w-fit flex-1 rounded-xl',
           !isLoaded ? 'image-shimmer' : '',
         )}
-        style={{ aspectRatio }}
         onClick={(e) => e.stopPropagation()}
       >
         <MemoisedImage

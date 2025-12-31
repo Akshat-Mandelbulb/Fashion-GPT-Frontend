@@ -74,13 +74,10 @@ const InputArea = () => {
         const imageId = file.name + index.toString() + Date.now().toString();
 
         img.onload = () => {
-          const aspectRatio = img.width / img.height;
-
           resolve({
             filename: file.name,
             originalUrl: objectUrl,
             imageId: imageId,
-            aspectRatio: aspectRatio,
             isLocal: true,
           });
         };

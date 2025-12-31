@@ -36,10 +36,13 @@ const modalSlice = createSlice({
       state.isOpen = false;
       state.modalProps = undefined;
     },
+    resetModal: (state) => {
+      state.modalProps = undefined;
+    },
   },
 });
 
-export const { openModal, closeModal } = modalSlice.actions;
+export const { openModal, closeModal, resetModal } = modalSlice.actions;
 
 export const modalManager = (state: { modal: ModalState }) => state.modal;
 

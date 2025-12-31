@@ -90,12 +90,12 @@ const EnhancedImage = ({
       />
       <div
         className={combineClassnames(
-          'absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50',
+          'absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50 lg:opacity-0',
           isLoaded && !isLocalImage ? 'flex' : 'hidden',
         )}
         onClick={handleAddToCollection}
       >
-        <MdOutlineAddToPhotos className='h-5 w-5 text-white' />
+        <MdOutlineAddToPhotos className='h-4 w-4 text-white lg:h-5 lg:w-5' />
       </div>
     </button>
   );

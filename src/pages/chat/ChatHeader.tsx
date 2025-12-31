@@ -2,14 +2,9 @@ import { memo } from 'react';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { GiLargeDress } from 'react-icons/gi';
 import { FiEdit } from 'react-icons/fi';
-import { useNavigate } from 'react-router-dom';
-
 import Modal from '@components/modal';
-import Dialog from '@components/modal/Dialog';
 import SidebarMenuButton from '@components/SidebarMenuButton';
 import { MODAL_TYPES } from '@constants/modals';
-import { ROUTES } from '@constants/routes';
-import useDeleteConversation from '@network/hooks/useDeleteConversation';
 import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
 
 interface ChatHeaderProps {
@@ -25,34 +20,13 @@ const ChatHeader = ({
   conversation,
   currentConversationId,
 }: ChatHeaderProps) => {
-  const navigate = useNavigate();
-  const { mutateAsync } = useDeleteConversation();
-
-  const handleDelete = async () => {
-    if (!currentConversationId) return;
-
-    try {
-      await mutateAsync(currentConversationId);
-      navigate(ROUTES.CHAT, { replace: true });
-    } catch (error) {
-      console.error(`Error deleting conversation: ${error}`);
-    } finally {
-      Dialog.close();
-    }
-  };
-
   const handleDeleteConversation = () => {
-    Dialog.open({
-      title: 'Delete Conversation',
-      label: 'Are you sure you want to delete this conversation?',
-      cancelLabel: 'Cancel',
-      confirmLabel: 'Delete',
-      onCancel: () => Dialog.close(),
-      onConfirm: () => handleDelete(),
-      classNames: {
-        confirm: 'bg-red-100 text-red-600 hover:bg-red-100 hover:text-red-600',
-      },
-    });
+    if (currentConversationId) {
+      Modal.open({
+        openModalType: MODAL_TYPES.DELETE_CONVERSATION,
+        childrenProps: { conversationId: currentConversationId },
+      });
+    }
   };
 
   return (

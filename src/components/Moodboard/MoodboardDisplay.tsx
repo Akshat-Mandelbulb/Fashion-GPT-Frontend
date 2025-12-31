@@ -1,14 +1,7 @@
 import SasImage from '@components/SasImage';
 import type { Moodboard } from '@ts/Moodboard';
 
-import {
-  ColorChip,
-  FabricTag,
-  MoodboardSection,
-  PatternTag,
-  SectionTitle,
-  StyleTag,
-} from './VisualComponents';
+import { ColorChip, MoodboardSection, SectionTitle } from './VisualComponents';
 import type { ChatImage } from '@ts/Chat';
 
 interface MoodboardDisplayProps {
@@ -17,7 +10,7 @@ interface MoodboardDisplayProps {
 }
 
 const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
-  const { colorPalette, styles, aesthetics } = moodboard;
+  const { colorPalette, aesthetics } = moodboard;
 
   // Colors
   const allColors = [
@@ -46,67 +39,6 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
           </div>
         </MoodboardSection>
       )}
-
-      {/* Style & Fabrics Grid */}
-      <div className='grid hidden gap-6 md:grid-cols-2'>
-        {/* Style Direction Tags */}
-        {styles?.dominantStyles?.length > 0 && (
-          <MoodboardSection>
-            <SectionTitle
-              icon='✨'
-              title='Style Characteristics'
-            />
-            <div className='flex flex-wrap gap-2'>
-              {styles.dominantStyles.slice(0, 5).map(([style]) => (
-                <StyleTag
-                  key={style}
-                  label={style}
-                  large
-                />
-              ))}
-            </div>
-          </MoodboardSection>
-        )}
-
-        {/* Fabrics */}
-        {styles?.fabrics?.length > 0 && (
-          <MoodboardSection>
-            <SectionTitle
-              icon='🧵'
-              title='Materials & Fabrics'
-            />
-            <div className='flex flex-wrap gap-2'>
-              {styles.fabrics.slice(0, 6).map(([fabric]) => (
-                <FabricTag
-                  key={fabric}
-                  label={fabric}
-                  large
-                />
-              ))}
-            </div>
-          </MoodboardSection>
-        )}
-      </div>
-
-      {/* Patterns */}
-      <div className='hidden'>
-        {styles?.patterns?.length > 0 && (
-          <MoodboardSection>
-            <SectionTitle
-              icon='🔷'
-              title='Patterns & Details'
-            />
-            <div className='flex flex-wrap gap-2'>
-              {styles.patterns.slice(0, 5).map(([pattern]) => (
-                <PatternTag
-                  key={pattern}
-                  label={pattern}
-                />
-              ))}
-            </div>
-          </MoodboardSection>
-        )}
-      </div>
 
       {/* Images */}
       {images?.length > 0 && (

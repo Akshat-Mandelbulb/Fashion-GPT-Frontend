@@ -1,4 +1,10 @@
-import { useState, useRef, type FormEvent, type ChangeEvent } from 'react';
+import {
+  useState,
+  useRef,
+  type FormEvent,
+  type ChangeEvent,
+  type FC,
+} from 'react';
 import { IoMdClose, IoMdImage } from 'react-icons/io';
 
 import { useAppSelector } from '@store';
@@ -7,7 +13,7 @@ import useCreateCollection from '@network/hooks/useCreateCollection';
 
 import Modal from '.';
 
-const CreateCollectionModal = () => {
+const CreateCollectionModal: FC<undefined> = () => {
   const { modalProps } = useAppSelector(modalManager);
 
   const { onClose } = modalProps || {};

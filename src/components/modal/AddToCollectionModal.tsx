@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 
 import { MODAL_TYPES } from '@constants/modals';
@@ -52,10 +52,12 @@ const CollectionCardOverlay = ({
   );
 };
 
-const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
+const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  const { data: collectionIds, isLoading } = useCollectionImage(image.imageId);
+  const { data: collectionIds, isLoading } = useCollectionImage(
+    image?.imageId ?? '',
+  );
   const { collections } = useCollectionList();
   const { mutate: manageImage } = useManageCollectionImage();
 
@@ -99,6 +101,8 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
 
     Modal.close();
   };
+
+  if (!image) return null;
 
   return (
     <div className='pointer-events-auto absolute flex h-full max-h-[60vh] w-[900px] overflow-hidden rounded-xl bg-white shadow-2xl'>
