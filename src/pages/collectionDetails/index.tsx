@@ -58,12 +58,13 @@ const CollectionDetail = () => {
         isLoading={loadingCollection}
         collection={collection}
       />
-      <main className='grid w-full grid-cols-[repeat(auto-fill,minmax(160px,1fr))] place-items-center content-start gap-2 p-8'>
+      <main className='grid w-full grid-cols-[repeat(auto-fill,minmax(160px,1fr))] place-items-center content-start gap-4 p-4 lg:gap-8 lg:p-8'>
         {images.map((image) => {
           return (
             <SasImage
               key={image.imageId}
               image={image}
+              buttonClassName='w-full h-full aspect-square lg:w-full lg:h-full'
               className='m-1 h-full w-full rounded-lg'
             />
           );

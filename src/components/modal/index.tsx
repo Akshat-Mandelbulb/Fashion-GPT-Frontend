@@ -73,7 +73,7 @@ const Modal = () => {
         />
         <div
           className={combineClassnames(
-            'relative z-1 flex h-full w-full items-center justify-center p-10',
+            'relative z-1 flex h-full w-full items-end justify-center lg:items-center lg:p-10',
             classNames?.container,
             isOpen ? 'animate-slide-up' : 'animate-slide-down',
           )}
