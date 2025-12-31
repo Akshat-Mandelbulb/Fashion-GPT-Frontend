@@ -1,10 +1,7 @@
 import { IoMdClose } from 'react-icons/io';
 
-import { MODAL_TYPES } from '@constants/modals';
 import type { DialogProps } from '@ts/modal';
 import { combineClassnames } from '@utils';
-
-import Modal from '.';
 
 const Dialog = ({
   title,
@@ -18,7 +15,7 @@ const Dialog = ({
   return (
     <div
       className={combineClassnames(
-        'border-line bg-surface flex w-[480px] flex-col items-start justify-start overflow-hidden rounded-xl border shadow-xl',
+        'border-line bg-surface flex w-[480px] flex-col items-start justify-start overflow-hidden rounded-t-xl border shadow-xl sm:rounded-xl',
         classNames?.container,
       )}
     >
@@ -30,14 +27,14 @@ const Dialog = ({
       >
         <h3
           className={combineClassnames(
-            'text-ink w-full text-xl font-bold tracking-tight',
+            'text-ink w-full text-lg font-bold tracking-tight sm:text-xl',
             classNames?.title,
           )}
         >
           {title}
         </h3>
         <IoMdClose
-          className='cursor-pointer text-lg text-black/50'
+          className='cursor-pointer text-base text-black/50 sm:text-lg'
           role='button'
           onClick={onCancel}
         />
@@ -51,7 +48,7 @@ const Dialog = ({
       >
         <p
           className={combineClassnames(
-            'text-base leading-relaxed font-medium text-black/70',
+            'text-sm leading-relaxed font-medium text-black/70 sm:text-base',
             classNames?.label,
           )}
         >
@@ -67,7 +64,7 @@ const Dialog = ({
           <button
             onClick={onCancel}
             className={combineClassnames(
-              'text-ink/70 hover:text-ink cursor-pointer rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-black/10',
+              'text-ink/70 hover:text-ink cursor-pointer rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 hover:bg-black/10 sm:text-sm',
               classNames?.cancel,
             )}
           >
@@ -77,7 +74,7 @@ const Dialog = ({
           <button
             onClick={onConfirm}
             className={combineClassnames(
-              'bg-brand hover:bg-brand-dark cursor-pointer rounded-lg px-5 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-px hover:shadow-md',
+              'bg-brand hover:bg-brand-dark cursor-pointer rounded-lg px-5 py-2 text-xs font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-px hover:shadow-md sm:text-sm',
               classNames?.confirm,
             )}
           >
@@ -87,17 +84,6 @@ const Dialog = ({
       </div>
     </div>
   );
-};
-
-Dialog.open = (props: DialogProps) => {
-  Modal.open({
-    openModalType: MODAL_TYPES.DIALOG,
-    childrenProps: props,
-  });
-};
-
-Dialog.close = () => {
-  Modal.close();
 };
 
 export default Dialog;

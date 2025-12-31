@@ -33,7 +33,7 @@ const DeleteConversationModal: FC<DeleteConversationModalProps> = ({
       label='Are you sure you want to delete this conversation?'
       cancelLabel='Cancel'
       confirmLabel='Delete'
-      onCancel={Dialog.close}
+      onCancel={Modal.close}
       onConfirm={handleDelete}
       classNames={{
         confirm: 'bg-red-100 text-red-600 hover:bg-red-100 hover:text-red-600',
