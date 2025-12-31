@@ -105,8 +105,8 @@ const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
   if (!image) return null;
 
   return (
-    <div className='pointer-events-auto absolute flex h-full max-h-[60vh] w-[900px] overflow-hidden rounded-xl bg-white shadow-2xl'>
-      <div className='bg-surface relative flex w-1/3 flex-col border-r border-gray-100 p-6'>
+    <div className='pointer-events-auto relative flex h-[50vh] w-full flex-col overflow-hidden rounded-t-xl bg-white shadow-2xl lg:h-full lg:max-h-[60vh] lg:w-[900px] lg:flex-row lg:rounded-xl'>
+      <div className='bg-surface relative hidden w-1/3 flex-col border-r border-gray-100 p-6 lg:flex'>
         <h3 className='text-ink-muted mb-4 text-sm font-medium tracking-wider uppercase'>
           Selected Image
         </h3>
@@ -120,10 +120,12 @@ const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
       </div>
 
       <div className='flex h-full flex-1 flex-col'>
-        <div className='flex items-center justify-between border-b border-gray-100 px-6 py-4'>
-          <h2 className='text-brand text-xl font-bold'>Add To Collection</h2>
+        <div className='flex items-center justify-between border-b border-gray-100 px-4 py-3 lg:px-6 lg:py-4'>
+          <h2 className='text-brand text-base font-bold lg:text-xl'>
+            Add To Collection
+          </h2>
           <button
-            className='text-brand hover:bg-brand/10 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors'
+            className='hover:bg-brand/10 text-brand cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition-colors lg:px-3 lg:py-1.5 lg:text-sm'
             onClick={() => {
               Modal.open({ openModalType: MODAL_TYPES.CREATE_COLLECTION });
             }}
@@ -135,10 +137,10 @@ const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
         <div className='scrollbar h-full flex-1 overflow-y-auto'>
           {isLoading ? (
             <div className='flex h-full flex-1 items-center justify-center'>
-              <div className='border-brand h-12 w-12 animate-spin rounded-full border-4 border-solid border-t-transparent' />
+              <div className='border-brand h-8 w-8 animate-spin rounded-full border-4 border-solid border-t-transparent lg:h-12 lg:w-12' />
             </div>
           ) : (
-            <div className='grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] place-items-center gap-4 p-4'>
+            <div className='grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] place-items-center gap-3 p-4 lg:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] lg:gap-4'>
               {collections.map((collection) => (
                 <CollectionCardOverlay
                   key={collection.collectionId}
@@ -153,13 +155,13 @@ const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
 
         <div className='border-t-line flex w-full flex-row gap-3 border-t bg-gray-50/50 p-4'>
           <button
-            className='text-ink flex-1 cursor-pointer rounded-lg border border-transparent bg-gray-100 py-2.5 text-sm font-medium transition-all duration-200 hover:border-gray-200 hover:bg-gray-200'
+            className='text-ink flex-1 cursor-pointer rounded-lg border border-transparent bg-gray-100 py-2 text-xs font-medium transition-all duration-200 hover:border-gray-200 hover:bg-gray-200 lg:py-2.5 lg:text-sm'
             onClick={() => Modal.close()}
           >
             Cancel
           </button>
           <button
-            className='bg-brand hover:bg-brand-dark flex-1 cursor-pointer rounded-lg py-2.5 text-sm font-medium text-white transition-all duration-200 hover:shadow-md'
+            className='bg-brand hover:bg-brand-dark flex-1 cursor-pointer rounded-lg py-2 text-xs font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md lg:py-2.5 lg:text-sm'
             onClick={handleSave}
           >
             Save Changes
