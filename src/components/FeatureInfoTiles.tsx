@@ -49,7 +49,7 @@ const InfoTile = ({ emoji, title, description }: FeatureInfoTileProps) => {
 
 const FeatureInfoTiles = () => {
   return (
-    <div className='scrollbar-hidden grid min-h-0 grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-stretch gap-4 overflow-y-auto py-8'>
+    <div className='scrollbar-hidden grid min-h-0 grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-stretch gap-4 overflow-y-auto px-2 py-8'>
       {LIST.map((card, idx) => (
         <InfoTile
           key={idx}

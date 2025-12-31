@@ -20,13 +20,13 @@ import SidebarMenuButton from '@components/SidebarMenuButton';
 const EmptyPlaceholder = () => {
   return (
     <div className='flex flex-1 flex-col items-center justify-center gap-4 pb-5'>
-      <BoxWithLidIcon className='text-ink-muted h-40 w-40' />
+      <BoxWithLidIcon className='text-ink-muted h-20 w-20 lg:h-40 lg:w-40' />
       <div className='flex flex-col items-center justify-center'>
-        <p className='text-ink-muted text-4xl font-bold tracking-tight'>
-          No Collections Yet
+        <p className='text-ink-muted text-2xl font-bold tracking-tight lg:text-4xl'>
+          {'No Collections Yet'}
         </p>
-        <p className='text-ink-muted'>
-          Start building your first collection now
+        <p className='text-ink-muted text-xss lg:text-sm'>
+          {'Start building your first collection now'}
         </p>
       </div>
     </div>
@@ -79,8 +79,8 @@ const Collections = () => {
     <div className='bg-canvas relative flex h-full flex-1 flex-col pt-2 md:pt-6'>
       <header className='border-b-line gap:3 flex flex-row items-center justify-start border-b pr-3 pb-3 md:gap-5 md:px-6 md:pb-5'>
         <SidebarMenuButton />
-        <p className='text-brand flex-1 text-xl font-bold md:text-3xl'>
-          Your Collections
+        <p className='text-brand flex-1 text-lg font-bold md:text-3xl'>
+          {'Your Collections'}
         </p>
         <button
           className='bg-brand flex cursor-pointer flex-row items-center justify-center gap-2 rounded-lg p-1.5 md:px-5 md:py-2.5'

@@ -10,9 +10,9 @@ interface MessageImages {
 
 const MessageImages = ({ images }: MessageImages) => {
   return (
-    <div className='mt-2 flex flex-wrap gap-3'>
+    <div className='mt-2 flex flex-wrap items-end justify-end gap-3'>
       {images?.map((image) => {
-        const { imageId, aspectRatio, originalUrl, isLocal } = image;
+        const { imageId, originalUrl, isLocal } = image;
 
         if (isLocal) {
           return (
@@ -20,8 +20,6 @@ const MessageImages = ({ images }: MessageImages) => {
               key={imageId}
               image={image}
               src={originalUrl}
-              aspectRatio={aspectRatio}
-              className='h-48 w-fit overflow-hidden rounded-lg object-contain'
             />
           );
         }
@@ -30,8 +28,6 @@ const MessageImages = ({ images }: MessageImages) => {
           <SasImage
             key={imageId}
             image={image}
-            aspectRatio={aspectRatio}
-            className='h-48 w-fit overflow-hidden rounded-lg object-contain'
           />
         );
       })}

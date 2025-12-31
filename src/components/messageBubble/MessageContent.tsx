@@ -22,7 +22,7 @@ const MessageContent = ({ text = '' }: MessageContentProps) => (
       ),
       li: ({ ...props }) => (
         <li
-          className='pl-1'
+          className='pl-1 text-[12px] leading-relaxed sm:text-[16px]'
           {...props}
         />
       ),

@@ -100,7 +100,9 @@ const MessageBubble = (props: Message | ErrorMessage) => {
         )}
       </div>
       {showImages && !isAssistant && (
-        <MessageImages images={images as ChatImage[]} />
+        <div className='flex max-w-[90%] items-end'>
+          <MessageImages images={images as ChatImage[]} />
+        </div>
       )}
     </div>
   );

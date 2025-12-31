@@ -22,13 +22,11 @@ export interface EnhancedImageProps {
   onLoad?: (e: SyntheticEvent<HTMLImageElement, Event>) => void;
   buttonClassName?: string;
   loadingButtonClassName?: (loading?: boolean) => string;
-  aspectRatio?: number;
 }
 
 const EnhancedImage = ({
   src,
   image,
-  aspectRatio,
   buttonClassName,
   loadingButtonClassName,
   onLoad,
@@ -73,7 +71,7 @@ const EnhancedImage = ({
     <button
       disabled={!isLoaded || isLocalImage}
       className={combineClassnames(
-        'group relative h-40 w-40 overflow-hidden rounded-lg',
+        'group relative h-32 w-32 overflow-hidden rounded-lg lg:h-40 lg:w-40',
         buttonClassName ?? '',
         loadingButtonClassName?.(!isLoaded) ??
           (!isLoaded ? 'image-shimmer' : ''),

@@ -67,7 +67,7 @@ const ChatHeader = ({
       )}
       {showActionButtons && (
         <>
-          <div className='hidden flex-row items-center gap-2 md:flex'>
+          <div className='hidden flex-row items-center gap-2 lg:flex'>
             <button
               onClick={() =>
                 Modal.open({
@@ -90,7 +90,7 @@ const ChatHeader = ({
               <AiOutlineDelete className='text-xl text-white' />
             </button>
           </div>
-          <div className='flex md:hidden'>
+          <div className='flex lg:hidden'>
             <FiEdit className='text-xl text-gray-500' />
           </div>
         </>

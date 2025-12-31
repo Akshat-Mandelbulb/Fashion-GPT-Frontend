@@ -141,7 +141,7 @@ const Chat = () => {
       )}
       <div
         className={combineClassnames(
-          'relative flex h-full min-h-0 w-full flex-1 flex-col items-center overflow-hidden px-6',
+          'relative flex h-full min-h-0 w-full flex-1 flex-col items-center overflow-hidden px-4 lg:px-6',
           showEmptyChatWindow ? 'justify-center' : 'justify-start',
         )}
       >
