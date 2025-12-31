@@ -23,6 +23,9 @@ const CollectionDetailsHeader = ({
       Modal.open({
         openModalType: MODAL_TYPES.DELETE_COLLECTION,
         childrenProps: { collectionId },
+        classNames: {
+          container: 'p-0 w-full sm:items-center',
+        },
       });
     }
   };

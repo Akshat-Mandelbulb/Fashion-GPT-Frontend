@@ -25,6 +25,9 @@ const ChatHeader = ({
       Modal.open({
         openModalType: MODAL_TYPES.DELETE_CONVERSATION,
         childrenProps: { conversationId: currentConversationId },
+        classNames: {
+          container: 'sm:items-center',
+        },
       });
     }
   };

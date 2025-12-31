@@ -15,7 +15,7 @@ const Dialog = ({
   return (
     <div
       className={combineClassnames(
-        'border-line bg-surface flex w-[480px] flex-col items-start justify-start overflow-hidden rounded-t-xl border shadow-xl sm:rounded-xl',
+        'border-line bg-surface flex w-full flex-col items-start justify-start overflow-hidden rounded-t-xl border shadow-xl sm:w-[480px] sm:rounded-xl',
         classNames?.container,
       )}
     >
