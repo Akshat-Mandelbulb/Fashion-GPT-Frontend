@@ -1,5 +1,8 @@
 import { useRef, useState, type FC, type MouseEvent } from 'react';
-import { MdOutlineKeyboardBackspace } from 'react-icons/md';
+import {
+  MdOutlineAddToPhotos,
+  MdOutlineKeyboardBackspace,
+} from 'react-icons/md';
 import { FaImage } from 'react-icons/fa6';
 
 import MemoisedImage from '@components/MemoisedImage';
@@ -42,23 +45,26 @@ const ImageModal: FC<ChatImage> = (image) => {
       className='flex max-h-full w-full flex-1 flex-col items-center justify-start gap-5 overflow-hidden'
       onClick={handleClose}
     >
-      <div className='flex w-full shrink-0 flex-row items-center justify-between'>
-        <div className='flex flex-row items-center justify-start gap-2'>
+      <div className='flex w-full shrink-0 flex-row items-center justify-between gap-2'>
+        <div className='flex min-w-0 flex-1 flex-row items-center justify-start gap-2 overflow-hidden'>
           <MdOutlineKeyboardBackspace
-            className='size-6 cursor-pointer text-white'
+            className='size-6 shrink-0 cursor-pointer text-white'
             role='button'
             onClick={handleClose}
           />
-          <FaImage className='size-4 text-white' />
-          <p className='text-xl font-medium whitespace-nowrap text-white'>
+          <FaImage className='ml-1 size-4 shrink-0 text-white' />
+          <p className='truncate text-sm font-medium text-white sm:text-xl'>
             {filename}
           </p>
         </div>
         <button
-          className='cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-black'
+          className='shrink-0 cursor-pointer rounded-full bg-white p-2 text-sm font-semibold text-black sm:px-4'
           onClick={handleAddToCollection}
         >
-          Add to collection
+          <span className='hidden text-sm font-medium whitespace-nowrap text-black sm:flex'>
+            Add to collection
+          </span>
+          <MdOutlineAddToPhotos className='size-4 sm:hidden' />
         </button>
       </div>
       <div
