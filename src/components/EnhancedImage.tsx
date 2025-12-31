@@ -51,7 +51,7 @@ const EnhancedImage = ({
     Modal.open({
       openModalType: MODAL_TYPES.IMAGE_MODAL,
       classNames: {
-        container: 'py-5 px-10 items-start justify-start',
+        container: 'py-5 px-10 items-start justify-start max-h-dvh',
         overlay: 'opacity-80',
       },
       childrenProps: image,

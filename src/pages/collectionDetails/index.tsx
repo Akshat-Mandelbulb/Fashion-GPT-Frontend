@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import SasImage from '@components/SasImage';
 import ImageShimmer from '@components/skeletons/ImageShimmer';
+import { ROUTES } from '@constants/routes';
 import useInfiniteScroll from '@hooks/useInfiniteScroll';
 import useCollection from '@network/hooks/useCollection';
 import useCollectionImages from '@network/hooks/useCollectionImages';
@@ -13,11 +14,14 @@ import CollectionDetailsHeader from './collectionDetailsHeader';
 
 const CollectionDetail = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { collectionId } = useParams();
 
-  const { data: collection, isLoading: loadingCollection } = useCollection(
-    collectionId!,
-  );
+  const {
+    data: collection,
+    isLoading: loadingCollection,
+    error: collectionError,
+  } = useCollection(collectionId!);
   const {
     images,
     isFetchingNextPage,
@@ -36,8 +40,13 @@ const CollectionDetail = () => {
   const numLoadingImages = leftImages > 5 ? 5 : leftImages;
 
   useEffect(() => {
-    dispatch(setCurrentCollectionId(collectionId));
+    if (collectionError && collectionError.status === 404) {
+      navigate(ROUTES.COLLECTIONS, { replace: true });
+    }
+  }, [collectionError]);
 
+  useEffect(() => {
+    dispatch(setCurrentCollectionId(collectionId));
     return () => {
       dispatch(setCurrentCollectionId());
     };

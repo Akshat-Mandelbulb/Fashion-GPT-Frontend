@@ -1,5 +1,6 @@
 import { useRef, useState, type FC, type MouseEvent } from 'react';
 import { MdOutlineKeyboardBackspace } from 'react-icons/md';
+import { FaImage } from 'react-icons/fa6';
 
 import MemoisedImage from '@components/MemoisedImage';
 import { MODAL_TYPES } from '@constants/modals';
@@ -44,12 +45,14 @@ const ImageModal: FC<ChatImage> = (image) => {
       <div className='flex w-full shrink-0 flex-row items-center justify-between'>
         <div className='flex flex-row items-center justify-start gap-2'>
           <MdOutlineKeyboardBackspace
-            size={30}
-            className='cursor-pointer text-white'
+            className='size-6 cursor-pointer text-white'
             role='button'
             onClick={handleClose}
           />
-          <p className='text-2xl font-bold text-white'>{filename}</p>
+          <FaImage className='size-4 text-white' />
+          <p className='text-xl font-medium whitespace-nowrap text-white'>
+            {filename}
+          </p>
         </div>
         <button
           className='cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-black'
@@ -60,7 +63,7 @@ const ImageModal: FC<ChatImage> = (image) => {
       </div>
       <div
         className={combineClassnames(
-          'min-h-0 w-auto max-w-full flex-1 rounded-xl',
+          'min-h-0 w-fit flex-1 rounded-xl',
           !isLoaded ? 'image-shimmer' : '',
         )}
         style={{ aspectRatio }}
@@ -70,7 +73,7 @@ const ImageModal: FC<ChatImage> = (image) => {
           ref={ref}
           src={originalUrl}
           className={combineClassnames(
-            'h-full w-full rounded-xl object-contain',
+            'h-full max-h-[90vh] rounded-xl object-contain',
             isLoaded ? 'opacity-100' : 'opacity-0',
           )}
           onLoad={handleLoad}

@@ -21,8 +21,7 @@ const CollectionDetailsHeaderMWeb = ({
 }: CollectionDetailsHeaderMWebProps) => {
   const navigate = useNavigate();
 
-  const { coverImage, imageCount, name, description, collectionId } =
-    collection ?? {};
+  const { coverImage, imageCount, name, description } = collection ?? {};
 
   return (
     <div className='flex h-fit w-full flex-col items-center justify-start gap-3 lg:hidden'>

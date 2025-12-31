@@ -1,6 +1,6 @@
 import { Activity, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { IoIosArrowBack, IoMdAdd } from 'react-icons/io';
+import { IoMdAdd } from 'react-icons/io';
 
 import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
 import Modal from '@components/modal';
