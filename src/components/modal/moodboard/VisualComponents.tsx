@@ -61,6 +61,8 @@ export const ColorChip = ({
 
 // --- Tag Components ---
 
+// --- Tag Components ---
+
 const Tag = ({
   children,
   className,
@@ -70,7 +72,7 @@ const Tag = ({
 }) => (
   <span
     className={combineClassnames(
-      'border-surface-hover rounded-full border px-3 py-1 text-xs capitalize',
+      'border-surface-hover text-ink rounded-full border px-3 py-1 text-xs capitalize',
       className,
     )}
   >
@@ -89,7 +91,7 @@ export const StyleTag = ({
     className={
       large
         ? 'from-canvas to-surface text-ink bg-linear-to-br px-4 py-2 text-sm'
-        : 'text-ink bg-white'
+        : 'bg-white'
     }
   >
     {label}
@@ -107,7 +109,7 @@ export const FabricTag = ({
     className={
       large
         ? 'bg-brand border-none px-4 py-1.5 font-medium text-white'
-        : 'text-ink bg-white'
+        : 'bg-white'
     }
   >
     {label}
@@ -159,7 +161,13 @@ export const SectionTitle = ({
 export const MoodboardSection = ({
   children,
   className,
+  last,
 }: {
   children: React.ReactNode;
   className?: string;
-}) => <div className={combineClassnames('mb-8', className)}>{children}</div>;
+  last?: boolean;
+}) => (
+  <div className={combineClassnames(last ? '' : 'mb-8', className)}>
+    {children}
+  </div>
+);

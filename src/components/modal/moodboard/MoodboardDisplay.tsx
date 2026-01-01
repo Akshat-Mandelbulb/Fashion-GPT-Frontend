@@ -21,7 +21,7 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
   ];
 
   return (
-    <div className='p-6'>
+    <div className='p-3 lg:p-6'>
       {/* Color Palette */}
       {allColors.length > 0 && (
         <MoodboardSection>
@@ -47,11 +47,13 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
             icon='📸'
             title={`Visual Inspiration (${images.length})`}
           />
-          <div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4'>
+          <div className='grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:gap-4'>
             {images.slice(0, 12).map((img) => (
               <SasImage
                 key={img.imageId}
                 image={img}
+                className='aspect-square h-full w-full lg:h-full lg:w-full'
+                buttonClassName='aspect-square w-full h-full lg:w-full lg:h-full'
               />
             ))}
           </div>
@@ -60,7 +62,7 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
 
       {/* Aesthetic Summary */}
       {aesthetics && (
-        <MoodboardSection>
+        <MoodboardSection last>
           <SectionTitle
             icon='💫'
             title='Aesthetic Overview'
