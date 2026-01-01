@@ -12,17 +12,18 @@ interface MoodboardDisplayProps {
 const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
   const { colorPalette, aesthetics } = moodboard;
 
-  // Colors
-  const allColors = [
-    ...new Set([
-      ...(colorPalette?.primaryColors || []),
-      ...(colorPalette?.dominantColors || []),
-    ]),
+  const rawColors = [
+    ...(colorPalette?.primaryColors || []),
+    ...(colorPalette?.dominantColors || []),
   ];
+
+  const allColors = rawColors.filter(
+    (color, index, self) =>
+      index === self.findIndex((c) => c.hex === color.hex),
+  );
 
   return (
     <div className='p-3 lg:p-6'>
-      {/* Color Palette */}
       {allColors.length > 0 && (
         <MoodboardSection>
           <SectionTitle
@@ -32,7 +33,7 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
           <div className='flex flex-wrap gap-3'>
             {allColors.slice(0, 8).map((color) => (
               <ColorChip
-                key={color}
+                key={color.name}
                 color={color}
               />
             ))}
@@ -40,7 +41,6 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
         </MoodboardSection>
       )}
 
-      {/* Images */}
       {images?.length > 0 && (
         <MoodboardSection>
           <SectionTitle
@@ -60,7 +60,6 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
         </MoodboardSection>
       )}
 
-      {/* Aesthetic Summary */}
       {aesthetics && (
         <MoodboardSection last>
           <SectionTitle

@@ -1,3 +1,4 @@
+import type { Color } from '@ts/Moodboard';
 import { combineClassnames } from '@utils';
 import React from 'react';
 
@@ -38,7 +39,7 @@ export const ColorChip = ({
   label,
   onClick,
 }: {
-  color: string;
+  color: Color;
   label?: string;
   onClick?: () => void;
 }) => {
@@ -46,14 +47,14 @@ export const ColorChip = ({
     <div
       className='group border-surface-hover hover:border-brand flex cursor-pointer items-center gap-2 rounded-full border bg-white py-1.5 pr-3 pl-1.5 shadow-sm transition-all hover:shadow-md'
       onClick={onClick}
-      title={color}
+      title={color.name}
     >
       <div
         className='h-6 w-6 rounded-full shadow-inner ring-1 ring-black/5'
-        style={{ backgroundColor: color }}
+        style={{ backgroundColor: color.hex }}
       />
       <span className='text-ink group-hover:text-ink font-mono text-xs font-medium capitalize'>
-        {label || color}
+        {label || color.name}
       </span>
     </div>
   );

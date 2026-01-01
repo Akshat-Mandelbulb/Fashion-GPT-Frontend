@@ -96,7 +96,10 @@ const MessageBubble = (props: Message | ErrorMessage) => {
           <MessageContent text={text} />
         </div>
         {showImages && isAssistant && (
-          <MessageImages images={images as ChatImage[]} />
+          <MessageImages
+            images={images as ChatImage[]}
+            className='items-start justify-start'
+          />
         )}
       </div>
       {showImages && !isAssistant && (
