@@ -6,13 +6,13 @@ import {
 import { FaImage } from 'react-icons/fa6';
 
 import MemoisedImage from '@components/MemoisedImage';
-import { MODAL_TYPES } from '@constants/modals';
 import { useAppSelector } from '@store';
 import { modalManager } from '@store/reducers/modals';
 import type { ChatImage } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
+import { openAddToCollectionModal } from './AddToCollectionModal';
 
 const ImageModal: FC<ChatImage> = (image) => {
   const { filename, originalUrl } = image;
@@ -34,10 +34,7 @@ const ImageModal: FC<ChatImage> = (image) => {
 
   const handleAddToCollection = (e: MouseEvent) => {
     e.stopPropagation();
-    Modal.open({
-      openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
-      childrenProps: { image },
-    });
+    openAddToCollectionModal(image);
   };
 
   return (

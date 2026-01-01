@@ -14,9 +14,11 @@ import { combineClassnames } from '@utils';
 
 import Modal from './modal';
 import MemoisedImage from './MemoisedImage';
+import { openAddToCollectionModal } from './modal/AddToCollectionModal';
 
 export interface EnhancedImageProps {
   image: ChatImage;
+  showAddToCollectionButton?: boolean;
   src?: string;
   className?: string;
   onLoad?: (e: SyntheticEvent<HTMLImageElement, Event>) => void;
@@ -27,6 +29,7 @@ export interface EnhancedImageProps {
 const EnhancedImage = ({
   src,
   image,
+  showAddToCollectionButton = true,
   buttonClassName,
   loadingButtonClassName,
   onLoad,
@@ -60,10 +63,7 @@ const EnhancedImage = ({
   const handleAddToCollection = useCallback(
     (e: MouseEvent) => {
       e.stopPropagation();
-      Modal.open({
-        openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
-        childrenProps: { image },
-      });
+      openAddToCollectionModal(image);
     },
     [image],
   );
@@ -92,7 +92,9 @@ const EnhancedImage = ({
       <div
         className={combineClassnames(
           'absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50 lg:opacity-0',
-          isLoaded && !isLocalImage ? 'flex' : 'hidden',
+          isLoaded && !isLocalImage && showAddToCollectionButton
+            ? 'flex'
+            : 'hidden',
         )}
         onClick={handleAddToCollection}
       >

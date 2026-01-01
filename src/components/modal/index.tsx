@@ -66,13 +66,6 @@ const Modal = () => {
       >
         <div
           className={combineClassnames(
-            'fixed inset-0 z-0 bg-black opacity-30 backdrop-blur-sm',
-            classNames?.overlay,
-          )}
-          aria-hidden='true'
-        />
-        <div
-          className={combineClassnames(
             'relative z-1 flex h-full w-full items-end justify-center lg:items-center lg:p-10',
             classNames?.container,
             isOpen ? 'animate-slide-up' : 'animate-slide-down',

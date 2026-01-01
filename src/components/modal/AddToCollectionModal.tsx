@@ -1,23 +1,33 @@
 import { useEffect, useState, type FC } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 
+import CollectionCard from '@components/CollectionCard';
+import MemoisedImage from '@components/MemoisedImage';
 import { MODAL_TYPES } from '@constants/modals';
 import useCollectionImage from '@network/hooks/useCollectionImage';
 import useCollectionList from '@network/hooks/useCollectionList';
 import useManageCollectionImage from '@network/hooks/useManageCollectionImage';
-import type { Collection } from '@ts/Chat';
+import type { ChatImage, Collection } from '@ts/Chat';
 import type { AddToCollectionModalProps } from '@ts/modal';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
-import MemoisedImage from '@components/MemoisedImage';
-import CollectionCard from '@components/CollectionCard';
 
 interface CollectionCardOverlayProps {
   selectedIds: Set<string>;
   collection: Collection;
   onClick: (collectionId: string) => void;
 }
+
+export const openAddToCollectionModal = (image: ChatImage) => {
+  Modal.open({
+    openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
+    childrenProps: { image },
+    classNames: {
+      container: 'overflow-unset lg:overflow-hidden',
+    },
+  });
+};
 
 const CollectionCardOverlay = ({
   collection,
@@ -105,15 +115,15 @@ const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
   if (!image) return null;
 
   return (
-    <div className='pointer-events-auto relative flex h-[50vh] w-full flex-col overflow-hidden rounded-t-xl bg-white shadow-2xl lg:h-full lg:max-h-[60vh] lg:w-[900px] lg:flex-row lg:rounded-xl'>
-      <div className='bg-surface relative hidden w-1/3 flex-col border-r border-gray-100 p-6 lg:flex'>
-        <h3 className='text-ink-muted mb-4 text-sm font-medium tracking-wider uppercase'>
+    <div className='pointer-events-auto relative flex h-[50vh] max-h-[50vh] w-full flex-col rounded-t-xl bg-white shadow-2xl lg:h-full lg:max-h-[60vh] lg:w-[900px] lg:flex-row lg:overflow-hidden lg:rounded-xl'>
+      <div className='lg:bg-surface absolute top-0 left-1/2 flex max-h-[200px] w-auto transform-[translate(-50%,-225px)] flex-col rounded-lg border-0 border-gray-100 bg-transparent lg:relative lg:top-auto lg:left-auto lg:flex lg:h-full lg:max-h-full lg:w-1/3 lg:transform-none lg:rounded-b-none lg:border-r lg:p-6'>
+        <h3 className='text-ink-muted mb-4 hidden text-sm font-medium tracking-wider uppercase lg:flex'>
           Selected Image
         </h3>
-        <div className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-gray-50'>
+        <div className='relative flex min-h-0 w-fit flex-1 items-center justify-center overflow-hidden rounded-lg border border-gray-100 bg-gray-50 lg:border-0'>
           <MemoisedImage
             src={image.originalUrl}
-            className='max-h-full max-w-full object-contain shadow-sm'
+            className='max-h-[200px] max-w-full object-contain shadow-sm lg:max-h-full'
             alt='Selected'
           />
         </div>
@@ -140,7 +150,7 @@ const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
               <div className='border-brand h-8 w-8 animate-spin rounded-full border-4 border-solid border-t-transparent lg:h-12 lg:w-12' />
             </div>
           ) : (
-            <div className='grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] place-items-center gap-3 p-4 lg:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] lg:gap-4'>
+            <div className='grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] place-items-center gap-3 p-4 lg:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] lg:gap-4'>
               {collections.map((collection) => (
                 <CollectionCardOverlay
                   key={collection.collectionId}
