@@ -22,7 +22,7 @@ const MessageHeader = ({ createdAt, isAssistant }: MessageHeaderProps) => {
     >
       <div
         className={combineClassnames(
-          'flex h-9 max-h-fit w-9 items-center justify-center rounded-full p-2 sm:h-12 sm:w-12',
+          'flex h-9 w-9 items-center justify-center rounded-full p-2 sm:h-12 sm:w-12',
           isAssistant
             ? 'bg-surface-hover/75 text-brand text-lg sm:text-2xl'
             : 'bg-brand-dark text-surface text-base sm:text-xl',
