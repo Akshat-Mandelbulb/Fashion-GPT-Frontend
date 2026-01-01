@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IoIosMenu, IoMdAdd, IoMdClose } from 'react-icons/io';
+import { IoMdAdd, IoMdClose } from 'react-icons/io';
 import { useAtom } from 'jotai';
 
 import { sidebarAtom } from '@atoms/sidebarAtom';
@@ -8,10 +8,10 @@ import { MODAL_TYPES } from '@constants/modals';
 import { combineClassnames } from '@utils';
 
 import ChatHistoryList from './ChatHistoryList';
-import Collapsible from './Collapsible';
 import CollectionList from './CollectionList';
-import Modal from './modal';
 import NewChatButton from './NewChatButton';
+import Collapsible from '../Collapsible';
+import Modal from '../modal';
 
 const { APP_NAME } = LABELS;
 

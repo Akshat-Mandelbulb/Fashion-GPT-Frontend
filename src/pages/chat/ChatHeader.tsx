@@ -3,7 +3,7 @@ import { AiOutlineDelete } from 'react-icons/ai';
 import { GiLargeDress } from 'react-icons/gi';
 import { FiEdit } from 'react-icons/fi';
 import Modal from '@components/modal';
-import SidebarMenuButton from '@components/SidebarMenuButton';
+import SidebarMenuButton from '@components/sidebar/SidebarMenuButton';
 import { MODAL_TYPES } from '@constants/modals';
 import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
 

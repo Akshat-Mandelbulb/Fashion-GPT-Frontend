@@ -3,7 +3,7 @@ import CreateCollectionModal from '@components/modal/CreateCollectionModal';
 import DeleteCollectionModal from '@components/modal/DeleteCollectionModal';
 import DeleteConversationModal from '@components/modal/DeleteConversationModal';
 import ImageModal from '@components/modal/ImageModal';
-import MoodboardModal from '@components/Moodboard/MoodboardModal';
+import MoodboardModal from '@components/modal/moodboard';
 import type { ModalPropsMap } from '@ts/modal';
 
 export const MODAL_TYPES = {

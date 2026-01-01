@@ -15,7 +15,7 @@ import {
   setIsViewAllCollectionScreen,
 } from '@store/reducers/collections';
 import { useAppDispatch, useAppSelector } from '@store';
-import SidebarMenuButton from '@components/SidebarMenuButton';
+import SidebarMenuButton from '@components/sidebar/SidebarMenuButton';
 
 const EmptyPlaceholder = () => {
   return (

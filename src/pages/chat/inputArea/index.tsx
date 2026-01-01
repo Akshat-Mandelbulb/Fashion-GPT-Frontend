@@ -21,7 +21,7 @@ import {
 } from '@store/reducers/messages';
 import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
-import AnimatedPlaceholder from '../AnimatedPlaceholder';
+import AnimatedPlaceholder from '@components/AnimatedPlaceholder';
 import InputImages from './InputImages';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;

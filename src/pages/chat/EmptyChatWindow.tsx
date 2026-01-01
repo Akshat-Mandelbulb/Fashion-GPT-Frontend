@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { LABELS } from '@constants/labels';
 
 import FeatureInfoTiles from './FeatureInfoTiles';
-import SidebarMenuButton from './SidebarMenuButton';
+import SidebarMenuButton from '../../components/sidebar/SidebarMenuButton';
 
 const { WELCOME_TO_FASH_NOVA_AI, YOUR_PERSONAL_FASHION_DESIGN_ASSISTANT } =
   LABELS;

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import type { MessageSection } from '@ts/Chat';
-import MessageBubble from './messageBubble';
+import MessageBubble from '@components/messageBubble';
 
 interface MessageSectionProps {
   messageSections: MessageSection[];

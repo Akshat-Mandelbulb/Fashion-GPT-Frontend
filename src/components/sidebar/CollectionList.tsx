@@ -17,7 +17,7 @@ import {
 } from '@store/reducers/messages';
 
 import CollectionTile from './CollectionTile';
-import CollectionTileSkeleton from './skeletons/CollectionTileSkeleton';
+import CollectionTileSkeleton from '../skeletons/CollectionTileSkeleton';
 
 const { NO_COLLECTIONS_FOUND } = LABELS;
 

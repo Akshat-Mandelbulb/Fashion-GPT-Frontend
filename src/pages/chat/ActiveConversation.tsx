@@ -1,10 +1,10 @@
 import { memo, useMemo, type RefObject, type UIEventHandler } from 'react';
 
+import Scrollbar from '@components/Scrollbar';
 import type { ErrorMessage, Message, MessageSection } from '@ts/Chat';
 import { getDisplayDate } from '@utils';
 
 import MessageSections from './MessageSections';
-import Scrollbar from './Scrollbar';
 
 interface ActiveConversationProps {
   ref: RefObject<HTMLUListElement | null>;

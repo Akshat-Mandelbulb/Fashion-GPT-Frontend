@@ -8,9 +8,7 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import ActiveConversation from '@components/ActiveConversation';
-import EmptyChatWindow from '@components/EmptyChatWindow';
-import InputArea from '@components/inputArea';
+import EmptyChatWindow from '@pages/chat/EmptyChatWindow';
 import { ROUTES } from '@constants/routes';
 import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
@@ -23,6 +21,8 @@ import {
 import type { Message } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
+import InputArea from './inputArea';
+import ActiveConversation from './ActiveConversation';
 import ChatHeader from './ChatHeader';
 
 const Chat = () => {
