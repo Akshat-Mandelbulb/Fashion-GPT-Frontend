@@ -128,7 +128,7 @@ const CollectionDetailsHeader = ({
             <button
               onClick={handleOpenMoodboardModal}
               className={combineClassnames(
-                'group hover:shadow-brand/30 relative mb-1 shrink-0 overflow-hidden rounded-full bg-linear-to-r from-[#D4A88C] to-[#C49779] px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5',
+                'group hover:shadow-brand/30 from-brand to-brand-dark relative mb-1 shrink-0 overflow-hidden rounded-full bg-linear-to-r px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5',
                 showMoodboardButton ? 'hidden lg:flex' : 'hidden',
               )}
             >

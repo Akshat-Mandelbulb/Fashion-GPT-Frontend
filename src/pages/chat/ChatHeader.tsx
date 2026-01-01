@@ -81,7 +81,7 @@ const ChatHeader = ({
           <div className='hidden flex-row items-center gap-2 lg:flex'>
             <button
               onClick={handleViewMoodboard}
-              className='rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
+              className='from-brand to-brand-dark rounded-lg bg-linear-to-br p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
             >
               <p className='hidden flex-1 md:flex'>{'View Moodboard'}</p>
               <GiLargeDress className='flex-1 text-lg md:hidden' />

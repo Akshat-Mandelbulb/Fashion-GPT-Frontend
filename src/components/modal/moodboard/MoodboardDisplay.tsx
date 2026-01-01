@@ -65,7 +65,7 @@ const MoodboardDisplay = ({ images, moodboard }: MoodboardDisplayProps) => {
             icon='💫'
             title='Aesthetic Overview'
           />
-          <div className='rounded-xl border border-[#D4A88C]/20 bg-[#fffcf9] p-6 text-sm leading-relaxed text-[#5A4E48] shadow-sm'>
+          <div className='border-brand/20 bg-canvas text-ink rounded-xl border p-6 text-sm leading-relaxed shadow-sm'>
             <p className='font-medium opacity-90'>{aesthetics}</p>
           </div>
         </MoodboardSection>
