@@ -17,24 +17,28 @@ export interface ModalPropsType<T = unknown> {
 
 interface ModalState<K extends ModalType = ModalType> {
   isOpen: boolean;
+  visible: boolean;
   modalProps?: ModalPropsType<ModalPropsMap[K]>;
 }
 
 const initialState: ModalState = {
   isOpen: false,
+  visible: false,
 };
 
 const modalSlice = createSlice({
   name: 'modal',
   initialState,
   reducers: {
+    setVisible: (state, { payload }: PayloadAction<boolean>) => {
+      state.visible = payload;
+    },
     openModal: (state, { payload }: PayloadAction<ModalPropsType<any>>) => {
       state.isOpen = true;
       state.modalProps = payload;
     },
     closeModal: (state) => {
       state.isOpen = false;
-      state.modalProps = undefined;
     },
     resetModal: (state) => {
       state.modalProps = undefined;
@@ -42,7 +46,8 @@ const modalSlice = createSlice({
   },
 });
 
-export const { openModal, closeModal, resetModal } = modalSlice.actions;
+export const { setVisible, openModal, closeModal, resetModal } =
+  modalSlice.actions;
 
 export const modalManager = (state: { modal: ModalState }) => state.modal;
 

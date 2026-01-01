@@ -1,7 +1,8 @@
-import { memo } from 'react';
+import { memo, useCallback } from 'react';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { GiLargeDress } from 'react-icons/gi';
 import { FiEdit } from 'react-icons/fi';
+
 import Modal from '@components/modal';
 import SidebarMenuButton from '@components/sidebar/SidebarMenuButton';
 import { MODAL_TYPES } from '@constants/modals';
@@ -20,7 +21,7 @@ const ChatHeader = ({
   conversation,
   currentConversationId,
 }: ChatHeaderProps) => {
-  const handleDeleteConversation = () => {
+  const handleDeleteConversation = useCallback(() => {
     if (currentConversationId) {
       Modal.open({
         openModalType: MODAL_TYPES.DELETE_CONVERSATION,
@@ -30,6 +31,39 @@ const ChatHeader = ({
         },
       });
     }
+  }, [currentConversationId]);
+
+  const handleViewMoodboard = useCallback(() => {
+    if (currentConversationId) {
+      Modal.open({
+        openModalType: MODAL_TYPES.MOODBOARD_MODAL,
+        childrenProps: {
+          referenceId: currentConversationId,
+          referenceType: 'CONVERSATION',
+        },
+      });
+    }
+  }, [currentConversationId]);
+
+  const handleOpenOptionMenu = () => {
+    Modal.open({
+      openModalType: MODAL_TYPES.OPTION_MENU,
+      childrenProps: {
+        title: 'Options',
+        items: [
+          {
+            label: 'View Moodboard',
+            icon: GiLargeDress,
+            onClick: handleViewMoodboard,
+          },
+          {
+            label: 'Delete Conversation',
+            icon: AiOutlineDelete,
+            onClick: handleDeleteConversation,
+          },
+        ],
+      },
+    });
   };
 
   return (
@@ -46,15 +80,7 @@ const ChatHeader = ({
         <>
           <div className='hidden flex-row items-center gap-2 lg:flex'>
             <button
-              onClick={() =>
-                Modal.open({
-                  openModalType: MODAL_TYPES.MOODBOARD_MODAL,
-                  childrenProps: {
-                    referenceId: currentConversationId!,
-                    referenceType: 'CONVERSATION',
-                  },
-                })
-              }
+              onClick={handleViewMoodboard}
               className='rounded-lg bg-linear-to-br from-[#D4A88C] to-[#C49779] p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
             >
               <p className='hidden flex-1 md:flex'>{'View Moodboard'}</p>
@@ -67,9 +93,12 @@ const ChatHeader = ({
               <AiOutlineDelete className='text-xl text-white' />
             </button>
           </div>
-          <div className='flex lg:hidden'>
+          <button
+            onClick={handleOpenOptionMenu}
+            className='flex lg:hidden'
+          >
             <FiEdit className='text-xl text-gray-500' />
-          </div>
+          </button>
         </>
       )}
       {messageList?.length === 0 && (

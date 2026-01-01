@@ -5,8 +5,8 @@ import { ROUTES } from '@constants/routes';
 import useDeleteConversation from '@network/hooks/useDeleteConversation';
 import type { DeleteConversationModalProps } from '@ts/modal';
 
-import Dialog from './Dialog';
 import Modal from '.';
+import Dialog from './Dialog';
 
 const DeleteConversationModal: FC<DeleteConversationModalProps> = ({
   conversationId,
@@ -36,7 +36,7 @@ const DeleteConversationModal: FC<DeleteConversationModalProps> = ({
       onCancel={Modal.close}
       onConfirm={handleDelete}
       classNames={{
-        confirm: 'bg-red-100 text-red-600 hover:bg-red-100 hover:text-red-600',
+        confirm: 'bg-red-600 text-white hover:bg-red-700 hover:shadow-lg',
       }}
     />
   );

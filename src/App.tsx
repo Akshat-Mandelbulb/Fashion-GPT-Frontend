@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import Chat from '@pages/chat';
 import RootModal from '@components/modal';
-import Sidebar from '@components/Sidebar';
+import Sidebar from '@components/sidebar';
 import { ROUTES } from '@constants/routes';
 import Collections from '@pages/Collections';
 import CollectionDetail from '@pages/collectionDetails';

@@ -8,6 +8,7 @@ import {
   modalManager,
   openModal,
   resetModal,
+  setVisible,
   type ModalPropsType,
 } from '@store/reducers/modals';
 import type { ModalPropsMap } from '@ts/modal';
@@ -17,7 +18,7 @@ const modalRoot = document.querySelector('#modal-root') as Element;
 
 const Modal = () => {
   const dispatch = useAppDispatch();
-  const { isOpen, modalProps } = useAppSelector(modalManager);
+  const { isOpen, visible, modalProps } = useAppSelector(modalManager);
   const {
     openModalType,
     childrenProps,
@@ -26,11 +27,10 @@ const Modal = () => {
     onClose,
   } = modalProps || {};
 
-  const [visible, setVisible] = useState(false);
   const [Component, setComponent] = useState<FC<any> | null>(null);
 
   useEffect(() => {
-    if (isOpen) setVisible(isOpen);
+    if (isOpen) dispatch(setVisible(isOpen));
   }, [isOpen]);
 
   const handleClose = (e: MouseEvent) => {
@@ -59,7 +59,7 @@ const Modal = () => {
         onAnimationEnd={(e) => {
           if (e.target !== e.currentTarget) return;
           if (!isOpen) {
-            setVisible(false);
+            dispatch(setVisible(false));
             dispatch(resetModal());
           }
         }}
@@ -87,8 +87,16 @@ Modal.close = () => {
 Modal.open = <T extends ModalType>(
   payload: ModalPropsType<ModalPropsMap[T]>,
 ) => {
-  Modal.close();
-  return store.dispatch(openModal(payload));
+  const state = store.getState() as any;
+  if (state.modal.visible) {
+    Modal.close();
+    setTimeout(() => {
+      store.dispatch(openModal(payload));
+    }, 600);
+  } else {
+    Modal.close();
+    return store.dispatch(openModal(payload));
+  }
 };
 
 export default Modal;

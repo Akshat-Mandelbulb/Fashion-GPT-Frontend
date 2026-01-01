@@ -5,6 +5,13 @@ import rootReducer from './reducers';
 
 const store = configureStore({
   reducer: rootReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ['modal/openModal'],
+        ignoredPaths: ['modal.modalProps.childrenProps'],
+      },
+    }),
 });
 
 type RootState = ReturnType<typeof store.getState>;

@@ -157,7 +157,6 @@ const InputArea = () => {
         onBlur={() => setInputFocused(false)}
         className='text-ink scrollbar field-sizing-content max-h-[200px] min-h-10 w-full flex-1 resize-none border-none bg-transparent p-2 text-sm leading-relaxed outline-0 focus:ring-0 sm:text-base'
         rows={6}
-        autoFocus
         onInput={handleInput}
       />
     );
