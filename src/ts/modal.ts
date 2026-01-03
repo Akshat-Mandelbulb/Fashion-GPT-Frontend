@@ -1,3 +1,5 @@
+import type { IconType } from 'react-icons';
+
 import type { ChatImage } from './Chat';
 
 export interface AddToCollectionModalProps {
@@ -9,13 +11,32 @@ export interface MoodboardModalProps {
   referenceType: 'CONVERSATION' | 'COLLECTION';
 }
 
+export interface DeleteConversationModalProps {
+  conversationId: string;
+}
+
+export interface DeleteCollectionModalProps {
+  collectionId: string;
+}
+
+export interface OptionMenuItem {
+  label: string;
+  onClick?: () => void;
+  icon?: IconType;
+}
+
+export interface OptionMenuProps {
+  title?: string;
+  items: OptionMenuItem[];
+}
+
 export interface DialogProps {
   title: string;
   label: string;
   cancelLabel: string;
   confirmLabel: string;
-  onCancel: () => void;
-  onConfirm: () => void;
+  onCancel?: () => void;
+  onConfirm?: () => void;
   classNames?: {
     container?: string;
     header?: string;
@@ -33,5 +54,7 @@ export interface ModalPropsMap {
   IMAGE_MODAL: ChatImage;
   ADD_TO_COLLECTION: AddToCollectionModalProps;
   MOODBOARD_MODAL: MoodboardModalProps;
-  DIALOG: DialogProps;
+  DELETE_CONVERSATION: DeleteConversationModalProps;
+  DELETE_COLLECTION: DeleteCollectionModalProps;
+  OPTION_MENU: OptionMenuProps;
 }

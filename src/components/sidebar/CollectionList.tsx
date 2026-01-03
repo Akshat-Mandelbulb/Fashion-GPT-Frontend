@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Virtuoso } from 'react-virtuoso';
 import { HiCollection } from 'react-icons/hi';
+import { useSetAtom } from 'jotai';
 
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { LABELS } from '@constants/labels';
 import { ROUTES } from '@constants/routes';
 import useCollectionList from '@network/hooks/useCollectionList';
@@ -15,18 +17,20 @@ import {
 } from '@store/reducers/messages';
 
 import CollectionTile from './CollectionTile';
-import CollectionTileSkeleton from './skeletons/CollectionTileSkeleton';
+import CollectionTileSkeleton from '../skeletons/CollectionTileSkeleton';
 
 const { NO_COLLECTIONS_FOUND } = LABELS;
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const setSidebar = useSetAtom(sidebarAtom);
 
   const handleClick = () => {
     dispatch(setCurrentConversationId());
     dispatch(clearNewMessages());
     navigate(ROUTES.COLLECTIONS);
+    setSidebar(false);
   };
 
   return (
@@ -36,7 +40,7 @@ const Header = () => {
         onClick={handleClick}
       >
         <HiCollection size={18} />
-        <p className='text-ink'>View Collections</p>
+        <p className='text-ink text-sm sm:text-base'>View Collections</p>
       </button>
     </div>
   );

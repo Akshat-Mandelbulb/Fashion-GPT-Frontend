@@ -1,13 +1,13 @@
 import { memo, useMemo } from 'react';
 import { Virtuoso, type ContextProp } from 'react-virtuoso';
 
+import ChatCardSkeleton from '@components/skeletons/ChatCardSkeleton';
 import { LABELS } from '@constants/labels';
 import useConversationsList from '@network/hooks/useConversationsList';
 import { useAppSelector } from '@store';
 import { messageState } from '@store/reducers/messages';
 
 import ChatHistoryCard from './ChatHistoryCard';
-import ChatCardSkeleton from './skeletons/ChatCardSkeleton';
 
 const { NO_CONVERSATIONS_FOUND } = LABELS;
 

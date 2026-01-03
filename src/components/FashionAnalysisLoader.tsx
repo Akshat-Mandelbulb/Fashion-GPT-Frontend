@@ -4,7 +4,7 @@ const FashionAnalysisLoader = () => {
   return (
     <div className='flex flex-row items-center justify-start gap-2'>
       <FashionLoader />
-      <p className='text-brand'>
+      <p className='text-brand text-[12px] leading-relaxed sm:text-[16px]'>
         Analysis in progress
         <span className='inline-flex text-2xl'>
           <span className='animate-[pulse_1.4s_ease-in-out_0s_infinite]'>

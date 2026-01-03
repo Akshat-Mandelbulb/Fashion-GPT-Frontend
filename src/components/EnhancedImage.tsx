@@ -14,21 +14,22 @@ import { combineClassnames } from '@utils';
 
 import Modal from './modal';
 import MemoisedImage from './MemoisedImage';
+import { openAddToCollectionModal } from './modal/AddToCollectionModal';
 
 export interface EnhancedImageProps {
   image: ChatImage;
+  showAddToCollectionButton?: boolean;
   src?: string;
   className?: string;
   onLoad?: (e: SyntheticEvent<HTMLImageElement, Event>) => void;
   buttonClassName?: string;
   loadingButtonClassName?: (loading?: boolean) => string;
-  aspectRatio?: number;
 }
 
 const EnhancedImage = ({
   src,
   image,
-  aspectRatio,
+  showAddToCollectionButton = true,
   buttonClassName,
   loadingButtonClassName,
   onLoad,
@@ -51,7 +52,8 @@ const EnhancedImage = ({
     Modal.open({
       openModalType: MODAL_TYPES.IMAGE_MODAL,
       classNames: {
-        container: 'py-5 px-10 items-start justify-start',
+        container:
+          'p-2.5 lg:py-5 lg:px-10 items-start lg:items-start justify-start max-h-dvh',
         overlay: 'opacity-80',
       },
       childrenProps: image,
@@ -61,10 +63,7 @@ const EnhancedImage = ({
   const handleAddToCollection = useCallback(
     (e: MouseEvent) => {
       e.stopPropagation();
-      Modal.open({
-        openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
-        childrenProps: { image },
-      });
+      openAddToCollectionModal(image);
     },
     [image],
   );
@@ -73,7 +72,7 @@ const EnhancedImage = ({
     <button
       disabled={!isLoaded || isLocalImage}
       className={combineClassnames(
-        'group relative h-40 w-40 overflow-hidden rounded-lg',
+        'group relative h-32 w-32 overflow-hidden rounded-lg lg:h-40 lg:w-40',
         buttonClassName ?? '',
         loadingButtonClassName?.(!isLoaded) ??
           (!isLoaded ? 'image-shimmer' : ''),
@@ -92,12 +91,14 @@ const EnhancedImage = ({
       />
       <div
         className={combineClassnames(
-          'absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50',
-          isLoaded && !isLocalImage ? 'flex' : 'hidden',
+          'absolute right-0 bottom-0 m-1.5 cursor-pointer rounded-lg bg-white/40 p-1 transition-all duration-200 group-hover:opacity-100 hover:bg-white/50 lg:opacity-0',
+          isLoaded && !isLocalImage && showAddToCollectionButton
+            ? 'flex'
+            : 'hidden',
         )}
         onClick={handleAddToCollection}
       >
-        <MdOutlineAddToPhotos className='h-5 w-5 text-white' />
+        <MdOutlineAddToPhotos className='h-4 w-4 text-white lg:h-5 lg:w-5' />
       </div>
     </button>
   );

@@ -8,9 +8,7 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import ActiveConversation from '@components/ActiveConversation';
-import EmptyChatWindow from '@components/EmptyChatWindow';
-import InputArea from '@components/inputArea';
+import EmptyChatWindow from '@pages/chat/EmptyChatWindow';
 import { ROUTES } from '@constants/routes';
 import useConversation from '@network/hooks/useConversation';
 import useConversationMessages from '@network/hooks/useConversationsMessages';
@@ -23,6 +21,8 @@ import {
 import type { Message } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
+import InputArea from './inputArea';
+import ActiveConversation from './ActiveConversation';
 import ChatHeader from './ChatHeader';
 
 const Chat = () => {
@@ -130,7 +130,7 @@ const Chat = () => {
   };
 
   return (
-    <div className='bg-canvas relative flex h-full flex-1 flex-col'>
+    <div className='bg-canvas relative flex h-dvh w-full flex-col overflow-hidden'>
       {!showEmptyChatWindow && (
         <ChatHeader
           currentConversationId={currentConversationId}
@@ -141,8 +141,8 @@ const Chat = () => {
       )}
       <div
         className={combineClassnames(
-          'relative flex h-full w-full flex-1 flex-col items-center overflow-hidden px-6',
-          showEmptyChatWindow ? 'justify-center pb-32' : 'justify-start',
+          'relative flex h-full min-h-0 w-full flex-1 flex-col items-center overflow-hidden px-4 lg:px-6',
+          showEmptyChatWindow ? 'justify-center' : 'justify-start',
         )}
       >
         {showEmptyChatWindow ? (

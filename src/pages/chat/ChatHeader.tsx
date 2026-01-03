@@ -1,13 +1,12 @@
-import { memo } from 'react';
+import { memo, useCallback } from 'react';
 import { AiOutlineDelete } from 'react-icons/ai';
-import { useNavigate } from 'react-router-dom';
+import { GiLargeDress } from 'react-icons/gi';
+import { FiEdit } from 'react-icons/fi';
 
 import Modal from '@components/modal';
+import SidebarMenuButton from '@components/sidebar/SidebarMenuButton';
 import { MODAL_TYPES } from '@constants/modals';
-import Dialog from '@components/modal/Dialog';
-import useDeleteConversation from '@network/hooks/useDeleteConversation';
 import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
-import { ROUTES } from '@constants/routes';
 
 interface ChatHeaderProps {
   messageList: (Message | ErrorMessage)[];
@@ -22,66 +21,85 @@ const ChatHeader = ({
   conversation,
   currentConversationId,
 }: ChatHeaderProps) => {
-  const navigate = useNavigate();
-  const { mutateAsync } = useDeleteConversation();
-
-  const handleDelete = async () => {
-    if (!currentConversationId) return;
-
-    try {
-      await mutateAsync(currentConversationId);
-      navigate(ROUTES.CHAT, { replace: true });
-    } catch (error) {
-      console.error(`Error deleting conversation: ${error}`);
-    } finally {
-      Dialog.close();
+  const handleDeleteConversation = useCallback(() => {
+    if (currentConversationId) {
+      Modal.open({
+        openModalType: MODAL_TYPES.DELETE_CONVERSATION,
+        childrenProps: { conversationId: currentConversationId },
+        classNames: {
+          container: 'sm:items-center',
+        },
+      });
     }
-  };
+  }, [currentConversationId]);
 
-  const handleDeleteConversation = () => {
-    Dialog.open({
-      title: 'Delete Conversation',
-      label: 'Are you sure you want to delete this conversation?',
-      cancelLabel: 'Cancel',
-      confirmLabel: 'Delete',
-      onCancel: () => Dialog.close(),
-      onConfirm: () => handleDelete(),
-      classNames: {
-        confirm: 'bg-red-100 text-red-600 hover:bg-red-100 hover:text-red-600',
+  const handleViewMoodboard = useCallback(() => {
+    if (currentConversationId) {
+      Modal.open({
+        openModalType: MODAL_TYPES.MOODBOARD_MODAL,
+        childrenProps: {
+          referenceId: currentConversationId,
+          referenceType: 'CONVERSATION',
+        },
+      });
+    }
+  }, [currentConversationId]);
+
+  const handleOpenOptionMenu = () => {
+    Modal.open({
+      openModalType: MODAL_TYPES.OPTION_MENU,
+      childrenProps: {
+        title: 'Options',
+        items: [
+          {
+            label: 'View Moodboard',
+            icon: GiLargeDress,
+            onClick: handleViewMoodboard,
+          },
+          {
+            label: 'Delete Conversation',
+            icon: AiOutlineDelete,
+            onClick: handleDeleteConversation,
+          },
+        ],
       },
     });
   };
 
   return (
-    <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-row items-center justify-between px-6 py-5 shadow'>
+    <header className='bg-canvas border-b-line sticky top-0 z-10 flex w-full flex-row items-center justify-between py-3 pr-3 shadow sm:py-4 md:px-5'>
+      <SidebarMenuButton />
       {conversation?.title ? (
-        <h3 className='text-ink text-2xl font-bold'>{conversation?.title}</h3>
+        <p className='text-ink line-clamp-1 w-full text-left text-base font-bold sm:text-2xl'>
+          {conversation?.title}
+        </p>
       ) : (
         <div className='skeleton-shimmer-dark h-8 w-40 max-w-full rounded-full' />
       )}
       {showActionButtons && (
-        <div className='flex flex-row items-center gap-2'>
+        <>
+          <div className='hidden flex-row items-center gap-2 lg:flex'>
+            <button
+              onClick={handleViewMoodboard}
+              className='from-brand to-brand-dark rounded-lg bg-linear-to-br p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
+            >
+              <p className='hidden flex-1 md:flex'>{'View Moodboard'}</p>
+              <GiLargeDress className='flex-1 text-lg md:hidden' />
+            </button>
+            <button
+              onClick={handleDeleteConversation}
+              className='bg-brand rounded-lg p-2 shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+            >
+              <AiOutlineDelete className='text-xl text-white' />
+            </button>
+          </div>
           <button
-            onClick={() =>
-              Modal.open({
-                openModalType: MODAL_TYPES.MOODBOARD_MODAL,
-                childrenProps: {
-                  referenceId: currentConversationId!,
-                  referenceType: 'CONVERSATION',
-                },
-              })
-            }
-            className='bg-brand rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
+            onClick={handleOpenOptionMenu}
+            className='flex lg:hidden'
           >
-            View Moodboard
+            <FiEdit className='text-xl text-gray-500' />
           </button>
-          <button
-            onClick={handleDeleteConversation}
-            className='bg-brand rounded-lg p-2 shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
-          >
-            <AiOutlineDelete className='text-xl text-white' />
-          </button>
-        </div>
+        </>
       )}
       {messageList?.length === 0 && (
         <div className='bg-sidebar absolute right-0 -bottom-1 left-0 h-1 w-full overflow-hidden'>

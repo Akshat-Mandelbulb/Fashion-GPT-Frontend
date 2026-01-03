@@ -1,3 +1,4 @@
+import type { Color } from '@ts/Moodboard';
 import { combineClassnames } from '@utils';
 import React from 'react';
 
@@ -16,7 +17,7 @@ export const ColorSwatch = ({
   const sizeClasses = {
     sm: 'w-6 h-6',
     md: 'w-8 h-8',
-    lg: 'w-16 h-16 rounded-xl after:content-[attr(data-color)] after:absolute after:-bottom-5 after:left-1/2 after:-translate-x-1/2 after:text-[10px] after:text-[#A39A95] after:whitespace-nowrap',
+    lg: 'w-16 h-16 rounded-xl after:content-[attr(data-color)] after:absolute after:-bottom-5 after:left-1/2 after:-translate-x-1/2 after:text-[10px] after:text-ink-muted after:whitespace-nowrap',
   };
 
   return (
@@ -38,26 +39,28 @@ export const ColorChip = ({
   label,
   onClick,
 }: {
-  color: string;
+  color: Color;
   label?: string;
   onClick?: () => void;
 }) => {
   return (
     <div
-      className='group flex cursor-pointer items-center gap-2 rounded-full border border-[#E5DBCE] bg-white py-1.5 pr-3 pl-1.5 shadow-sm transition-all hover:border-[#D4A88C] hover:shadow-md'
+      className='group border-surface-hover hover:border-brand flex cursor-pointer items-center gap-2 rounded-full border bg-white py-1.5 pr-3 pl-1.5 shadow-sm transition-all hover:shadow-md'
       onClick={onClick}
-      title={color}
+      title={color.name}
     >
       <div
         className='h-6 w-6 rounded-full shadow-inner ring-1 ring-black/5'
-        style={{ backgroundColor: color }}
+        style={{ backgroundColor: color.hex }}
       />
-      <span className='font-mono text-xs font-medium text-[#5A4E48] capitalize group-hover:text-[#7D6B60]'>
-        {label || color}
+      <span className='text-ink group-hover:text-ink font-mono text-xs font-medium capitalize'>
+        {label || color.name}
       </span>
     </div>
   );
 };
+
+// --- Tag Components ---
 
 // --- Tag Components ---
 
@@ -70,7 +73,7 @@ const Tag = ({
 }) => (
   <span
     className={combineClassnames(
-      'rounded-full border border-[#E5DBCE] px-3 py-1 text-xs capitalize',
+      'border-surface-hover text-ink rounded-full border px-3 py-1 text-xs capitalize',
       className,
     )}
   >
@@ -88,8 +91,8 @@ export const StyleTag = ({
   <Tag
     className={
       large
-        ? 'bg-linear-to-br from-[#FDF8F3] to-[#F5F0E8] px-4 py-2 text-sm text-[#5A4E48]'
-        : 'bg-white text-[#5A4E48]'
+        ? 'from-canvas to-surface text-ink bg-linear-to-br px-4 py-2 text-sm'
+        : 'bg-white'
     }
   >
     {label}
@@ -106,8 +109,8 @@ export const FabricTag = ({
   <Tag
     className={
       large
-        ? 'border-none bg-[#D4A88C] px-4 py-1.5 font-medium text-white'
-        : 'bg-white text-[#5A4E48]'
+        ? 'bg-brand border-none px-4 py-1.5 font-medium text-white'
+        : 'bg-white'
     }
   >
     {label}
@@ -115,19 +118,19 @@ export const FabricTag = ({
 );
 
 export const PatternTag = ({ label }: { label: string }) => (
-  <Tag className='border-none bg-gradient-to-br from-[#7D6B60] to-[#5A4E48] px-4 py-2 font-medium text-white'>
+  <Tag className='from-ink-muted to-ink border-none bg-linear-to-br px-4 py-2 font-medium text-white'>
     {label}
   </Tag>
 );
 
 export const MoodKeywordTag = ({ label }: { label: string }) => (
-  <span className='rounded-full bg-gradient-to-br from-[#D4A88C] to-[#C49779] px-5 py-2.5 text-sm font-semibold tracking-wider text-white uppercase shadow-md'>
+  <span className='from-brand to-brand-dark rounded-full bg-linear-to-br px-5 py-2.5 text-sm font-semibold tracking-wider text-white uppercase shadow-md'>
     {label}
   </span>
 );
 
 export const DemoTag = ({ label }: { label: string }) => (
-  <span className='rounded-2xl bg-[#D4A88C] px-3.5 py-1.5 text-xs font-medium text-white'>
+  <span className='bg-brand rounded-2xl px-3.5 py-1.5 text-xs font-medium text-white'>
     {label}
   </span>
 );
@@ -145,11 +148,11 @@ export const SectionTitle = ({
 }) => (
   <div
     className={combineClassnames(
-      'mb-4 flex items-center gap-3 border-b border-[#E5DBCE/60] pb-2 text-sm font-bold tracking-wide text-[#5A4E48] uppercase',
+      'border-surface-hover/60 text-ink mb-4 flex items-center gap-3 border-b pb-2 text-sm font-bold tracking-wide uppercase',
       className,
     )}
   >
-    <span className='flex h-6 w-6 items-center justify-center rounded-full bg-[#E5DBCE]/30 text-base'>
+    <span className='bg-surface-hover/30 flex h-6 w-6 items-center justify-center rounded-full text-base'>
       {icon}
     </span>
     {title}
@@ -159,7 +162,13 @@ export const SectionTitle = ({
 export const MoodboardSection = ({
   children,
   className,
+  last,
 }: {
   children: React.ReactNode;
   className?: string;
-}) => <div className={combineClassnames('mb-8', className)}>{children}</div>;
+  last?: boolean;
+}) => (
+  <div className={combineClassnames(last ? '' : 'mb-8', className)}>
+    {children}
+  </div>
+);

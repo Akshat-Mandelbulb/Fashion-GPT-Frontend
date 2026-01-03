@@ -35,17 +35,21 @@ const LIST: FeatureInfoTileProps[] = [
 
 const InfoTile = ({ emoji, title, description }: FeatureInfoTileProps) => {
   return (
-    <div className='border-brand/20 hover:border-brand/40 from-canvas to-sidebar flex h-full flex-col items-center justify-center gap-3 rounded-xl border bg-linear-to-b p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(212,168,140,0.25)]'>
-      <h1 className='text-7xl'>{emoji}</h1>
-      <h3 className='text-ink text-lg font-semibold'>{title}</h3>
-      <p className='text-ink-muted text-center text-base'>{description}</p>
+    <div className='border-brand/20 hover:border-brand/40 from-canvas to-sidebar flex h-full flex-row items-start justify-center gap-3 rounded-xl border bg-linear-to-b p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(212,168,140,0.25)] sm:flex-col sm:items-center sm:p-5'>
+      <h1 className='text-3xl sm:text-5xl'>{emoji}</h1>
+      <div className='flex flex-col items-start justify-center gap-1 sm:items-center'>
+        <h6 className='text-ink text-sm font-semibold sm:text-lg'>{title}</h6>
+        <p className='text-ink-muted text-xss text-left sm:text-center sm:text-base'>
+          {description}
+        </p>
+      </div>
     </div>
   );
 };
 
 const FeatureInfoTiles = () => {
   return (
-    <div className='mt-8 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-stretch gap-4'>
+    <div className='scrollbar-hidden grid min-h-0 grid-cols-[repeat(auto-fit,minmax(200px,1fr))] items-stretch gap-4 overflow-y-auto px-2 py-8'>
       {LIST.map((card, idx) => (
         <InfoTile
           key={idx}

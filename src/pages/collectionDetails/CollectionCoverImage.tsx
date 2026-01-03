@@ -38,11 +38,12 @@ const CollectionCoverImage = ({
       image={image}
       src={image.originalUrl}
       loadingButtonClassName={buttonClassName}
-      buttonClassName='h-full w-full'
+      buttonClassName='h-full w-full lg:h-full lg:w-full'
       className={combineClassnames(
         'h-full w-full object-cover brightness-50',
         className,
       )}
+      showAddToCollectionButton={false}
     />
   );
 };

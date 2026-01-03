@@ -21,7 +21,7 @@ import {
 } from '@store/reducers/messages';
 import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
-import AnimatedPlaceholder from '../AnimatedPlaceholder';
+import AnimatedPlaceholder from '@components/AnimatedPlaceholder';
 import InputImages from './InputImages';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
@@ -74,13 +74,10 @@ const InputArea = () => {
         const imageId = file.name + index.toString() + Date.now().toString();
 
         img.onload = () => {
-          const aspectRatio = img.width / img.height;
-
           resolve({
             filename: file.name,
             originalUrl: objectUrl,
             imageId: imageId,
-            aspectRatio: aspectRatio,
             isLocal: true,
           });
         };
@@ -158,17 +155,16 @@ const InputArea = () => {
         }}
         onFocus={() => setInputFocused(true)}
         onBlur={() => setInputFocused(false)}
-        className='text-ink scrollbar field-sizing-content max-h-[200px] min-h-10 w-full flex-1 resize-none border-none bg-transparent p-2 text-[15px] leading-relaxed outline-0 focus:ring-0'
+        className='text-ink scrollbar field-sizing-content max-h-[200px] min-h-10 w-full flex-1 resize-none border-none bg-transparent p-2 text-sm leading-relaxed outline-0 focus:ring-0 sm:text-base'
         rows={6}
-        autoFocus
         onInput={handleInput}
       />
     );
   }, [input]);
 
   return (
-    <div className='border-surface-hover bg-canvas border-t p-6'>
-      <div className='border-surface-hover mx-auto flex max-w-[1000px] flex-col gap-2 rounded-xl border bg-white px-3 py-2.5 shadow-[0_2px_8px_rgba(212,168,140,0.1)]'>
+    <div className='border-surface-hover left-0 z-10 border-t bg-transparent p-3 sm:p-6'>
+      <div className='border-surface-hover mx-auto flex max-w-[1000px] flex-col gap-2 rounded-xl border bg-white p-1.5 shadow-[0_2px_8px_rgba(212,168,140,0.1)] sm:px-3 sm:py-2.5'>
         {hasFiles && (
           <InputImages
             removeFile={removeFile}
@@ -179,7 +175,7 @@ const InputArea = () => {
           <div className='relative flex flex-1'>{renderTextArea()}</div>
         )}
 
-        <div className='flex w-full items-end justify-between gap-3'>
+        <div className='flex w-full items-end justify-between gap-0 sm:gap-3'>
           <button
             onClick={handleImageUpload}
             className='text-ink-muted hover:bg-canvas hover:text-brand cursor-pointer rounded-md p-2 transition-colors'
@@ -215,9 +211,9 @@ const InputArea = () => {
           </button>
         </div>
       </div>
-      <div className='text-ink-muted mx-auto mt-3 max-w-[800px] text-center text-xs'>
+      <p className='text-ink-muted text-xss mx-auto mt-3 max-w-[800px] text-center sm:text-xs'>
         {UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES}
-      </div>
+      </p>
     </div>
   );
 };

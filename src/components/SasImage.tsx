@@ -3,12 +3,11 @@ import { memo } from 'react';
 import useSasImage from '@network/hooks/useSasImage';
 import type { ChatImage } from '@ts/Chat';
 
-import EnhancedImage from './EnhancedImage';
+import EnhancedImage, { type EnhancedImageProps } from './EnhancedImage';
 
-interface SasImageProps {
+interface SasImageProps extends EnhancedImageProps {
   image: ChatImage;
   className?: string;
-  aspectRatio?: number;
 }
 
 const SasImage = ({ image, ...rest }: SasImageProps) => {
