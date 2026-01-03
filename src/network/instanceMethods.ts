@@ -25,6 +25,14 @@ async function _post<T, Body = object, Params = object>(
   return response.data;
 }
 
+async function _postForm<T, Body extends FormData, Params = object>(
+  url: string,
+  data: Body,
+  config?: ApiCallConfig<Params>,
+): Promise<T> {
+  return await instance.postForm(url, data, config);
+}
+
 async function _put<T, Body = object, Params = object>(
   url: string,
   data: Body,
@@ -45,4 +53,4 @@ async function _delete<T, Body = object, Params = object>(
   return response.data;
 }
 
-export { _get, _delete, _put, _post };
+export { _get, _delete, _put, _post, _postForm };

@@ -9,8 +9,9 @@ import {
 import { VscSend } from 'react-icons/vsc';
 
 import UploadImageIcon from '@assets/svg/UploadImageIcon';
+import AnimatedPlaceholder from '@components/AnimatedPlaceholder';
 import { LABELS } from '@constants/labels';
-import useConversationChat from '@network/hooks/useConversationChat';
+import useMessageStreaming from '@network/hooks/useMessageStreaming';
 import { useAppDispatch, useAppSelector } from '@store';
 import {
   messageState,
@@ -21,7 +22,6 @@ import {
 } from '@store/reducers/messages';
 import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
 
-import AnimatedPlaceholder from '@components/AnimatedPlaceholder';
 import InputImages from './InputImages';
 
 const { UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES } = LABELS;
@@ -41,7 +41,7 @@ const InputArea = () => {
 
   const hasFiles = selectedFiles.length > 0;
 
-  const { mutateAsync: conversationChatMutation } = useConversationChat();
+  const { handleStream } = useMessageStreaming();
 
   const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
     const target = e.currentTarget;
@@ -116,10 +116,10 @@ const InputArea = () => {
       dispatch(setNewConversationLoading(true));
     }
 
-    conversationChatMutation({
+    await handleStream({
       conversationId: currentConversationId,
-      query,
       files: images,
+      query,
     });
   };
 
