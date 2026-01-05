@@ -1,17 +1,8 @@
 import { LABELS } from '@constants/labels';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import {
-  MessageRole,
-  type Conversation,
-  type ErrorMessage,
-  type Message,
-} from '@ts/Chat';
-import type {
-  StreamingMessageContent,
-  StreamingMessages,
-  StreamingMessagesData,
-} from '@ts/stream';
+import { type Conversation, type ErrorMessage, type Message } from '@ts/Chat';
+import type { StreamingMessageContent } from '@ts/stream';
 
 interface MessageState {
   newConversations: Conversation[];
