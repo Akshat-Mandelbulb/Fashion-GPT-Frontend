@@ -1,10 +1,13 @@
+import { LABELS } from '@constants/labels';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
+import { type Conversation, type ErrorMessage, type Message } from '@ts/Chat';
+import type { StreamingMessageContent } from '@ts/stream';
 
 interface MessageState {
   newConversations: Conversation[];
   newMessages: (Message | ErrorMessage)[];
+  statusText: string;
   newConversationLoading?: boolean;
   newMessageLoading?: Partial<Message>;
   currentConversationId?: string;
@@ -13,6 +16,7 @@ interface MessageState {
 const initialState: MessageState = {
   newConversations: [],
   newMessages: [],
+  statusText: LABELS.ANALYSIS_IN_PROGRESS,
 };
 
 const messageSlice = createSlice({
@@ -68,6 +72,23 @@ const messageSlice = createSlice({
       state.newMessageLoading = undefined;
       state.newMessages = [];
     },
+    setStatusText: (state, { payload }: PayloadAction<string>) => {
+      state.statusText = payload;
+    },
+    appendMessageText: (
+      state,
+      { payload }: PayloadAction<StreamingMessageContent['data']>,
+    ) => {
+      state.newMessages = state.newMessages.map((message) => {
+        if (message.messageId === payload.messageId) {
+          return {
+            ...message,
+            text: (message as Message).text + (payload.text ?? ''),
+          };
+        }
+        return message;
+      });
+    },
   },
 });
 
@@ -81,6 +102,8 @@ export const {
   clearNewMessages,
   clearMessageStates,
   resetNewConversations,
+  setStatusText,
+  appendMessageText,
 } = messageSlice.actions;
 export const messageState = (state: { messages: MessageState }) =>
   state.messages;

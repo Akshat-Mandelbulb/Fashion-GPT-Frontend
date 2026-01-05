@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { IoMdClose } from 'react-icons/io';
 
-import MemoisedImage from '../MemoisedImage';
+import MemoisedImage from '@components/MemoisedImage';
 
 interface InputImagesProps {
   selectedFiles: File[];

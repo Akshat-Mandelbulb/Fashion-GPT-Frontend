@@ -20,16 +20,16 @@ const ShimmerMessageHeader = ({ user: isUser }: ShimmerMessageHeaderProps) => {
   return (
     <div
       className={combineClassnames(
-        'transfrom flex items-center gap-2',
+        'flex items-center gap-2',
         isUser ? 'flex-row-reverse' : 'flex-row',
       )}
     >
       <div
         className={combineClassnames(
-          'flex max-h-fit min-h-12 min-w-12 items-center justify-center rounded-full p-2',
+          'flex h-9 max-h-fit w-9 items-center justify-center rounded-full p-2 sm:h-12 sm:w-12',
           isUser
-            ? 'bg-brand-dark text-surface text-lg'
-            : 'bg-surface-hover/75 text-brand text-2xl',
+            ? 'bg-brand-dark text-surface text-base sm:text-xl'
+            : 'bg-surface-hover/75 text-brand text-lg sm:text-2xl',
         )}
       >
         {isUser ? <FaUserTie /> : 'F'}
@@ -42,7 +42,7 @@ const ShimmerMessageHeader = ({ user: isUser }: ShimmerMessageHeaderProps) => {
       >
         <p
           className={
-            'text-brand text-sm font-semibold tracking-wider uppercase'
+            'text-brand text-xs font-semibold tracking-wider uppercase sm:text-sm'
           }
         >
           {isUser ? YOU : APP_NAME}

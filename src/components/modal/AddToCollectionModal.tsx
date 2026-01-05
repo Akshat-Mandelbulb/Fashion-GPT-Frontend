@@ -1,23 +1,33 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 
+import CollectionCard from '@components/CollectionCard';
+import MemoisedImage from '@components/MemoisedImage';
 import { MODAL_TYPES } from '@constants/modals';
 import useCollectionImage from '@network/hooks/useCollectionImage';
 import useCollectionList from '@network/hooks/useCollectionList';
 import useManageCollectionImage from '@network/hooks/useManageCollectionImage';
-import type { Collection } from '@ts/Chat';
+import type { ChatImage, Collection } from '@ts/Chat';
 import type { AddToCollectionModalProps } from '@ts/modal';
 import { combineClassnames } from '@utils';
 
 import Modal from '.';
-import MemoisedImage from '@components/MemoisedImage';
-import CollectionCard from '@components/CollectionCard';
 
 interface CollectionCardOverlayProps {
   selectedIds: Set<string>;
   collection: Collection;
   onClick: (collectionId: string) => void;
 }
+
+export const openAddToCollectionModal = (image: ChatImage) => {
+  Modal.open({
+    openModalType: MODAL_TYPES.ADD_TO_COLLECTION,
+    childrenProps: { image },
+    classNames: {
+      container: 'overflow-unset lg:overflow-hidden',
+    },
+  });
+};
 
 const CollectionCardOverlay = ({
   collection,
@@ -52,11 +62,13 @@ const CollectionCardOverlay = ({
   );
 };
 
-const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
+const AddToCollectionModal: FC<AddToCollectionModalProps> = ({ image }) => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  const { data: collectionIds, isLoading } = useCollectionImage(image.imageId);
-  const { collections } = useCollectionList(false);
+  const { data: collectionIds, isLoading } = useCollectionImage(
+    image?.imageId ?? '',
+  );
+  const { collections } = useCollectionList();
   const { mutate: manageImage } = useManageCollectionImage();
 
   useEffect(() => {
@@ -100,26 +112,30 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
     Modal.close();
   };
 
+  if (!image) return null;
+
   return (
-    <div className='pointer-events-auto absolute flex h-full max-h-[60vh] w-[900px] overflow-hidden rounded-xl bg-white shadow-2xl'>
-      <div className='bg-surface relative flex w-1/3 flex-col border-r border-gray-100 p-6'>
-        <h3 className='text-ink-muted mb-4 text-sm font-medium tracking-wider uppercase'>
+    <div className='pointer-events-auto relative flex h-[50vh] max-h-[50vh] w-full flex-col rounded-t-xl bg-white shadow-2xl lg:h-full lg:max-h-[60vh] lg:w-[900px] lg:flex-row lg:overflow-hidden lg:rounded-xl'>
+      <div className='lg:bg-surface absolute top-0 left-1/2 flex max-h-[200px] w-auto transform-[translate(-50%,-225px)] flex-col rounded-lg border-0 border-gray-100 bg-transparent lg:relative lg:top-auto lg:left-auto lg:flex lg:h-full lg:max-h-full lg:w-1/3 lg:transform-none lg:rounded-b-none lg:border-r lg:p-6'>
+        <h3 className='text-ink-muted mb-4 hidden text-sm font-medium tracking-wider uppercase lg:flex'>
           Selected Image
         </h3>
-        <div className='relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-gray-50'>
+        <div className='relative flex min-h-0 w-fit flex-1 items-center justify-center overflow-hidden rounded-lg border border-gray-100 bg-gray-50 lg:border-0'>
           <MemoisedImage
             src={image.originalUrl}
-            className='max-h-full max-w-full object-contain shadow-sm'
+            className='max-h-[200px] max-w-full object-contain shadow-sm lg:max-h-full'
             alt='Selected'
           />
         </div>
       </div>
 
       <div className='flex h-full flex-1 flex-col'>
-        <div className='flex items-center justify-between border-b border-gray-100 px-6 py-4'>
-          <h2 className='text-brand text-xl font-bold'>Add To Collection</h2>
+        <div className='flex items-center justify-between border-b border-gray-100 px-4 py-3 lg:px-6 lg:py-4'>
+          <h2 className='text-brand text-base font-bold lg:text-xl'>
+            Add To Collection
+          </h2>
           <button
-            className='text-brand hover:bg-brand/10 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors'
+            className='hover:bg-brand/10 text-brand cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition-colors lg:px-3 lg:py-1.5 lg:text-sm'
             onClick={() => {
               Modal.open({ openModalType: MODAL_TYPES.CREATE_COLLECTION });
             }}
@@ -131,10 +147,10 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
         <div className='scrollbar h-full flex-1 overflow-y-auto'>
           {isLoading ? (
             <div className='flex h-full flex-1 items-center justify-center'>
-              <div className='border-brand h-12 w-12 animate-spin rounded-full border-4 border-solid border-t-transparent' />
+              <div className='border-brand h-8 w-8 animate-spin rounded-full border-4 border-solid border-t-transparent lg:h-12 lg:w-12' />
             </div>
           ) : (
-            <div className='grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] place-items-center gap-4 p-4'>
+            <div className='grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] place-items-center gap-3 p-4 lg:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] lg:gap-4'>
               {collections.map((collection) => (
                 <CollectionCardOverlay
                   key={collection.collectionId}
@@ -149,13 +165,13 @@ const AddToCollectionModal = ({ image }: AddToCollectionModalProps) => {
 
         <div className='border-t-line flex w-full flex-row gap-3 border-t bg-gray-50/50 p-4'>
           <button
-            className='text-ink flex-1 cursor-pointer rounded-lg border border-transparent bg-gray-100 py-2.5 text-sm font-medium transition-all duration-200 hover:border-gray-200 hover:bg-gray-200'
+            className='text-ink flex-1 cursor-pointer rounded-lg border border-transparent bg-gray-100 py-2 text-xs font-medium transition-all duration-200 hover:border-gray-200 hover:bg-gray-200 lg:py-2.5 lg:text-sm'
             onClick={() => Modal.close()}
           >
             Cancel
           </button>
           <button
-            className='bg-brand hover:bg-brand-dark flex-1 cursor-pointer rounded-lg py-2.5 text-sm font-medium text-white transition-all duration-200 hover:shadow-md'
+            className='bg-brand hover:bg-brand-dark flex-1 cursor-pointer rounded-lg py-2 text-xs font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md lg:py-2.5 lg:text-sm'
             onClick={handleSave}
           >
             Save Changes

@@ -153,7 +153,13 @@ export const apiCreateCollection = async (
   body: RequestCreateCollection,
   config?: AxiosRequestConfig,
 ) => {
-  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, body, {
+  const formData = new FormData();
+  formData.append('userId', body.userId);
+  formData.append('name', body.name);
+  if (body.description) formData.append('description', body.description);
+  if (body.coverImage) formData.append('coverImage', body.coverImage);
+
+  return await _post<Collection>(COLLECTION_URL.COLLECTIONS, formData, {
     ...config,
     headers: { ...config?.headers, 'Content-Type': 'multipart/form-data' },
   });
@@ -185,4 +191,10 @@ export const apiCollectionImages = async (
     ...config,
     params,
   });
+};
+export const apiDeleteCollection = (
+  collectionId: string,
+  config?: AxiosRequestConfig,
+) => {
+  return _delete(COLLECTION_URL.DETAILS(collectionId), config);
 };

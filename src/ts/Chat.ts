@@ -3,24 +3,20 @@ export enum MessageRole {
   ASSISTANT = 'assistant',
 }
 
+interface Thumbnail {
+  size: string;
+  url: string;
+}
+
 export interface ChatImage {
-  aspectRatio: number;
   collectionIds: string[];
-  colors: string[];
   conversationId: string;
   description: string;
   expiry: number;
-  fabric: string;
   filename: string;
   imageId: string;
   originalUrl: string;
-  pattern: string;
-  primaryColor: string;
-  shade: string;
-  tags: string[];
-  thumbnailLargeUrl: string;
-  thumbnailMediumUrl: string;
-  thumbnailSmallUrl: string;
+  thumbnails: Thumbnail[];
   uploadedAt: number;
   isLocal?: boolean;
 }
@@ -58,9 +54,9 @@ export interface Collection {
   isShared: string;
   createdAt: number;
   updatedAt: number;
-  coverImageId?: string;
   description: string;
   imageCount: number;
+  coverImage?: ChatImage;
 }
 
 export interface ErrorMessage {

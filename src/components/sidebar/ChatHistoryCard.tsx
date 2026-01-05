@@ -1,6 +1,8 @@
 import { memo } from 'react';
-
 import { useNavigate } from 'react-router-dom';
+import { useSetAtom } from 'jotai';
+
+import { sidebarAtom } from '@atoms/sidebarAtom';
 import { LABELS } from '@constants/labels';
 import { useAppDispatch, useAppSelector } from '@store';
 import { clearNewMessages, messageState } from '@store/reducers/messages';
@@ -25,6 +27,7 @@ const ChatHistoryCard = ({
 }: ChatHistoryCardProps) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const setSidebar = useSetAtom(sidebarAtom);
   const { currentConversationId } = useAppSelector(messageState);
 
   const isActive = currentConversationId === conversationId;
@@ -32,6 +35,7 @@ const ChatHistoryCard = ({
   const handleClick = () => {
     dispatch(clearNewMessages());
     navigate(`/chat/${conversationId}`);
+    setSidebar(false);
   };
 
   return (
@@ -45,25 +49,21 @@ const ChatHistoryCard = ({
     >
       <p
         className={combineClassnames(
-          'mb-1 w-full truncate text-left text-sm',
+          'mb-1 w-full truncate text-left text-sm sm:text-base',
           isActive ? 'text-white' : 'text-ink',
         )}
       >
         {title}
       </p>
-      <div
+      <p
         className={combineClassnames(
-          'flex gap-2 text-xs lowercase',
+          'flex gap-2 text-xs lowercase sm:text-sm',
           isActive ? 'text-white' : 'text-ink-muted',
         )}
       >
-        <span>
-          {numberOfMessages} {MESSAGES}
-        </span>
-        <span>
-          {numberOfImages} {IMAGES}
-        </span>
-      </div>
+        {numberOfMessages} {MESSAGES}&nbsp;&nbsp;
+        {numberOfImages} {IMAGES}
+      </p>
     </button>
   );
 };

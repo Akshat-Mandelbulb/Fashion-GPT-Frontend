@@ -2,24 +2,25 @@ import { BsImage } from 'react-icons/bs';
 
 import EnhancedImage from '@components/EnhancedImage';
 import useSasImage from '@network/hooks/useSasImage';
+import type { ChatImage } from '@ts/Chat';
 import { combineClassnames } from '@utils';
 
 interface CollectionCoverImage {
   loading: boolean;
-  coverImageId?: string;
+  coverImage?: ChatImage;
   buttonClassName?: (loading?: boolean) => string;
   className?: string;
 }
 
 const CollectionCoverImage = ({
   loading,
-  coverImageId,
+  coverImage,
   buttonClassName,
   className,
 }: CollectionCoverImage) => {
-  const { image } = useSasImage(coverImageId ?? '');
+  const { image } = useSasImage(coverImage);
 
-  if (!image || !coverImageId) {
+  if (!image || !coverImage) {
     return (
       <div
         className={combineClassnames(
@@ -37,11 +38,12 @@ const CollectionCoverImage = ({
       image={image}
       src={image.originalUrl}
       loadingButtonClassName={buttonClassName}
-      buttonClassName='h-full w-full'
+      buttonClassName='h-full w-full lg:h-full lg:w-full'
       className={combineClassnames(
         'h-full w-full object-cover brightness-50',
         className,
       )}
+      showAddToCollectionButton={false}
     />
   );
 };

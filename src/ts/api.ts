@@ -40,6 +40,7 @@ export interface RequestCreateCollection {
   userId: string;
   name: string;
   description?: string;
+  coverImage?: File;
 }
 
 export interface RequestManageCollectionImage {

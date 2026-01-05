@@ -1,6 +1,6 @@
 import { Activity, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { IoIosArrowBack, IoMdAdd } from 'react-icons/io';
+import { IoMdAdd } from 'react-icons/io';
 
 import BoxWithLidIcon from '@assets/svg/BoxWithLidIcon';
 import Modal from '@components/modal';
@@ -15,17 +15,18 @@ import {
   setIsViewAllCollectionScreen,
 } from '@store/reducers/collections';
 import { useAppDispatch, useAppSelector } from '@store';
+import SidebarMenuButton from '@components/sidebar/SidebarMenuButton';
 
 const EmptyPlaceholder = () => {
   return (
     <div className='flex flex-1 flex-col items-center justify-center gap-4 pb-5'>
-      <BoxWithLidIcon className='text-ink-muted h-40 w-40' />
+      <BoxWithLidIcon className='text-ink-muted h-20 w-20 lg:h-40 lg:w-40' />
       <div className='flex flex-col items-center justify-center'>
-        <p className='text-ink-muted text-4xl font-bold tracking-tight'>
-          No Collections Yet
+        <p className='text-ink-muted text-2xl font-bold tracking-tight lg:text-4xl'>
+          {'No Collections Yet'}
         </p>
-        <p className='text-ink-muted'>
-          Start building your first collection now
+        <p className='text-ink-muted text-xss lg:text-sm'>
+          {'Start building your first collection now'}
         </p>
       </div>
     </div>
@@ -75,26 +76,20 @@ const Collections = () => {
   }, []);
 
   return (
-    <div className='bg-canvas relative flex h-full flex-1 flex-col pt-6'>
-      <header className='border-b-line flex flex-row items-center justify-start gap-5 border-b px-6 pb-5'>
-        <IoIosArrowBack
-          size={24}
-          className='text-brand-dark hidden cursor-pointer'
-          role='button'
-          onClick={() => navigate(-1)}
-        />
-        <p className='text-brand flex-1 text-3xl font-bold'>Your Collections</p>
+    <div className='bg-canvas relative flex h-full flex-1 flex-col pt-2 md:pt-6'>
+      <header className='border-b-line gap:3 flex flex-row items-center justify-start border-b pr-3 pb-3 md:gap-5 md:px-6 md:pb-5'>
+        <SidebarMenuButton />
+        <p className='text-brand flex-1 text-lg font-bold md:text-3xl'>
+          {'Your Collections'}
+        </p>
         <button
-          className='bg-brand flex cursor-pointer flex-row items-center justify-center gap-2 rounded-lg px-5 py-2.5'
+          className='bg-brand flex cursor-pointer flex-row items-center justify-center gap-2 rounded-lg p-1.5 md:px-5 md:py-2.5'
           onClick={() =>
             Modal.open({ openModalType: MODAL_TYPES.CREATE_COLLECTION })
           }
         >
-          <IoMdAdd
-            size={18}
-            className='text-white'
-          />
-          <p className='text-white'>New Collection</p>
+          <IoMdAdd className='text-xl text-white md:text-2xl' />
+          <p className='hidden text-white md:flex'>New Collection</p>
         </button>
       </header>
       <main className='scrollbar flex w-full flex-1 flex-col overflow-y-auto'>
@@ -102,9 +97,10 @@ const Collections = () => {
           <EmptyPlaceholder />
         </Activity>
         <Activity mode={isEmptyList ? 'hidden' : 'visible'}>
-          <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(220px,1fr))] place-items-center content-start gap-5 px-6 pt-5 pb-6'>
-            {collectionsList.map((data) => {
-              if (typeof data === 'boolean') return <CollectionCardSkeleton />;
+          <div className='grid w-full grid-cols-[repeat(auto-fill,minmax(144px,1fr))] place-items-center content-start gap-5 px-4 pt-3 pb-4 sm:grid-cols-[repeat(auto-fill,minmax(192px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(256px,1fr))] md:px-6 md:pt-5 md:pb-6'>
+            {collectionsList.map((data, index) => {
+              if (typeof data === 'boolean')
+                return <CollectionCardSkeleton key={index} />;
 
               const { collectionId } = data;
 

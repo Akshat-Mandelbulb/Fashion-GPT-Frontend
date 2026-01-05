@@ -31,15 +31,15 @@ const AnimatedPlaceholder = ({
   }, [animate]);
 
   return (
-    <span
+    <p
       className={combineClassnames(
-        'text-ink-muted pointer-events-none absolute top-1/2 left-0 h-fit w-full -translate-y-1/2 place-items-center truncate overflow-hidden p-2 text-sm leading-relaxed whitespace-nowrap',
+        'text-ink-muted pointer-events-none absolute top-1/2 left-0 h-fit w-full -translate-y-1/2 place-items-center truncate overflow-hidden p-2 text-xs leading-relaxed whitespace-nowrap sm:text-sm',
         hidden ? 'hidden' : '',
         animate ? 'animate-slide-cycle' : '',
       )}
     >
       {ANIMATED_PLACEHOLDERS[placeholderIndex]}
-    </span>
+    </p>
   );
 };
 

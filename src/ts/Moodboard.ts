@@ -1,9 +1,14 @@
 import type { ChatImage } from './Chat';
 
+export interface Color {
+  hex: string;
+  name: string;
+}
+
 export interface MoodboardColorPalette {
   colorDistribution: Record<string, number>;
-  dominantColors: string[];
-  primaryColors: string[];
+  dominantColors: Color[];
+  primaryColors: Color[];
   shades: string[];
 }
 
