@@ -22,6 +22,7 @@ export const LABELS = {
   UPLOAD_IMAGES_AND_CHAT_ABOUT_YOUR_FASHION_CHOICES:
     ' Upload images and chat about your fashion choices',
   ANALYZING: 'Analyzing...',
+  ANALYSIS_IN_PROGRESS: 'Analysis in progress',
 };
 
 export const PLACEHOLDERS = {
