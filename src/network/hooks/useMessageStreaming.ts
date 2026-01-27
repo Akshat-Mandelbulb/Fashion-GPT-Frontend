@@ -8,6 +8,7 @@ import {
   messageState,
   setAddNewConversation,
   setAddNewMessage,
+  setCurrentConversationId,
   setNewConversationLoading,
   setNewMessageLoading,
   setRemoveLastMessage,
@@ -37,6 +38,7 @@ const useMessageStreaming = () => {
         }
         break;
       case StreamingTypeEnum.CONVERSATION:
+        dispatch(setCurrentConversationId(data.conversationId));
         dispatch(setAddNewConversation(data));
         dispatch(setNewConversationLoading(false));
         break;
