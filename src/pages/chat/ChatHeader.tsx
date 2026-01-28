@@ -21,6 +21,8 @@ const ChatHeader = ({
   conversation,
   currentConversationId,
 }: ChatHeaderProps) => {
+  const showMoodboardButton = (conversation?.imageCount ?? 0) > 0;
+
   const handleDeleteConversation = useCallback(() => {
     if (currentConversationId) {
       Modal.open({
@@ -79,13 +81,15 @@ const ChatHeader = ({
       {showActionButtons && (
         <>
           <div className='hidden flex-row items-center gap-2 lg:flex'>
-            <button
-              onClick={handleViewMoodboard}
-              className='from-brand to-brand-dark rounded-lg bg-linear-to-br p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
-            >
-              <p className='hidden flex-1 md:flex'>{'View Moodboard'}</p>
-              <GiLargeDress className='flex-1 text-lg md:hidden' />
-            </button>
+            {showMoodboardButton && (
+              <button
+                onClick={handleViewMoodboard}
+                className='from-brand to-brand-dark rounded-lg bg-linear-to-br p-2 text-sm font-medium text-white shadow-sm transition-transform hover:-translate-y-px hover:shadow-md md:px-4'
+              >
+                <p className='hidden flex-1 md:flex'>{'View Moodboard'}</p>
+                <GiLargeDress className='flex-1 text-lg md:hidden' />
+              </button>
+            )}
             <button
               onClick={handleDeleteConversation}
               className='bg-brand rounded-lg p-2 shadow-sm transition-transform hover:-translate-y-px hover:shadow-md'
