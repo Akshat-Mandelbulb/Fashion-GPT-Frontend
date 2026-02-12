@@ -19,12 +19,12 @@ const NewChatButton = () => {
   const navigate = useNavigate();
   const setSidebar = useSetAtom(sidebarAtom);
 
-  const disabledButton = pathname === ROUTES.CHAT;
+  const isSameRoute = pathname === ROUTES.CHAT;
 
   const handleClick = () => {
-    if (disabledButton) return;
-
-    navigate(ROUTES.CHAT);
+    if (!isSameRoute) {
+      navigate(ROUTES.CHAT);
+    }
     queryClient.invalidateQueries({
       queryKey: QUERY_KEYS.conversationsList,
       exact: true,
@@ -38,7 +38,6 @@ const NewChatButton = () => {
     <button
       className='border-brand text-ink hover:bg-brand flex w-full cursor-pointer flex-row items-center justify-center gap-2 rounded-md border p-3 text-sm transition-all duration-300 hover:text-white'
       onClick={handleClick}
-      disabled={disabledButton}
     >
       <IoMdAdd className='h-4 w-4' />
       <span>{NEW_CHAT}</span>
