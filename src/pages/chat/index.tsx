@@ -30,7 +30,7 @@ const Chat = () => {
   const { conversationId } = useParams();
   const dispatch = useAppDispatch();
   const { currentConversationId, newMessages, newMessageLoading } =
-    useAppSelector(messageState);
+    useAppSelector((state) => messageState(state));
 
   const {
     data: conversation,
@@ -51,7 +51,7 @@ const Chat = () => {
 
   const messageList = useMemo(() => {
     const newList = [...messages, ...newMessages];
-    if (newMessageLoading) newList.push(newMessageLoading as Message);
+    if (newMessageLoading) newList.push(newMessageLoading);
     return newList;
   }, [messages, newMessages, newMessageLoading]);
 
