@@ -13,7 +13,7 @@ import {
   setRemoveLastMessage,
 } from '@store/reducers/messages';
 import type { RequestChatConversation, ResponseChat } from '@ts/api';
-import { MessageRole } from '@ts/Chat';
+import { MessageRole, MessageType } from '@ts/Chat';
 
 type MutationVariables = RequestChatConversation;
 
@@ -70,6 +70,7 @@ const useConversationChat = () => {
           role: MessageRole.ASSISTANT,
           code: error.code,
           messageId: `error-${Date.now()}`,
+          type: MessageType.ERROR,
         },
       ]),
     );
