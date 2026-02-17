@@ -1,15 +1,21 @@
 import { LABELS } from '@constants/labels';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import { type Conversation, type ErrorMessage, type Message } from '@ts/Chat';
+import {
+  MessageType,
+  type AllMessages,
+  type Conversation,
+  type LoadingMessage,
+  type Message,
+} from '@ts/Chat';
 import type { StreamingMessageContent } from '@ts/stream';
 
 interface MessageState {
   newConversations: Conversation[];
-  newMessages: (Message | ErrorMessage)[];
+  newMessages: AllMessages[];
   statusText: string;
   newConversationLoading?: boolean;
-  newMessageLoading?: Partial<Message>;
+  newMessageLoading?: LoadingMessage;
   currentConversationId?: string;
 }
 
@@ -47,10 +53,7 @@ const messageSlice = createSlice({
     resetNewConversations: (state) => {
       state.newConversations = [];
     },
-    setAddNewMessage: (
-      state,
-      { payload }: PayloadAction<(Message | ErrorMessage)[]>,
-    ) => {
+    setAddNewMessage: (state, { payload }: PayloadAction<AllMessages[]>) => {
       state.newMessages = [...state.newMessages, ...payload];
     },
     setRemoveLastMessage: (state) => {
@@ -63,7 +66,14 @@ const messageSlice = createSlice({
       state.newMessages = [];
     },
     setNewMessageLoading: (state, { payload }: PayloadAction<boolean>) => {
-      state.newMessageLoading = payload ? { createdAt: Date.now() } : undefined;
+      state.newMessageLoading = payload
+        ? {
+            messageId: Date.now().toString(),
+            createdAt: Date.now(),
+            type: MessageType.LOADING,
+            loading: true,
+          }
+        : undefined;
     },
     clearMessageStates: (state) => {
       state.currentConversationId = undefined;

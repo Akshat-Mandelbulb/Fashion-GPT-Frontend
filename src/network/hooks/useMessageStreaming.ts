@@ -16,6 +16,7 @@ import {
 } from '@store/reducers/messages';
 import type { RequestChatConversation } from '@ts/api';
 import { StreamingTypeEnum, type StreamingModel } from '@ts/stream';
+import { MessageType } from '@ts/Chat';
 
 const useMessageStreaming = () => {
   const dispatch = useAppDispatch();
@@ -33,7 +34,12 @@ const useMessageStreaming = () => {
           currentConversationId === data.user.conversationId
         ) {
           dispatch(setRemoveLastMessage());
-          dispatch(setAddNewMessage([data.user, data.assistant]));
+          dispatch(
+            setAddNewMessage([
+              { ...data.user, type: MessageType.RESPONSE },
+              { ...data.assistant, type: MessageType.RESPONSE },
+            ]),
+          );
           dispatch(setNewMessageLoading(false));
         }
         break;
