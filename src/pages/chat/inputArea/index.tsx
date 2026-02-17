@@ -20,7 +20,12 @@ import {
   setNewConversationLoading,
   setNewMessageLoading,
 } from '@store/reducers/messages';
-import { MessageRole, type ChatImage, type Message } from '@ts/Chat';
+import {
+  MessageRole,
+  MessageType,
+  type ChatImage,
+  type Message,
+} from '@ts/Chat';
 
 import InputImages from './InputImages';
 
@@ -106,6 +111,7 @@ const InputArea = () => {
       createdAt: Date.now(),
       conversationId: '',
       isOptimistic: true,
+      type: MessageType.RESPONSE,
     };
 
     dispatch(setAddNewMessage([userMessage]));

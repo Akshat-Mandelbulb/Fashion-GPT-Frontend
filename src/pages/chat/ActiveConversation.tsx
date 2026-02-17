@@ -1,14 +1,14 @@
 import { memo, useMemo, type RefObject, type UIEventHandler } from 'react';
 
 import Scrollbar from '@components/Scrollbar';
-import type { ErrorMessage, Message, MessageSection } from '@ts/Chat';
+import type { AllMessages, MessageSection } from '@ts/Chat';
 import { getDisplayDate } from '@utils';
 
 import MessageSections from './MessageSections';
 
 interface ActiveConversationProps {
   ref: RefObject<HTMLUListElement | null>;
-  messages: (Message | ErrorMessage)[];
+  messages: AllMessages[];
   bottomPadding: number;
   onScroll: UIEventHandler<HTMLUListElement>;
 }
@@ -21,19 +21,16 @@ const ActiveConversation = ({
 }: ActiveConversationProps) => {
   const messageSections = useMemo(() => {
     return Object.entries(
-      messages.reduce<Record<string, (Message | ErrorMessage)[]>>(
-        (sections, message) => {
-          const displayDate = getDisplayDate(message.createdAt || Date.now());
-          if (sections[displayDate]) {
-            sections[displayDate].push(message);
-          } else {
-            sections[displayDate] = [message];
-          }
+      messages.reduce<Record<string, AllMessages[]>>((sections, message) => {
+        const displayDate = getDisplayDate(message.createdAt || Date.now());
+        if (sections[displayDate]) {
+          sections[displayDate].push(message);
+        } else {
+          sections[displayDate] = [message];
+        }
 
-          return sections;
-        },
-        {},
-      ),
+        return sections;
+      }, {}),
     ).map<MessageSection>(([key, value]) => ({
       displayTime: key,
       messages: value,

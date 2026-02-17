@@ -31,15 +31,17 @@ export const streamChatConversation = async (
   const processChunk = (chunk: string) => {
     buffer += chunk;
 
-    const lines = buffer.split('\n\n');
+    const lines = buffer.split('\n');
     buffer = lines.pop() || '';
 
     for (const line of lines) {
       if (!line.trim()) continue;
       try {
         const jsonStr = line.trim();
-        if (jsonStr.startsWith('{') && jsonStr.endsWith('}')) {
-          const chunkResponse: StreamingModel = JSON.parse(jsonStr);
+        if (jsonStr.startsWith('data: {') && jsonStr.endsWith('}')) {
+          const chunkResponse: StreamingModel = JSON.parse(
+            jsonStr.substring(6),
+          );
           onChunk(chunkResponse);
         }
       } catch (e) {

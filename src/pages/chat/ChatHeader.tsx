@@ -6,10 +6,10 @@ import { FiEdit } from 'react-icons/fi';
 import Modal from '@components/modal';
 import SidebarMenuButton from '@components/sidebar/SidebarMenuButton';
 import { MODAL_TYPES } from '@constants/modals';
-import type { Conversation, ErrorMessage, Message } from '@ts/Chat';
+import type { AllMessages, Conversation } from '@ts/Chat';
 
 interface ChatHeaderProps {
-  messageList: (Message | ErrorMessage)[];
+  messageList: AllMessages[];
   showActionButtons: boolean;
   conversation?: Conversation;
   currentConversationId?: string;

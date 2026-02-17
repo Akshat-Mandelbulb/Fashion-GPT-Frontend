@@ -3,6 +3,12 @@ export enum MessageRole {
   ASSISTANT = 'assistant',
 }
 
+export enum MessageType {
+  RESPONSE = 'response',
+  LOADING = 'loading',
+  ERROR = 'error',
+}
+
 interface Thumbnail {
   size: string;
   url: string;
@@ -29,6 +35,14 @@ export interface Conversation {
   messageCount: number;
   title: string;
   updatedAt: number;
+  description?: string;
+}
+
+export interface LoadingMessage {
+  messageId: string;
+  createdAt: number;
+  loading?: boolean;
+  type: MessageType.LOADING;
 }
 
 export interface Message {
@@ -39,13 +53,25 @@ export interface Message {
   text?: string;
   images?: Partial<ChatImage>[];
   isOptimistic?: boolean;
-  error?: boolean;
-  loading?: boolean;
+  type: MessageType.RESPONSE;
 }
+
+export interface ErrorMessage {
+  message: string;
+  messageId: string;
+  isNetworkError?: boolean;
+  retryPayload?: any;
+  code?: string;
+  role?: MessageRole;
+  createdAt?: number;
+  type: MessageType.ERROR;
+}
+
+export type AllMessages = Message | ErrorMessage | LoadingMessage;
 
 export interface MessageSection {
   displayTime: string;
-  messages: (Message | ErrorMessage)[];
+  messages: AllMessages[];
 }
 
 export interface Collection {
@@ -57,14 +83,4 @@ export interface Collection {
   description: string;
   imageCount: number;
   coverImage?: ChatImage;
-}
-
-export interface ErrorMessage {
-  message: string;
-  isNetworkError?: boolean;
-  retryPayload?: any;
-  code?: string;
-  role?: MessageRole;
-  messageId?: string;
-  createdAt?: number;
 }

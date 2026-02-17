@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { apiGetConversationMessages } from '@network/apiCalls';
 import { QUERY_KEYS } from '@constants/query';
+import { MessageType, type Message } from '@ts/Chat';
 
 const useConversationMessages = (
   enabled?: boolean,
@@ -24,6 +25,12 @@ const useConversationMessages = (
     refetchOnMount: true,
     refetchOnReconnect: true,
     refetchOnWindowFocus: false,
+    select: (data) => {
+      return data.map((message) => ({
+        ...message,
+        type: MessageType.RESPONSE,
+      })) as Message[];
+    },
   });
 
   return { ...rest, messages };
