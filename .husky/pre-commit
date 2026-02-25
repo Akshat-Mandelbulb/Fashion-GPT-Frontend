@@ -1,3 +1,17 @@
-npx prettier --write "src/**/*.{js,jsx,ts,tsx,scss,css}"
-npx tsc --noEmit
-npx lint-staged
+#!/usr/bin/env sh
+
+# 1. First, check that the entire TypeScript project compiles without errors
+echo "[Husky] Running strict TypeScript compiler checks..."
+npx tsc -b || {
+  echo "[Husky Error] ❌ TypeScript compilation failed. Please fix the type errors above before committing."
+  exit 1
+}
+
+# 2. Then, run Prettier (via lint-staged) ONLY on the files you actually staged for commit
+echo "[Husky] Formatting cleanly staged files using Prettier..."
+npx lint-staged || {
+  echo "[Husky Error] ❌ Code Formatting failed."
+  exit 1
+}
+
+echo "[Husky] ✅ All checks passed! Proceeding with commit..."
